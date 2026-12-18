@@ -1,0 +1,1459 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Rewards.CardReward : MegaCrit.Sts2.Core.Rewards.Reward ====
+attrs: Public, BeforeFieldInit
+  FIELD _synchronizer : MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceSynchronizer
+  FIELD _cards : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>
+  FIELD _cardsWereManuallySet : Boolean
+  FIELD _hasBeenRerolled : Boolean
+  FIELD AfterGenerated : System.Action
+  FIELD <OptionCount>k__BackingField : Int32
+  FIELD <Options>k__BackingField : MegaCrit.Sts2.Core.Runs.CardCreationOptions
+  FIELD <RerollOptions>k__BackingField : MegaCrit.Sts2.Core.Runs.CardCreationOptions
+  FIELD <CanReroll>k__BackingField : Boolean
+  FIELD <CanSkip>k__BackingField : Boolean
+  FIELD _currentlyShownScreen : MegaCrit.Sts2.Core.Nodes.Screens.CardSelection.NCardRewardSelectionScreen
+  PROP RareRewardIcon : String
+  PROP UncommonRewardIcon : String
+  PROP RewardIcon : String
+  PROP RewardType : MegaCrit.Sts2.Core.Rewards.RewardType
+  PROP RewardsSetIndex : Int32
+  PROP IconPath : String
+  PROP AssetPaths : System.Collections.Generic.IEnumerable`1<String>
+  PROP Description : MegaCrit.Sts2.Core.Localization.LocString
+  PROP Cards : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>
+  PROP OptionCount : Int32
+  PROP Options : MegaCrit.Sts2.Core.Runs.CardCreationOptions
+  PROP RerollOptions : MegaCrit.Sts2.Core.Runs.CardCreationOptions
+  PROP CanReroll : Boolean
+  PROP CanSkip : Boolean
+  PROP IsPopulated : Boolean
+  METHOD [06000F2C] static String get_RareRewardIcon()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: ldstr "ui/reward_screen/reward_icon_rare.png"
+    IL_0005: call MegaCrit.Sts2.Core.Helpers.ImageHelper.GetImagePath
+    IL_000A: ret
+  METHOD [06000F2D] static String get_UncommonRewardIcon()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: ldstr "ui/reward_screen/reward_icon_uncommon.png"
+    IL_0005: call MegaCrit.Sts2.Core.Helpers.ImageHelper.GetImagePath
+    IL_000A: ret
+  METHOD [06000F2E] static String get_RewardIcon()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: ldstr "ui/reward_screen/reward_icon_card.png"
+    IL_0005: call MegaCrit.Sts2.Core.Helpers.ImageHelper.GetImagePath
+    IL_000A: ret
+  METHOD [06000F2F] virtual MegaCrit.Sts2.Core.Rewards.RewardType get_RewardType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06000F30] virtual Int32 get_RewardsSetIndex()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.5
+    IL_0001: ret
+  METHOD [06000F31] virtual String get_IconPath()
+    locals: 0:MegaCrit.Sts2.Core.Runs.CardCreationOptions, 1:System.Nullable`1<MegaCrit.Sts2.Core.Entities.Cards.CardRarity>, 2:String, 3:MegaCrit.Sts2.Core.Entities.Cards.CardRarity
+    maxstack=2 codeSize=128
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: brfalse.s IL_0022
+    IL_000A: ldloc.0
+    IL_000B: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_Source
+    IL_0010: ldc.i4.1
+    IL_0011: bne.un.s IL_0022
+    IL_0013: ldloc.0
+    IL_0014: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_RarityOdds
+    IL_0019: ldc.i4.3
+    IL_001A: bne.un.s IL_0022
+    IL_001C: call MegaCrit.Sts2.Core.Rewards.CardReward.get_RareRewardIcon
+    IL_0021: ret
+    IL_0022: ldarg.0
+    IL_0023: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_0028: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.TryGetSingleRarityInPool
+    IL_002D: stloc.1
+    IL_002E: ldloca.s 1
+    IL_0030: call System.Nullable`1<MegaCrit.Sts2.Core.Entities.Cards.CardRarity>.get_HasValue
+    IL_0035: brfalse.s IL_006E
+    IL_0037: ldarg.0
+    IL_0038: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_003D: ldc.i4.0
+    IL_003E: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Item
+    IL_0043: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_0048: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Rarity
+    IL_004D: stloc.3
+    IL_004E: ldloc.3
+    IL_004F: ldc.i4.3
+    IL_0050: beq.s IL_005E
+    IL_0052: ldloc.3
+    IL_0053: ldc.i4.4
+    IL_0054: bne.un.s IL_0066
+    IL_0056: call MegaCrit.Sts2.Core.Rewards.CardReward.get_RareRewardIcon
+    IL_005B: stloc.2
+    IL_005C: br.s IL_006C
+    IL_005E: call MegaCrit.Sts2.Core.Rewards.CardReward.get_UncommonRewardIcon
+    IL_0063: stloc.2
+    IL_0064: br.s IL_006C
+    IL_0066: call MegaCrit.Sts2.Core.Rewards.CardReward.get_RewardIcon
+    IL_006B: stloc.2
+    IL_006C: ldloc.2
+    IL_006D: ret
+    IL_006E: call MegaCrit.Sts2.Core.Rewards.CardReward.get_RewardIcon
+    IL_0073: ret
+  METHOD [06000F32] static System.Collections.Generic.IEnumerable`1<String> get_AssetPaths()
+    locals: 
+    maxstack=8 codeSize=37
+    IL_0000: ldc.i4.3
+    IL_0001: newarr System.String
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: call MegaCrit.Sts2.Core.Rewards.CardReward.get_RareRewardIcon
+    IL_000D: stelem.ref
+    IL_000E: dup
+    IL_000F: ldc.i4.1
+    IL_0010: call MegaCrit.Sts2.Core.Rewards.CardReward.get_UncommonRewardIcon
+    IL_0015: stelem.ref
+    IL_0016: dup
+    IL_0017: ldc.i4.2
+    IL_0018: call MegaCrit.Sts2.Core.Rewards.CardReward.get_RewardIcon
+    IL_001D: stelem.ref
+    IL_001E: newobj <>z__ReadOnlyArray`1<String>..ctor
+    IL_0023: ret
+  METHOD [06000F33] virtual MegaCrit.Sts2.Core.Localization.LocString get_Description()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldstr "gameplay_ui"
+    IL_0005: ldstr "COMBAT_REWARD_ADD_CARD"
+    IL_000A: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_000F: ret
+  METHOD [06000F34] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> get_Cards()
+    locals: 
+    maxstack=8 codeSize=44
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0006: ldsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9__21_0
+    IL_000B: dup
+    IL_000C: brtrue.s IL_0025
+    IL_000E: pop
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9
+    IL_0014: ldftn MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<get_Cards>b__21_0
+    IL_001A: newobj System.Func`2<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult, MegaCrit.Sts2.Core.Models.CardModel>..ctor
+    IL_001F: dup
+    IL_0020: stsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9__21_0
+    IL_0025: call System.Linq.Enumerable.Select<>
+    IL_002A: ret
+  METHOD [06000F35] Void add_AfterGenerated(System.Action)
+    locals: 0:System.Action, 1:System.Action, 2:System.Action
+    maxstack=3 codeSize=53
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward.AfterGenerated
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: stloc.1
+    IL_0009: ldloc.1
+    IL_000A: ldarg.1
+    IL_000B: call System.Delegate.Combine
+    IL_0010: castclass System.Action
+    IL_0015: stloc.2
+    IL_0016: ldarg.0
+    IL_0017: ldflda MegaCrit.Sts2.Core.Rewards.CardReward.AfterGenerated
+    IL_001C: ldloc.2
+    IL_001D: ldloc.1
+    IL_001E: call System.Threading.Interlocked.CompareExchange<>
+    IL_0023: stloc.0
+    IL_0024: ldloc.0
+    IL_0025: ldloc.1
+    IL_0026: bne.un.s IL_0007
+    IL_0028: ret
+  METHOD [06000F36] Void remove_AfterGenerated(System.Action)
+    locals: 0:System.Action, 1:System.Action, 2:System.Action
+    maxstack=3 codeSize=53
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward.AfterGenerated
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: stloc.1
+    IL_0009: ldloc.1
+    IL_000A: ldarg.1
+    IL_000B: call System.Delegate.Remove
+    IL_0010: castclass System.Action
+    IL_0015: stloc.2
+    IL_0016: ldarg.0
+    IL_0017: ldflda MegaCrit.Sts2.Core.Rewards.CardReward.AfterGenerated
+    IL_001C: ldloc.2
+    IL_001D: ldloc.1
+    IL_001E: call System.Threading.Interlocked.CompareExchange<>
+    IL_0023: stloc.0
+    IL_0024: ldloc.0
+    IL_0025: ldloc.1
+    IL_0026: bne.un.s IL_0007
+    IL_0028: ret
+  METHOD [06000F37] Int32 get_OptionCount()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward.<OptionCount>k__BackingField
+    IL_0006: ret
+  METHOD [06000F38] MegaCrit.Sts2.Core.Runs.CardCreationOptions get_Options()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward.<Options>k__BackingField
+    IL_0006: ret
+  METHOD [06000F39] MegaCrit.Sts2.Core.Runs.CardCreationOptions get_RerollOptions()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward.<RerollOptions>k__BackingField
+    IL_0006: ret
+  METHOD [06000F3A] Boolean get_CanReroll()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward.<CanReroll>k__BackingField
+    IL_0006: ret
+  METHOD [06000F3B] Void set_CanReroll(Boolean)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<CanReroll>k__BackingField
+    IL_0007: ret
+  METHOD [06000F3C] Boolean get_CanSkip()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward.<CanSkip>k__BackingField
+    IL_0006: ret
+  METHOD [06000F3D] Void set_CanSkip(Boolean)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<CanSkip>k__BackingField
+    IL_0007: ret
+  METHOD [06000F3E] Void .ctor(MegaCrit.Sts2.Core.Runs.CardCreationOptions, Int32, MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceSynchronizer)
+    locals: 
+    maxstack=3 codeSize=119
+    IL_0000: ldarg.0
+    IL_0001: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>..ctor
+    IL_0006: stfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_000B: ldarg.0
+    IL_000C: ldc.i4.1
+    IL_000D: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<CanSkip>k__BackingField
+    IL_0012: ldarg.0
+    IL_0013: ldarg.3
+    IL_0014: call MegaCrit.Sts2.Core.Rewards.Reward..ctor
+    IL_0019: ldarg.0
+    IL_001A: ldarg.2
+    IL_001B: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<OptionCount>k__BackingField
+    IL_0020: ldarg.0
+    IL_0021: ldarg.1
+    IL_0022: ldc.i4 128
+    IL_0027: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.WithFlags
+    IL_002C: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<Options>k__BackingField
+    IL_0031: ldarg.0
+    IL_0032: ldarg.1
+    IL_0033: ldc.i4 128
+    IL_0038: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.WithFlags
+    IL_003D: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<RerollOptions>k__BackingField
+    IL_0042: ldarg.0
+    IL_0043: ldarg.s 4
+    IL_0045: dup
+    IL_0046: brtrue.s IL_0053
+    IL_0048: pop
+    IL_0049: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_004E: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_PlayerChoiceSynchronizer
+    IL_0053: stfld MegaCrit.Sts2.Core.Rewards.CardReward._synchronizer
+    IL_0058: ldarg.3
+    IL_0059: ldarg.0
+    IL_005A: ldftn MegaCrit.Sts2.Core.Rewards.CardReward.OnRelicObtained
+    IL_0060: newobj System.Action`1<MegaCrit.Sts2.Core.Models.RelicModel>..ctor
+    IL_0065: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.add_RelicObtained
+    IL_006A: ret
+  METHOD [06000F3F] Void .ctor(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>, MegaCrit.Sts2.Core.Runs.CardCreationSource, MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Runs.CardCreationOptions, MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceSynchronizer)
+    locals: 
+    maxstack=5 codeSize=169
+    IL_0000: ldarg.0
+    IL_0001: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>..ctor
+    IL_0006: stfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_000B: ldarg.0
+    IL_000C: ldc.i4.1
+    IL_000D: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<CanSkip>k__BackingField
+    IL_0012: ldarg.0
+    IL_0013: ldarg.3
+    IL_0014: call MegaCrit.Sts2.Core.Rewards.Reward..ctor
+    IL_0019: ldarg.0
+    IL_001A: call System.Array.Empty<>
+    IL_001F: ldarg.2
+    IL_0020: ldc.i4.5
+    IL_0021: ldnull
+    IL_0022: newobj MegaCrit.Sts2.Core.Runs.CardCreationOptions..ctor
+    IL_0027: ldc.i4 176
+    IL_002C: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.WithFlags
+    IL_0031: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<Options>k__BackingField
+    IL_0036: ldarg.0
+    IL_0037: ldarg.s 4
+    IL_0039: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<RerollOptions>k__BackingField
+    IL_003E: ldarg.0
+    IL_003F: ldc.i4.1
+    IL_0040: stfld MegaCrit.Sts2.Core.Rewards.CardReward._cardsWereManuallySet
+    IL_0045: ldarg.0
+    IL_0046: ldarg.1
+    IL_0047: ldsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9__44_0
+    IL_004C: dup
+    IL_004D: brtrue.s IL_0066
+    IL_004F: pop
+    IL_0050: ldsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9
+    IL_0055: ldftn MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<.ctor>b__44_0
+    IL_005B: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>..ctor
+    IL_0060: dup
+    IL_0061: stsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9__44_0
+    IL_0066: call System.Linq.Enumerable.Select<>
+    IL_006B: call System.Linq.Enumerable.ToList<>
+    IL_0070: stfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0075: ldarg.0
+    IL_0076: ldarg.0
+    IL_0077: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_007C: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Count
+    IL_0081: stfld MegaCrit.Sts2.Core.Rewards.CardReward.<OptionCount>k__BackingField
+    IL_0086: ldarg.0
+    IL_0087: ldarg.s 5
+    IL_0089: dup
+    IL_008A: brtrue.s IL_0097
+    IL_008C: pop
+    IL_008D: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0092: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_PlayerChoiceSynchronizer
+    IL_0097: stfld MegaCrit.Sts2.Core.Rewards.CardReward._synchronizer
+    IL_009C: ret
+  METHOD [06000F40] virtual Boolean get_IsPopulated()
+    locals: 
+    maxstack=8 codeSize=16
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0006: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Count
+    IL_000B: ldc.i4.0
+    IL_000C: cgt
+    IL_000E: ret
+  METHOD [06000F41] virtual Void Populate()
+    locals: 0:MegaCrit.Sts2.Core.Runs.CardCreationOptions, 1:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>, 2:System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative>, 3:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.AbstractModel>
+    maxstack=5 codeSize=213
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._hasBeenRerolled
+    IL_0006: brtrue.s IL_0010
+    IL_0008: ldarg.0
+    IL_0009: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_000E: br.s IL_0016
+    IL_0010: ldarg.0
+    IL_0011: call MegaCrit.Sts2.Core.Rewards.CardReward.get_RerollOptions
+    IL_0016: stloc.0
+    IL_0017: ldarg.0
+    IL_0018: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cardsWereManuallySet
+    IL_001D: brfalse.s IL_0060
+    IL_001F: ldarg.0
+    IL_0020: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._hasBeenRerolled
+    IL_0025: brtrue.s IL_0060
+    IL_0027: ldarg.0
+    IL_0028: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_002D: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0032: ldarg.0
+    IL_0033: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0038: ldarg.0
+    IL_0039: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_003E: ldloc.0
+    IL_003F: ldloca.s 3
+    IL_0041: call MegaCrit.Sts2.Core.Hooks.Hook.TryModifyCardRewardOptions
+    IL_0046: brfalse.s IL_005F
+    IL_0048: ldarg.0
+    IL_0049: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_004E: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0053: ldloc.3
+    IL_0054: call MegaCrit.Sts2.Core.Hooks.Hook.AfterModifyingCardRewardOptions
+    IL_0059: call MegaCrit.Sts2.Core.Helpers.TaskHelper.RunSafely
+    IL_005E: pop
+    IL_005F: ret
+    IL_0060: ldarg.0
+    IL_0061: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0066: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Count
+    IL_006B: ldc.i4.0
+    IL_006C: ble.s IL_006F
+    IL_006E: ret
+    IL_006F: ldarg.0
+    IL_0070: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0075: ldarg.0
+    IL_0076: call MegaCrit.Sts2.Core.Rewards.CardReward.get_OptionCount
+    IL_007B: ldloc.0
+    IL_007C: call MegaCrit.Sts2.Core.Factories.CardFactory.CreateForReward
+    IL_0081: stloc.1
+    IL_0082: ldarg.0
+    IL_0083: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0088: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.Clear
+    IL_008D: ldarg.0
+    IL_008E: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0093: ldloc.1
+    IL_0094: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.AddRange
+    IL_0099: ldarg.0
+    IL_009A: call MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative.Generate
+    IL_009F: stloc.2
+    IL_00A0: ldarg.0
+    IL_00A1: ldfld MegaCrit.Sts2.Core.Rewards.CardReward.AfterGenerated
+    IL_00A6: dup
+    IL_00A7: brtrue.s IL_00AC
+    IL_00A9: pop
+    IL_00AA: br.s IL_00B1
+    IL_00AC: callvirt System.Action.Invoke
+    IL_00B1: ldarg.0
+    IL_00B2: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._currentlyShownScreen
+    IL_00B7: dup
+    IL_00B8: brtrue.s IL_00BC
+    IL_00BA: pop
+    IL_00BB: ret
+    IL_00BC: ldarg.0
+    IL_00BD: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_00C2: ldloc.2
+    IL_00C3: call MegaCrit.Sts2.Core.Nodes.Screens.CardSelection.NCardRewardSelectionScreen.RefreshOptions
+    IL_00C8: ret
+  METHOD [06000F42] Void OnRelicObtained(MegaCrit.Sts2.Core.Models.RelicModel)
+    locals: 
+    maxstack=4 codeSize=108
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0006: brtrue.s IL_0013
+    IL_0008: ldstr "cards must be set first before you can update them"
+    IL_000D: newobj System.InvalidOperationException..ctor
+    IL_0012: throw
+    IL_0013: ldarg.1
+    IL_0014: ldarg.0
+    IL_0015: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_001A: ldarg.0
+    IL_001B: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0020: ldarg.0
+    IL_0021: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_0026: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.TryModifyCardRewardOptions
+    IL_002B: brfalse.s IL_0039
+    IL_002D: ldarg.1
+    IL_002E: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.AfterModifyingRewards
+    IL_0033: call MegaCrit.Sts2.Core.Helpers.TaskHelper.RunSafely
+    IL_0038: pop
+    IL_0039: ldarg.1
+    IL_003A: ldarg.0
+    IL_003B: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0040: ldarg.0
+    IL_0041: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0046: ldarg.0
+    IL_0047: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_004C: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.TryModifyCardRewardOptionsLate
+    IL_0051: brfalse.s IL_005F
+    IL_0053: ldarg.1
+    IL_0054: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.AfterModifyingRewards
+    IL_0059: call MegaCrit.Sts2.Core.Helpers.TaskHelper.RunSafely
+    IL_005E: pop
+    IL_005F: ret
+  METHOD [06000F43] virtual System.Threading.Tasks.Task`1<Boolean> OnSelect()
+    locals: 0:MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Start<>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.get_Task
+    IL_0036: ret
+  METHOD [06000F44] virtual Void OnSkipped()
+    locals: 0:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>, 1:MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult
+    maxstack=3 codeSize=156
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0006: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.GetEnumerator
+    IL_000B: stloc.0
+    IL_000C: br.s IL_004C
+    IL_000E: ldloca.s 0
+    IL_0010: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Current
+    IL_0015: stloc.1
+    IL_0016: ldarg.0
+    IL_0017: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_001C: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0021: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_0026: ldarg.0
+    IL_0027: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_002C: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_0031: callvirt MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_0036: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.get_CardChoices
+    IL_003B: ldloc.1
+    IL_003C: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_0041: ldc.i4.0
+    IL_0042: newobj MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry..ctor
+    IL_0047: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry>.Add
+    IL_004C: ldloca.s 0
+    IL_004E: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.MoveNext
+    IL_0053: brtrue.s IL_000E
+    IL_0055: leave.s IL_0065
+    IL_0057: ldloca.s 0
+    IL_0059: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>
+    IL_005F: callvirt System.IDisposable.Dispose
+    IL_0064: endfinally
+    IL_0065: ldarg.0
+    IL_0066: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_006B: ldarg.0
+    IL_006C: ldftn MegaCrit.Sts2.Core.Rewards.CardReward.OnRelicObtained
+    IL_0072: newobj System.Action`1<MegaCrit.Sts2.Core.Models.RelicModel>..ctor
+    IL_0077: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.remove_RelicObtained
+    IL_007C: ret
+  METHOD [06000F45] Void Reroll()
+    locals: 0:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>, 1:MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult
+    maxstack=3 codeSize=164
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.0
+    IL_0002: call MegaCrit.Sts2.Core.Rewards.CardReward.set_CanReroll
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_000D: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.GetEnumerator
+    IL_0012: stloc.0
+    IL_0013: br.s IL_0053
+    IL_0015: ldloca.s 0
+    IL_0017: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Current
+    IL_001C: stloc.1
+    IL_001D: ldarg.0
+    IL_001E: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0023: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0028: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_002D: ldarg.0
+    IL_002E: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0033: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_0038: callvirt MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_003D: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.get_CardChoices
+    IL_0042: ldloc.1
+    IL_0043: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_0048: ldc.i4.0
+    IL_0049: newobj MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry..ctor
+    IL_004E: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry>.Add
+    IL_0053: ldloca.s 0
+    IL_0055: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.MoveNext
+    IL_005A: brtrue.s IL_0015
+    IL_005C: leave.s IL_006C
+    IL_005E: ldloca.s 0
+    IL_0060: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>
+    IL_0066: callvirt System.IDisposable.Dispose
+    IL_006B: endfinally
+    IL_006C: ldarg.0
+    IL_006D: ldc.i4.1
+    IL_006E: stfld MegaCrit.Sts2.Core.Rewards.CardReward._hasBeenRerolled
+    IL_0073: ldarg.0
+    IL_0074: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0079: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.Clear
+    IL_007E: ldarg.0
+    IL_007F: callvirt MegaCrit.Sts2.Core.Rewards.Reward.Populate
+    IL_0084: ret
+  METHOD [06000F46] virtual MegaCrit.Sts2.Core.Saves.Runs.SerializableReward ToSerializable()
+    locals: 0:MegaCrit.Sts2.Core.Runs.CardCreationFlags, 1:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+    maxstack=5 codeSize=257
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_0006: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPools
+    IL_000B: callvirt System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Models.CardPoolModel>.get_Count
+    IL_0010: ldc.i4.0
+    IL_0011: bgt.s IL_001E
+    IL_0013: ldstr "Tried to serialize a CardReward without any card pools! This is not currently supported."
+    IL_0018: newobj System.NotImplementedException..ctor
+    IL_001D: throw
+    IL_001E: ldarg.0
+    IL_001F: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_0024: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPoolFilter
+    IL_0029: brfalse.s IL_0036
+    IL_002B: ldstr "Tried to serialize a CardReward with a card pool filter! This is not currently supported."
+    IL_0030: newobj System.NotImplementedException..ctor
+    IL_0035: throw
+    IL_0036: ldarg.0
+    IL_0037: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_003C: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_Flags
+    IL_0041: ldc.i4 -129
+    IL_0046: and
+    IL_0047: stloc.0
+    IL_0048: ldloc.0
+    IL_0049: brfalse.s IL_0080
+    IL_004B: ldstr "Tried to serialize a CardReward with card creation flags! "
+    IL_0050: ldloca.s 1
+    IL_0052: ldc.i4.s 40
+    IL_0054: ldc.i4.1
+    IL_0055: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_005A: ldloca.s 1
+    IL_005C: ldstr "This is not currently supported. Flags: "
+    IL_0061: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0066: ldloca.s 1
+    IL_0068: ldloc.0
+    IL_0069: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_006E: ldloca.s 1
+    IL_0070: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_0075: call System.String.Concat
+    IL_007A: newobj System.NotImplementedException..ctor
+    IL_007F: throw
+    IL_0080: newobj MegaCrit.Sts2.Core.Saves.Runs.SerializableReward..ctor
+    IL_0085: dup
+    IL_0086: ldc.i4.1
+    IL_0087: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableReward.set_RewardType
+    IL_008C: dup
+    IL_008D: ldarg.0
+    IL_008E: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_0093: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_Source
+    IL_0098: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableReward.set_Source
+    IL_009D: dup
+    IL_009E: ldarg.0
+    IL_009F: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_00A4: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_RarityOdds
+    IL_00A9: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableReward.set_RarityOdds
+    IL_00AE: dup
+    IL_00AF: ldarg.0
+    IL_00B0: call MegaCrit.Sts2.Core.Rewards.CardReward.get_Options
+    IL_00B5: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPools
+    IL_00BA: ldsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9__52_0
+    IL_00BF: dup
+    IL_00C0: brtrue.s IL_00D9
+    IL_00C2: pop
+    IL_00C3: ldsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9
+    IL_00C8: ldftn MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<ToSerializable>b__52_0
+    IL_00CE: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardPoolModel, MegaCrit.Sts2.Core.Models.ModelId>..ctor
+    IL_00D3: dup
+    IL_00D4: stsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9__52_0
+    IL_00D9: call System.Linq.Enumerable.Select<>
+    IL_00DE: call System.Linq.Enumerable.ToList<>
+    IL_00E3: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableReward.set_CardPoolIds
+    IL_00E8: dup
+    IL_00E9: ldarg.0
+    IL_00EA: call MegaCrit.Sts2.Core.Rewards.CardReward.get_OptionCount
+    IL_00EF: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableReward.set_OptionCount
+    IL_00F4: ret
+  METHOD [06000F47] virtual Void MarkContentAsSeen()
+    locals: 
+    maxstack=8 codeSize=2
+    IL_0000: ret
+
+==== TYPE MegaCrit.Sts2.Core.Rewards.CardReward/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Rewards.CardReward/<>c
+  FIELD <>9__21_0 : System.Func`2<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult, MegaCrit.Sts2.Core.Models.CardModel>
+  FIELD <>9__44_0 : System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>
+  FIELD <>9__52_0 : System.Func`2<MegaCrit.Sts2.Core.Models.CardPoolModel, MegaCrit.Sts2.Core.Models.ModelId>
+  METHOD [06009977] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Rewards.CardReward/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c.<>9
+    IL_000A: ret
+  METHOD [06009978] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [06009979] MegaCrit.Sts2.Core.Models.CardModel <get_Cards>b__21_0(MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_0006: ret
+  METHOD [0600997A] MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult <.ctor>b__44_0(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: newobj MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult..ctor
+    IL_0006: ret
+  METHOD [0600997B] MegaCrit.Sts2.Core.Models.ModelId <ToSerializable>b__52_0(MegaCrit.Sts2.Core.Models.CardPoolModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD obtainedCard : MegaCrit.Sts2.Core.Models.CardModel
+  METHOD [0600997C] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600997D] Boolean <OnSelect>b__2(MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult)
+    locals: 
+    maxstack=8 codeSize=16
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_000C: ceq
+    IL_000E: ret
+
+==== TYPE MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD selection : System.Nullable`1<MegaCrit.Sts2.Core.TestSupport.CardRewardSelection>
+  METHOD [0600997E] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600997F] Boolean <OnSelect>b__0(MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative)
+    locals: 
+    maxstack=8 codeSize=21
+    IL_0000: ldarg.1
+    IL_0001: ldarg.0
+    IL_0002: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1.selection
+    IL_0007: call System.Nullable`1<MegaCrit.Sts2.Core.TestSupport.CardRewardSelection>.get_Value
+    IL_000C: ldfld MegaCrit.Sts2.Core.TestSupport.CardRewardSelection.alternative
+    IL_0011: ceq
+    IL_0013: ret
+  METHOD [06009980] Boolean <OnSelect>b__1(MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult)
+    locals: 
+    maxstack=8 codeSize=26
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_0006: ldarg.0
+    IL_0007: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1.selection
+    IL_000C: call System.Nullable`1<MegaCrit.Sts2.Core.TestSupport.CardRewardSelection>.get_Value
+    IL_0011: ldfld MegaCrit.Sts2.Core.TestSupport.CardRewardSelection.card
+    IL_0016: ceq
+    IL_0018: ret
+
+==== TYPE MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Rewards.CardReward
+  FIELD <>8__1 : MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0
+  FIELD <rewardComplete>5__2 : Boolean
+  FIELD <endSelection>5__3 : Boolean
+  FIELD <chosenCardIds>5__4 : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>
+  FIELD <cardRewardOption>5__5 : System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative>
+  FIELD <choiceId>5__6 : UInt32
+  FIELD <cardHolder>5__7 : MegaCrit.Sts2.Core.Nodes.Cards.Holders.NCardHolder
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Nullable`1<Int32>>
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult>
+  FIELD <>u__3 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>
+  FIELD <>u__4 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009981] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Rewards.CardReward, 2:Boolean, 3:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler, 4:MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative, 5:System.Nullable`1<Int32>, 6:MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult, 7:System.Nullable`1<Int32>, 8:System.Runtime.CompilerServices.TaskAwaiter`1<System.Nullable`1<Int32>>, 9:MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1, 10:System.Nullable`1<MegaCrit.Sts2.Core.TestSupport.CardRewardSelection>, 11:System.Nullable`1<Int32>, 12:MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult, 13:MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult, 14:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult>, 15:Int32, 16:MegaCrit.Sts2.Core.Entities.Rewards.PostAlternateCardRewardAction, 17:Boolean, 18:MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult, 19:MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult, 20:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>, 21:MegaCrit.Sts2.Core.Nodes.Cards.NCard, 22:System.Runtime.CompilerServices.TaskAwaiter, 23:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.CardModel>, 24:MegaCrit.Sts2.Core.Models.CardModel, 25:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>, 26:MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult, 27:System.Exception
+    maxstack=5 codeSize=2252
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: switch (IL_012E, IL_02B2, IL_053A, IL_06CB)
+    IL_0024: ldc.i4.s 28
+    IL_0026: ldc.i4.1
+    IL_0027: newobj System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_002C: stloc.3
+    IL_002D: ldloca.s 3
+    IL_002F: ldstr "Player "
+    IL_0034: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0039: ldloca.s 3
+    IL_003B: ldloc.1
+    IL_003C: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0041: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_0046: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_004B: ldloca.s 3
+    IL_004D: ldstr " selected card reward"
+    IL_0052: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0057: ldloca.s 3
+    IL_0059: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_005E: ldc.i4.2
+    IL_005F: call MegaCrit.Sts2.Core.Logging.Log.Info
+    IL_0064: ldarg.0
+    IL_0065: ldc.i4.0
+    IL_0066: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<rewardComplete>5__2
+    IL_006B: ldarg.0
+    IL_006C: ldc.i4.0
+    IL_006D: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<endSelection>5__3
+    IL_0072: ldarg.0
+    IL_0073: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>..ctor
+    IL_0078: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<chosenCardIds>5__4
+    IL_007D: ldarg.0
+    IL_007E: ldloc.1
+    IL_007F: call MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative.Generate
+    IL_0084: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardRewardOption>5__5
+    IL_0089: ldloc.1
+    IL_008A: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_008F: call MegaCrit.Sts2.Core.Context.LocalContext.IsMe
+    IL_0094: brfalse IL_06FD
+    IL_0099: ldloc.1
+    IL_009A: ldloc.1
+    IL_009B: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_00A0: ldarg.0
+    IL_00A1: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardRewardOption>5__5
+    IL_00A6: call MegaCrit.Sts2.Core.Nodes.Screens.CardSelection.NCardRewardSelectionScreen.ShowScreen
+    IL_00AB: stfld MegaCrit.Sts2.Core.Rewards.CardReward._currentlyShownScreen
+    IL_00B0: br IL_06FD
+    IL_00B5: ldarg.0
+    IL_00B6: newobj MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0..ctor
+    IL_00BB: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_00C0: ldarg.0
+    IL_00C1: ldloc.1
+    IL_00C2: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._synchronizer
+    IL_00C7: ldloc.1
+    IL_00C8: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_00CD: callvirt MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceSynchronizer.ReserveChoiceId
+    IL_00D2: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<choiceId>5__6
+    IL_00D7: ldloc.1
+    IL_00D8: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_00DD: call MegaCrit.Sts2.Core.Context.LocalContext.IsMe
+    IL_00E2: brfalse IL_0267
+    IL_00E7: ldloc.1
+    IL_00E8: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._currentlyShownScreen
+    IL_00ED: brfalse.s IL_015D
+    IL_00EF: ldloc.1
+    IL_00F0: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._currentlyShownScreen
+    IL_00F5: callvirt MegaCrit.Sts2.Core.Nodes.Screens.CardSelection.NCardRewardSelectionScreen.OptionSelected
+    IL_00FA: callvirt System.Threading.Tasks.Task`1<System.Nullable`1<Int32>>.GetAwaiter
+    IL_00FF: stloc.s 8
+    IL_0101: ldloca.s 8
+    IL_0103: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Nullable`1<Int32>>.get_IsCompleted
+    IL_0108: brtrue.s IL_014B
+    IL_010A: ldarg.0
+    IL_010B: ldc.i4.0
+    IL_010C: dup
+    IL_010D: stloc.0
+    IL_010E: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_0113: ldarg.0
+    IL_0114: ldloc.s 8
+    IL_0116: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__1
+    IL_011B: ldarg.0
+    IL_011C: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_0121: ldloca.s 8
+    IL_0123: ldarg.0
+    IL_0124: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<>
+    IL_0129: leave IL_0871
+    IL_012E: ldarg.0
+    IL_012F: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__1
+    IL_0134: stloc.s 8
+    IL_0136: ldarg.0
+    IL_0137: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__1
+    IL_013C: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.Nullable`1<Int32>>
+    IL_0142: ldarg.0
+    IL_0143: ldc.i4.m1
+    IL_0144: dup
+    IL_0145: stloc.0
+    IL_0146: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_014B: ldloca.s 8
+    IL_014D: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Nullable`1<Int32>>.GetResult
+    IL_0152: stloc.s 7
+    IL_0154: ldloc.s 7
+    IL_0156: stloc.s 5
+    IL_0158: br IL_0243
+    IL_015D: newobj MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1..ctor
+    IL_0162: stloc.s 9
+    IL_0164: ldloc.s 9
+    IL_0166: call MegaCrit.Sts2.Core.Commands.CardSelectCmd.get_Selector
+    IL_016B: dup
+    IL_016C: brtrue.s IL_017B
+    IL_016E: pop
+    IL_016F: ldloca.s 10
+    IL_0171: initobj System.Nullable`1<MegaCrit.Sts2.Core.TestSupport.CardRewardSelection>
+    IL_0177: ldloc.s 10
+    IL_0179: br.s IL_0191
+    IL_017B: ldloc.1
+    IL_017C: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0181: ldarg.0
+    IL_0182: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardRewardOption>5__5
+    IL_0187: callvirt MegaCrit.Sts2.Core.TestSupport.ICardSelector.GetSelectedCardReward
+    IL_018C: newobj System.Nullable`1<MegaCrit.Sts2.Core.TestSupport.CardRewardSelection>..ctor
+    IL_0191: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1.selection
+    IL_0196: ldloc.s 9
+    IL_0198: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1.selection
+    IL_019D: call System.Nullable`1<MegaCrit.Sts2.Core.TestSupport.CardRewardSelection>.get_HasValue
+    IL_01A2: brtrue.s IL_01AF
+    IL_01A4: ldstr "Card selector unset during test!"
+    IL_01A9: newobj System.InvalidOperationException..ctor
+    IL_01AE: throw
+    IL_01AF: ldloc.s 9
+    IL_01B1: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1.selection
+    IL_01B6: call System.Nullable`1<MegaCrit.Sts2.Core.TestSupport.CardRewardSelection>.get_Value
+    IL_01BB: ldfld MegaCrit.Sts2.Core.TestSupport.CardRewardSelection.alternative
+    IL_01C0: brfalse.s IL_01EF
+    IL_01C2: ldloca.s 5
+    IL_01C4: ldloc.1
+    IL_01C5: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_01CA: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Count
+    IL_01CF: ldarg.0
+    IL_01D0: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardRewardOption>5__5
+    IL_01D5: ldloc.s 9
+    IL_01D7: ldftn MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1.<OnSelect>b__0
+    IL_01DD: newobj System.Predicate`1<MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative>..ctor
+    IL_01E2: call MegaCrit.Sts2.Core.Extensions.ListExtensions.FirstIndex<>
+    IL_01E7: add
+    IL_01E8: call System.Nullable`1<Int32>..ctor
+    IL_01ED: br.s IL_0243
+    IL_01EF: ldarg.0
+    IL_01F0: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_01F5: ldloc.s 9
+    IL_01F7: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1.selection
+    IL_01FC: call System.Nullable`1<MegaCrit.Sts2.Core.TestSupport.CardRewardSelection>.get_Value
+    IL_0201: ldfld MegaCrit.Sts2.Core.TestSupport.CardRewardSelection.card
+    IL_0206: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_020B: ldarg.0
+    IL_020C: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_0211: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_0216: brtrue.s IL_0224
+    IL_0218: ldloca.s 11
+    IL_021A: initobj System.Nullable`1<Int32>
+    IL_0220: ldloc.s 11
+    IL_0222: br.s IL_0241
+    IL_0224: ldloc.1
+    IL_0225: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_022A: ldloc.s 9
+    IL_022C: ldftn MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_1.<OnSelect>b__1
+    IL_0232: newobj System.Predicate`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>..ctor
+    IL_0237: call MegaCrit.Sts2.Core.Extensions.ListExtensions.FirstIndex<>
+    IL_023C: newobj System.Nullable`1<Int32>..ctor
+    IL_0241: stloc.s 5
+    IL_0243: ldloc.s 5
+    IL_0245: call MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult.FromIndex
+    IL_024A: stloc.s 6
+    IL_024C: ldloc.1
+    IL_024D: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._synchronizer
+    IL_0252: ldloc.1
+    IL_0253: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0258: ldarg.0
+    IL_0259: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<choiceId>5__6
+    IL_025E: ldloc.s 6
+    IL_0260: callvirt MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceSynchronizer.SyncLocalChoice
+    IL_0265: br.s IL_02E5
+    IL_0267: ldloc.1
+    IL_0268: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._synchronizer
+    IL_026D: ldloc.1
+    IL_026E: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0273: ldarg.0
+    IL_0274: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<choiceId>5__6
+    IL_0279: callvirt MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceSynchronizer.WaitForRemoteChoice
+    IL_027E: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult>.GetAwaiter
+    IL_0283: stloc.s 14
+    IL_0285: ldloca.s 14
+    IL_0287: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult>.get_IsCompleted
+    IL_028C: brtrue.s IL_02CF
+    IL_028E: ldarg.0
+    IL_028F: ldc.i4.1
+    IL_0290: dup
+    IL_0291: stloc.0
+    IL_0292: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_0297: ldarg.0
+    IL_0298: ldloc.s 14
+    IL_029A: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__2
+    IL_029F: ldarg.0
+    IL_02A0: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_02A5: ldloca.s 14
+    IL_02A7: ldarg.0
+    IL_02A8: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<>
+    IL_02AD: leave IL_0871
+    IL_02B2: ldarg.0
+    IL_02B3: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__2
+    IL_02B8: stloc.s 14
+    IL_02BA: ldarg.0
+    IL_02BB: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__2
+    IL_02C0: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult>
+    IL_02C6: ldarg.0
+    IL_02C7: ldc.i4.m1
+    IL_02C8: dup
+    IL_02C9: stloc.0
+    IL_02CA: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_02CF: ldloca.s 14
+    IL_02D1: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult>.GetResult
+    IL_02D6: stloc.s 13
+    IL_02D8: ldloc.s 13
+    IL_02DA: stloc.s 12
+    IL_02DC: ldloc.s 12
+    IL_02DE: callvirt MegaCrit.Sts2.Core.GameActions.PlayerChoiceResult.AsIndexOrNull
+    IL_02E3: stloc.s 5
+    IL_02E5: ldloca.s 5
+    IL_02E7: call System.Nullable`1<Int32>.get_HasValue
+    IL_02EC: brfalse IL_049D
+    IL_02F1: ldloc.s 5
+    IL_02F3: stloc.s 11
+    IL_02F5: ldloc.1
+    IL_02F6: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_02FB: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Count
+    IL_0300: stloc.s 15
+    IL_0302: ldloca.s 11
+    IL_0304: call System.Nullable`1<Int32>.GetValueOrDefault
+    IL_0309: ldloc.s 15
+    IL_030B: clt
+    IL_030D: ldloca.s 11
+    IL_030F: call System.Nullable`1<Int32>.get_HasValue
+    IL_0314: and
+    IL_0315: brfalse.s IL_038B
+    IL_0317: ldarg.0
+    IL_0318: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_031D: ldloc.1
+    IL_031E: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0323: ldloca.s 5
+    IL_0325: call System.Nullable`1<Int32>.get_Value
+    IL_032A: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Item
+    IL_032F: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_0334: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_0339: ldarg.0
+    IL_033A: ldc.i4.1
+    IL_033B: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<rewardComplete>5__2
+    IL_0340: ldarg.0
+    IL_0341: ldloc.1
+    IL_0342: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0347: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_034C: ldloc.1
+    IL_034D: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0352: ldloc.1
+    IL_0353: call MegaCrit.Sts2.Core.Hooks.Hook.ShouldAllowSelectingMoreCardRewards
+    IL_0358: ldc.i4.0
+    IL_0359: ceq
+    IL_035B: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<endSelection>5__3
+    IL_0360: ldarg.0
+    IL_0361: ldloc.1
+    IL_0362: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._currentlyShownScreen
+    IL_0367: dup
+    IL_0368: brtrue.s IL_036E
+    IL_036A: pop
+    IL_036B: ldnull
+    IL_036C: br.s IL_037E
+    IL_036E: ldarg.0
+    IL_036F: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_0374: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_0379: call MegaCrit.Sts2.Core.Nodes.Screens.CardSelection.NCardRewardSelectionScreen.GetCardHolder
+    IL_037E: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardHolder>5__7
+    IL_0383: ldnull
+    IL_0384: stloc.s 4
+    IL_0386: br IL_04C1
+    IL_038B: ldloc.s 5
+    IL_038D: stloc.s 11
+    IL_038F: ldloc.1
+    IL_0390: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0395: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Count
+    IL_039A: ldarg.0
+    IL_039B: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardRewardOption>5__5
+    IL_03A0: callvirt System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative>.get_Count
+    IL_03A5: add
+    IL_03A6: stloc.s 15
+    IL_03A8: ldloca.s 11
+    IL_03AA: call System.Nullable`1<Int32>.GetValueOrDefault
+    IL_03AF: ldloc.s 15
+    IL_03B1: clt
+    IL_03B3: ldloca.s 11
+    IL_03B5: call System.Nullable`1<Int32>.get_HasValue
+    IL_03BA: and
+    IL_03BB: brfalse.s IL_0425
+    IL_03BD: ldarg.0
+    IL_03BE: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardRewardOption>5__5
+    IL_03C3: ldloca.s 5
+    IL_03C5: call System.Nullable`1<Int32>.get_Value
+    IL_03CA: ldloc.1
+    IL_03CB: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_03D0: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Count
+    IL_03D5: sub
+    IL_03D6: callvirt System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative>.get_Item
+    IL_03DB: stloc.s 4
+    IL_03DD: ldarg.0
+    IL_03DE: ldloc.s 4
+    IL_03E0: callvirt MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative.get_AfterSelected
+    IL_03E5: ldc.i4.2
+    IL_03E6: ceq
+    IL_03E8: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<rewardComplete>5__2
+    IL_03ED: ldloc.s 4
+    IL_03EF: callvirt MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative.get_AfterSelected
+    IL_03F4: stloc.s 16
+    IL_03F6: ldloc.s 16
+    IL_03F8: ldc.i4.1
+    IL_03F9: sub
+    IL_03FA: ldc.i4.1
+    IL_03FB: bgt.un.s IL_0402
+    IL_03FD: ldc.i4.1
+    IL_03FE: stloc.s 17
+    IL_0400: br.s IL_0405
+    IL_0402: ldc.i4.0
+    IL_0403: stloc.s 17
+    IL_0405: ldarg.0
+    IL_0406: ldloc.s 17
+    IL_0408: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<endSelection>5__3
+    IL_040D: ldarg.0
+    IL_040E: ldnull
+    IL_040F: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardHolder>5__7
+    IL_0414: ldarg.0
+    IL_0415: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_041A: ldnull
+    IL_041B: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_0420: br IL_04C1
+    IL_0425: ldc.i4.s 82
+    IL_0427: ldc.i4.3
+    IL_0428: newobj System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_042D: stloc.3
+    IL_042E: ldloca.s 3
+    IL_0430: ldstr "Received bad player choice index "
+    IL_0435: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_043A: ldloca.s 3
+    IL_043C: ldloc.s 5
+    IL_043E: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_0443: ldloca.s 3
+    IL_0445: ldstr " for a card reward with "
+    IL_044A: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_044F: ldloca.s 3
+    IL_0451: ldloc.1
+    IL_0452: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0457: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Count
+    IL_045C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_0461: ldloca.s 3
+    IL_0463: ldstr " cards and "
+    IL_0468: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_046D: ldloca.s 3
+    IL_046F: ldarg.0
+    IL_0470: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardRewardOption>5__5
+    IL_0475: callvirt System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative>.get_Count
+    IL_047A: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_047F: ldloca.s 3
+    IL_0481: ldstr " alternatives!"
+    IL_0486: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_048B: ldloca.s 3
+    IL_048D: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_0492: ldc.i4.2
+    IL_0493: call MegaCrit.Sts2.Core.Logging.Log.Error
+    IL_0498: br IL_06FD
+    IL_049D: ldarg.0
+    IL_049E: ldc.i4.0
+    IL_049F: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<rewardComplete>5__2
+    IL_04A4: ldarg.0
+    IL_04A5: ldc.i4.1
+    IL_04A6: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<endSelection>5__3
+    IL_04AB: ldarg.0
+    IL_04AC: ldnull
+    IL_04AD: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardHolder>5__7
+    IL_04B2: ldarg.0
+    IL_04B3: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_04B8: ldnull
+    IL_04B9: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_04BE: ldnull
+    IL_04BF: stloc.s 4
+    IL_04C1: ldarg.0
+    IL_04C2: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_04C7: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_04CC: brtrue.s IL_04D5
+    IL_04CE: ldloc.s 4
+    IL_04D0: ldnull
+    IL_04D1: cgt.un
+    IL_04D3: br.s IL_04D6
+    IL_04D5: ldc.i4.1
+    IL_04D6: ldarg.0
+    IL_04D7: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<rewardComplete>5__2
+    IL_04DC: or
+    IL_04DD: brfalse IL_06EF
+    IL_04E2: ldarg.0
+    IL_04E3: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_04E8: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_04ED: brfalse IL_0687
+    IL_04F2: ldarg.0
+    IL_04F3: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_04F8: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_04FD: ldc.i4.6
+    IL_04FE: ldc.i4.1
+    IL_04FF: ldnull
+    IL_0500: ldc.i4.0
+    IL_0501: call MegaCrit.Sts2.Core.Commands.CardPileCmd.Add
+    IL_0506: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>.GetAwaiter
+    IL_050B: stloc.s 20
+    IL_050D: ldloca.s 20
+    IL_050F: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>.get_IsCompleted
+    IL_0514: brtrue.s IL_0557
+    IL_0516: ldarg.0
+    IL_0517: ldc.i4.2
+    IL_0518: dup
+    IL_0519: stloc.0
+    IL_051A: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_051F: ldarg.0
+    IL_0520: ldloc.s 20
+    IL_0522: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__3
+    IL_0527: ldarg.0
+    IL_0528: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_052D: ldloca.s 20
+    IL_052F: ldarg.0
+    IL_0530: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<>
+    IL_0535: leave IL_0871
+    IL_053A: ldarg.0
+    IL_053B: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__3
+    IL_0540: stloc.s 20
+    IL_0542: ldarg.0
+    IL_0543: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__3
+    IL_0548: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>
+    IL_054E: ldarg.0
+    IL_054F: ldc.i4.m1
+    IL_0550: dup
+    IL_0551: stloc.0
+    IL_0552: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_0557: ldloca.s 20
+    IL_0559: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>.GetResult
+    IL_055E: stloc.s 19
+    IL_0560: ldloc.s 19
+    IL_0562: stloc.s 18
+    IL_0564: ldloc.s 18
+    IL_0566: ldfld MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult.success
+    IL_056B: brfalse IL_06EF
+    IL_0570: ldarg.0
+    IL_0571: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_0576: ldloc.s 18
+    IL_0578: ldfld MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult.cardAdded
+    IL_057D: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_0582: ldarg.0
+    IL_0583: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<chosenCardIds>5__4
+    IL_0588: ldarg.0
+    IL_0589: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_058E: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_0593: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>.Add
+    IL_0598: ldloc.1
+    IL_0599: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_059E: ldarg.0
+    IL_059F: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_05A4: ldftn MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.<OnSelect>b__2
+    IL_05AA: newobj System.Predicate`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>..ctor
+    IL_05AF: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.RemoveAll
+    IL_05B4: pop
+    IL_05B5: ldarg.0
+    IL_05B6: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardHolder>5__7
+    IL_05BB: brfalse.s IL_0622
+    IL_05BD: ldarg.0
+    IL_05BE: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardHolder>5__7
+    IL_05C3: callvirt MegaCrit.Sts2.Core.Nodes.Cards.Holders.NCardHolder.get_CardNode
+    IL_05C8: stloc.s 21
+    IL_05CA: call MegaCrit.Sts2.Core.Nodes.NRun.get_Instance
+    IL_05CF: callvirt MegaCrit.Sts2.Core.Nodes.NRun.get_GlobalUi
+    IL_05D4: ldloc.s 21
+    IL_05D6: callvirt MegaCrit.Sts2.Core.Nodes.CommonUi.NGlobalUi.ReparentCard
+    IL_05DB: ldarg.0
+    IL_05DC: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardHolder>5__7
+    IL_05E1: call MegaCrit.Sts2.Core.Helpers.GodotTreeExtensions.QueueFreeSafely
+    IL_05E6: call MegaCrit.Sts2.Core.Nodes.NRun.get_Instance
+    IL_05EB: callvirt MegaCrit.Sts2.Core.Nodes.NRun.get_GlobalUi
+    IL_05F0: callvirt MegaCrit.Sts2.Core.Nodes.CommonUi.NGlobalUi.get_TopBar
+    IL_05F5: callvirt MegaCrit.Sts2.Core.Nodes.CommonUi.NTopBar.get_TrailContainer
+    IL_05FA: ldloc.s 21
+    IL_05FC: ldc.i4.6
+    IL_05FD: ldc.i4.1
+    IL_05FE: ldarg.0
+    IL_05FF: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_0604: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_0609: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Owner
+    IL_060E: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Character
+    IL_0613: callvirt MegaCrit.Sts2.Core.Models.CharacterModel.get_TrailPath
+    IL_0618: call MegaCrit.Sts2.Core.Nodes.Vfx.NCardFlyVfx.Create
+    IL_061D: call MegaCrit.Sts2.Core.Helpers.GodotTreeExtensions.AddChildSafely
+    IL_0622: ldc.i4.s 34
+    IL_0624: ldc.i4.2
+    IL_0625: newobj System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_062A: stloc.3
+    IL_062B: ldloca.s 3
+    IL_062D: ldstr "Player "
+    IL_0632: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0637: ldloca.s 3
+    IL_0639: ldloc.1
+    IL_063A: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_063F: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_0644: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_0649: ldloca.s 3
+    IL_064B: ldstr " obtained "
+    IL_0650: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0655: ldloca.s 3
+    IL_0657: ldarg.0
+    IL_0658: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_065D: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<>c__DisplayClass49_0.obtainedCard
+    IL_0662: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0667: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_066C: ldloca.s 3
+    IL_066E: ldstr " from card reward"
+    IL_0673: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0678: ldloca.s 3
+    IL_067A: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_067F: ldc.i4.2
+    IL_0680: call MegaCrit.Sts2.Core.Logging.Log.Info
+    IL_0685: br.s IL_06EF
+    IL_0687: ldloc.s 4
+    IL_0689: brfalse.s IL_06EF
+    IL_068B: ldloc.s 4
+    IL_068D: callvirt MegaCrit.Sts2.Core.Entities.CardRewardAlternatives.CardRewardAlternative.get_OnSelect
+    IL_0692: callvirt System.Func`1<System.Threading.Tasks.Task>.Invoke
+    IL_0697: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_069C: stloc.s 22
+    IL_069E: ldloca.s 22
+    IL_06A0: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_06A5: brtrue.s IL_06E8
+    IL_06A7: ldarg.0
+    IL_06A8: ldc.i4.3
+    IL_06A9: dup
+    IL_06AA: stloc.0
+    IL_06AB: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_06B0: ldarg.0
+    IL_06B1: ldloc.s 22
+    IL_06B3: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__4
+    IL_06B8: ldarg.0
+    IL_06B9: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_06BE: ldloca.s 22
+    IL_06C0: ldarg.0
+    IL_06C1: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<>
+    IL_06C6: leave IL_0871
+    IL_06CB: ldarg.0
+    IL_06CC: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__4
+    IL_06D1: stloc.s 22
+    IL_06D3: ldarg.0
+    IL_06D4: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>u__4
+    IL_06D9: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_06DF: ldarg.0
+    IL_06E0: ldc.i4.m1
+    IL_06E1: dup
+    IL_06E2: stloc.0
+    IL_06E3: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_06E8: ldloca.s 22
+    IL_06EA: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_06EF: ldarg.0
+    IL_06F0: ldnull
+    IL_06F1: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>8__1
+    IL_06F6: ldarg.0
+    IL_06F7: ldnull
+    IL_06F8: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardHolder>5__7
+    IL_06FD: ldarg.0
+    IL_06FE: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<endSelection>5__3
+    IL_0703: brfalse IL_00B5
+    IL_0708: ldloc.1
+    IL_0709: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_070E: ldloc.1
+    IL_070F: ldftn MegaCrit.Sts2.Core.Rewards.CardReward.OnRelicObtained
+    IL_0715: newobj System.Action`1<MegaCrit.Sts2.Core.Models.RelicModel>..ctor
+    IL_071A: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.remove_RelicObtained
+    IL_071F: ldarg.0
+    IL_0720: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<chosenCardIds>5__4
+    IL_0725: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>.GetEnumerator
+    IL_072A: stloc.s 23
+    IL_072C: br.s IL_0769
+    IL_072E: ldloca.s 23
+    IL_0730: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.CardModel>.get_Current
+    IL_0735: stloc.s 24
+    IL_0737: ldloc.1
+    IL_0738: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_073D: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0742: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_0747: ldloc.1
+    IL_0748: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_074D: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_0752: callvirt MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_0757: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.get_CardChoices
+    IL_075C: ldloc.s 24
+    IL_075E: ldc.i4.1
+    IL_075F: newobj MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry..ctor
+    IL_0764: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry>.Add
+    IL_0769: ldloca.s 23
+    IL_076B: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.CardModel>.MoveNext
+    IL_0770: brtrue.s IL_072E
+    IL_0772: leave.s IL_0786
+    IL_0774: ldloc.0
+    IL_0775: ldc.i4.0
+    IL_0776: bge.s IL_0785
+    IL_0778: ldloca.s 23
+    IL_077A: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0780: callvirt System.IDisposable.Dispose
+    IL_0785: endfinally
+    IL_0786: ldarg.0
+    IL_0787: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<rewardComplete>5__2
+    IL_078C: brfalse.s IL_07FA
+    IL_078E: ldloc.1
+    IL_078F: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._cards
+    IL_0794: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.GetEnumerator
+    IL_0799: stloc.s 25
+    IL_079B: br.s IL_07DD
+    IL_079D: ldloca.s 25
+    IL_079F: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Current
+    IL_07A4: stloc.s 26
+    IL_07A6: ldloc.1
+    IL_07A7: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_07AC: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_07B1: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_07B6: ldloc.1
+    IL_07B7: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_07BC: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_07C1: callvirt MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_07C6: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.get_CardChoices
+    IL_07CB: ldloc.s 26
+    IL_07CD: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_07D2: ldc.i4.0
+    IL_07D3: newobj MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry..ctor
+    IL_07D8: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry>.Add
+    IL_07DD: ldloca.s 25
+    IL_07DF: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.MoveNext
+    IL_07E4: brtrue.s IL_079D
+    IL_07E6: leave.s IL_07FA
+    IL_07E8: ldloc.0
+    IL_07E9: ldc.i4.0
+    IL_07EA: bge.s IL_07F9
+    IL_07EC: ldloca.s 25
+    IL_07EE: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>
+    IL_07F4: callvirt System.IDisposable.Dispose
+    IL_07F9: endfinally
+    IL_07FA: ldloc.1
+    IL_07FB: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._currentlyShownScreen
+    IL_0800: brfalse.s IL_081F
+    IL_0802: call MegaCrit.Sts2.Core.Nodes.Screens.Overlays.NOverlayStack.get_Instance
+    IL_0807: dup
+    IL_0808: brtrue.s IL_080D
+    IL_080A: pop
+    IL_080B: br.s IL_0818
+    IL_080D: ldloc.1
+    IL_080E: ldfld MegaCrit.Sts2.Core.Rewards.CardReward._currentlyShownScreen
+    IL_0813: call MegaCrit.Sts2.Core.Nodes.Screens.Overlays.NOverlayStack.Remove
+    IL_0818: ldloc.1
+    IL_0819: ldnull
+    IL_081A: stfld MegaCrit.Sts2.Core.Rewards.CardReward._currentlyShownScreen
+    IL_081F: ldarg.0
+    IL_0820: ldfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<rewardComplete>5__2
+    IL_0825: stloc.2
+    IL_0826: leave.s IL_084F
+    IL_0828: stloc.s 27
+    IL_082A: ldarg.0
+    IL_082B: ldc.i4.s -2
+    IL_082D: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_0832: ldarg.0
+    IL_0833: ldnull
+    IL_0834: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<chosenCardIds>5__4
+    IL_0839: ldarg.0
+    IL_083A: ldnull
+    IL_083B: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardRewardOption>5__5
+    IL_0840: ldarg.0
+    IL_0841: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_0846: ldloc.s 27
+    IL_0848: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetException
+    IL_084D: leave.s IL_0871
+    IL_084F: ldarg.0
+    IL_0850: ldc.i4.s -2
+    IL_0852: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>1__state
+    IL_0857: ldarg.0
+    IL_0858: ldnull
+    IL_0859: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<chosenCardIds>5__4
+    IL_085E: ldarg.0
+    IL_085F: ldnull
+    IL_0860: stfld MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<cardRewardOption>5__5
+    IL_0865: ldarg.0
+    IL_0866: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_086B: ldloc.2
+    IL_086C: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetResult
+    IL_0871: ret
+  METHOD [06009982] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Rewards.CardReward/<OnSelect>d__49.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetStateMachine
+    IL_000C: ret

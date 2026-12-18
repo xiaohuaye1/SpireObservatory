@@ -1,0 +1,212 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Relics.Cauldron : MegaCrit.Sts2.Core.Models.RelicModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD _potionsKey : String = "Potions"
+  FIELD _testPotions : MegaCrit.Sts2.Core.Models.PotionModel[]
+  PROP Rarity : MegaCrit.Sts2.Core.Entities.Relics.RelicRarity
+  PROP HasUponPickupEffect : Boolean
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  METHOD [06001D19] virtual MegaCrit.Sts2.Core.Entities.Relics.RelicRarity get_Rarity()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.5
+    IL_0001: ret
+  METHOD [06001D1A] virtual Boolean get_HasUponPickupEffect()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06001D1B] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+    locals: 
+    maxstack=8 codeSize=23
+    IL_0000: ldstr "Potions"
+    IL_0005: ldc.i4.5
+    IL_0006: newobj System.Decimal..ctor
+    IL_000B: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar..ctor
+    IL_0010: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>..ctor
+    IL_0015: ret
+  METHOD [06001D1C] virtual System.Threading.Tasks.Task AfterObtained()
+    locals: 0:MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [06001D1D] System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward> GenerateRewards()
+    locals: 0:Int32, 1:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>, 2:Int32, 3:Int32
+    maxstack=4 codeSize=123
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.RelicModel.get_DynamicVars
+    IL_0006: ldstr "Potions"
+    IL_000B: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Item
+    IL_0010: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.get_IntValue
+    IL_0015: stloc.0
+    IL_0016: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>..ctor
+    IL_001B: stloc.1
+    IL_001C: call MegaCrit.Sts2.Core.TestSupport.TestMode.get_IsOn
+    IL_0021: brfalse.s IL_0050
+    IL_0023: ldc.i4.0
+    IL_0024: stloc.2
+    IL_0025: br.s IL_004A
+    IL_0027: ldloc.1
+    IL_0028: ldsfld MegaCrit.Sts2.Core.Models.Relics.Cauldron._testPotions
+    IL_002D: ldloc.2
+    IL_002E: ldloc.0
+    IL_002F: rem
+    IL_0030: ldelem.ref
+    IL_0031: callvirt MegaCrit.Sts2.Core.Models.PotionModel.ToMutable
+    IL_0036: ldarg.0
+    IL_0037: call MegaCrit.Sts2.Core.Models.RelicModel.get_Owner
+    IL_003C: newobj MegaCrit.Sts2.Core.Rewards.PotionReward..ctor
+    IL_0041: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>.Add
+    IL_0046: ldloc.2
+    IL_0047: ldc.i4.1
+    IL_0048: add
+    IL_0049: stloc.2
+    IL_004A: ldloc.2
+    IL_004B: ldloc.0
+    IL_004C: blt.s IL_0027
+    IL_004E: br.s IL_006D
+    IL_0050: ldc.i4.0
+    IL_0051: stloc.3
+    IL_0052: br.s IL_0069
+    IL_0054: ldloc.1
+    IL_0055: ldarg.0
+    IL_0056: call MegaCrit.Sts2.Core.Models.RelicModel.get_Owner
+    IL_005B: newobj MegaCrit.Sts2.Core.Rewards.PotionReward..ctor
+    IL_0060: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>.Add
+    IL_0065: ldloc.3
+    IL_0066: ldc.i4.1
+    IL_0067: add
+    IL_0068: stloc.3
+    IL_0069: ldloc.3
+    IL_006A: ldloc.0
+    IL_006B: blt.s IL_0054
+    IL_006D: ldloc.1
+    IL_006E: ret
+  METHOD [06001D1E] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.RelicModel..ctor
+    IL_0006: ret
+  METHOD [06001D1F] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=53
+    IL_0000: ldc.i4.5
+    IL_0001: newarr MegaCrit.Sts2.Core.Models.PotionModel
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: call MegaCrit.Sts2.Core.Models.ModelDb.Potion<MegaCrit.Sts2.Core.Models.Potions.FlexPotion>
+    IL_000D: stelem.ref
+    IL_000E: dup
+    IL_000F: ldc.i4.1
+    IL_0010: call MegaCrit.Sts2.Core.Models.ModelDb.Potion<MegaCrit.Sts2.Core.Models.Potions.WeakPotion>
+    IL_0015: stelem.ref
+    IL_0016: dup
+    IL_0017: ldc.i4.2
+    IL_0018: call MegaCrit.Sts2.Core.Models.ModelDb.Potion<MegaCrit.Sts2.Core.Models.Potions.VulnerablePotion>
+    IL_001D: stelem.ref
+    IL_001E: dup
+    IL_001F: ldc.i4.3
+    IL_0020: call MegaCrit.Sts2.Core.Models.ModelDb.Potion<MegaCrit.Sts2.Core.Models.Potions.StrengthPotion>
+    IL_0025: stelem.ref
+    IL_0026: dup
+    IL_0027: ldc.i4.4
+    IL_0028: call MegaCrit.Sts2.Core.Models.ModelDb.Potion<MegaCrit.Sts2.Core.Models.Potions.DexterityPotion>
+    IL_002D: stelem.ref
+    IL_002E: stsfld MegaCrit.Sts2.Core.Models.Relics.Cauldron._testPotions
+    IL_0033: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Relics.Cauldron
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009BCB] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Relics.Cauldron, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Exception
+    maxstack=3 codeSize=192
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0051
+    IL_0011: ldloc.1
+    IL_0012: call MegaCrit.Sts2.Core.Models.RelicModel.get_Owner
+    IL_0017: ldloc.1
+    IL_0018: call MegaCrit.Sts2.Core.Models.Relics.Cauldron.GenerateRewards
+    IL_001D: call MegaCrit.Sts2.Core.Commands.RewardsCmd.OfferCustom
+    IL_0022: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0027: stloc.2
+    IL_0028: ldloca.s 2
+    IL_002A: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_002F: brtrue.s IL_006D
+    IL_0031: ldarg.0
+    IL_0032: ldc.i4.0
+    IL_0033: dup
+    IL_0034: stloc.0
+    IL_0035: stfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>1__state
+    IL_003A: ldarg.0
+    IL_003B: ldloc.2
+    IL_003C: stfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>u__1
+    IL_0041: ldarg.0
+    IL_0042: ldflda MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>t__builder
+    IL_0047: ldloca.s 2
+    IL_0049: ldarg.0
+    IL_004A: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8>
+    IL_004F: leave.s IL_00A0
+    IL_0051: ldarg.0
+    IL_0052: ldfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>u__1
+    IL_0057: stloc.2
+    IL_0058: ldarg.0
+    IL_0059: ldflda MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>u__1
+    IL_005E: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0064: ldarg.0
+    IL_0065: ldc.i4.m1
+    IL_0066: dup
+    IL_0067: stloc.0
+    IL_0068: stfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>1__state
+    IL_006D: ldloca.s 2
+    IL_006F: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0074: leave.s IL_008D
+    IL_0076: stloc.3
+    IL_0077: ldarg.0
+    IL_0078: ldc.i4.s -2
+    IL_007A: stfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>1__state
+    IL_007F: ldarg.0
+    IL_0080: ldflda MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>t__builder
+    IL_0085: ldloc.3
+    IL_0086: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_008B: leave.s IL_00A0
+    IL_008D: ldarg.0
+    IL_008E: ldc.i4.s -2
+    IL_0090: stfld MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>1__state
+    IL_0095: ldarg.0
+    IL_0096: ldflda MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>t__builder
+    IL_009B: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_00A0: ret
+  METHOD [06009BCC] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Relics.Cauldron/<AfterObtained>d__8.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

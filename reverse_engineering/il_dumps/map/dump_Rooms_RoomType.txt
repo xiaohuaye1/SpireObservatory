@@ -1,0 +1,31 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Rooms.RoomType : System.Enum ====
+attrs: Public, Sealed
+  FIELD value__ : Int32
+  FIELD Unassigned : MegaCrit.Sts2.Core.Rooms.RoomType = 0
+  FIELD Monster : MegaCrit.Sts2.Core.Rooms.RoomType = 1
+  FIELD Elite : MegaCrit.Sts2.Core.Rooms.RoomType = 2
+  FIELD Boss : MegaCrit.Sts2.Core.Rooms.RoomType = 3
+  FIELD Treasure : MegaCrit.Sts2.Core.Rooms.RoomType = 4
+  FIELD Shop : MegaCrit.Sts2.Core.Rooms.RoomType = 5
+  FIELD Event : MegaCrit.Sts2.Core.Rooms.RoomType = 6
+  FIELD RestSite : MegaCrit.Sts2.Core.Rooms.RoomType = 7
+  FIELD Map : MegaCrit.Sts2.Core.Rooms.RoomType = 8
+
+==== TYPE MegaCrit.Sts2.Core.Rooms.RoomTypeExtensions : System.Object ====
+attrs: Public, Abstract, Sealed, BeforeFieldInit
+  METHOD [06000E5F] static Boolean IsCombatRoom(MegaCrit.Sts2.Core.Rooms.RoomType)
+    locals: 0:Boolean
+    maxstack=2 codeSize=26
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.1
+    IL_0002: sub
+    IL_0003: ldc.i4.2
+    IL_0004: bgt.un.s IL_000A
+    IL_0006: ldc.i4.1
+    IL_0007: stloc.0
+    IL_0008: br.s IL_000C
+    IL_000A: ldc.i4.0
+    IL_000B: stloc.0
+    IL_000C: ldloc.0
+    IL_000D: ret

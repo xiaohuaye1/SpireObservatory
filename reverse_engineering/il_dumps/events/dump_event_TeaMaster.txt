@@ -1,0 +1,582 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Events.TeaMaster : MegaCrit.Sts2.Core.Models.EventModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD _boneTeaCostKey : String = "BoneTeaCost"
+  FIELD _emberTeaCostKey : String = "EmberTeaCost"
+  FIELD _boneTeaCost : Int32 = 50
+  FIELD _emberTeaCost : Int32 = 150
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  METHOD [06003694] virtual Boolean IsAllowed(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 
+    maxstack=8 codeSize=55
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentActIndex
+    IL_0006: ldc.i4.2
+    IL_0007: bge.s IL_0034
+    IL_0009: ldarg.1
+    IL_000A: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.get_Players
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<>c.<>9__4_0
+    IL_0014: dup
+    IL_0015: brtrue.s IL_002E
+    IL_0017: pop
+    IL_0018: ldsfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<>c.<>9
+    IL_001D: ldftn MegaCrit.Sts2.Core.Models.Events.TeaMaster/<>c.<IsAllowed>b__4_0
+    IL_0023: newobj System.Func`2<MegaCrit.Sts2.Core.Entities.Players.Player, Boolean>..ctor
+    IL_0028: dup
+    IL_0029: stsfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<>c.<>9__4_0
+    IL_002E: call System.Linq.Enumerable.All<MegaCrit.Sts2.Core.Entities.Players.Player>
+    IL_0033: ret
+    IL_0034: ldc.i4.0
+    IL_0035: ret
+  METHOD [06003695] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+    locals: 
+    maxstack=5 codeSize=151
+    IL_0000: ldc.i4.5
+    IL_0001: newarr MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldstr "BoneTeaCost"
+    IL_000D: ldc.i4.s 50
+    IL_000F: newobj System.Decimal..ctor
+    IL_0014: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar..ctor
+    IL_0019: stelem.ref
+    IL_001A: dup
+    IL_001B: ldc.i4.1
+    IL_001C: ldstr "EmberTeaCost"
+    IL_0021: ldc.i4 150
+    IL_0026: newobj System.Decimal..ctor
+    IL_002B: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar..ctor
+    IL_0030: stelem.ref
+    IL_0031: dup
+    IL_0032: ldc.i4.2
+    IL_0033: ldstr "BoneTeaDescription"
+    IL_0038: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.BoneTea>
+    IL_003D: callvirt MegaCrit.Sts2.Core.Models.RelicModel.get_DynamicDescription
+    IL_0042: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_0047: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar..ctor
+    IL_004C: stelem.ref
+    IL_004D: dup
+    IL_004E: ldc.i4.3
+    IL_004F: ldstr "EmberTeaDescription"
+    IL_0054: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.EmberTea>
+    IL_0059: callvirt MegaCrit.Sts2.Core.Models.RelicModel.get_DynamicDescription
+    IL_005E: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_0063: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar..ctor
+    IL_0068: stelem.ref
+    IL_0069: dup
+    IL_006A: ldc.i4.4
+    IL_006B: ldstr "TeaOfDiscourtesyDescription"
+    IL_0070: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>
+    IL_0075: callvirt MegaCrit.Sts2.Core.Models.RelicModel.get_DynamicDescription
+    IL_007A: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_007F: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar..ctor
+    IL_0084: stelem.ref
+    IL_0085: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>..ctor
+    IL_008A: ret
+  METHOD [06003696] virtual System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> GenerateInitialOptions()
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>
+    maxstack=5 codeSize=260
+    IL_0000: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_0005: stloc.0
+    IL_0006: ldarg.0
+    IL_0007: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_000C: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Gold
+    IL_0011: call System.Decimal.op_Implicit
+    IL_0016: ldarg.0
+    IL_0017: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_001C: ldstr "BoneTeaCost"
+    IL_0021: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Item
+    IL_0026: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.get_BaseValue
+    IL_002B: call System.Decimal.op_GreaterThanOrEqual
+    IL_0030: brfalse.s IL_0056
+    IL_0032: ldloc.0
+    IL_0033: ldarg.0
+    IL_0034: ldarg.0
+    IL_0035: ldftn MegaCrit.Sts2.Core.Models.Events.TeaMaster.BoneTea
+    IL_003B: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_0040: ldstr "TEA_MASTER.pages.INITIAL.options.BONE_TEA"
+    IL_0045: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromRelicExcludingItself<MegaCrit.Sts2.Core.Models.Relics.BoneTea>
+    IL_004A: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_004F: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_0054: br.s IL_006D
+    IL_0056: ldloc.0
+    IL_0057: ldarg.0
+    IL_0058: ldnull
+    IL_0059: ldstr "TEA_MASTER.pages.INITIAL.options.BONE_TEA_LOCKED"
+    IL_005E: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_0063: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0068: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_006D: ldarg.0
+    IL_006E: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0073: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Gold
+    IL_0078: call System.Decimal.op_Implicit
+    IL_007D: ldarg.0
+    IL_007E: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_0083: ldstr "EmberTeaCost"
+    IL_0088: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Item
+    IL_008D: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.get_BaseValue
+    IL_0092: call System.Decimal.op_GreaterThanOrEqual
+    IL_0097: brfalse.s IL_00BD
+    IL_0099: ldloc.0
+    IL_009A: ldarg.0
+    IL_009B: ldarg.0
+    IL_009C: ldftn MegaCrit.Sts2.Core.Models.Events.TeaMaster.EmberTea
+    IL_00A2: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_00A7: ldstr "TEA_MASTER.pages.INITIAL.options.EMBER_TEA"
+    IL_00AC: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromRelicExcludingItself<MegaCrit.Sts2.Core.Models.Relics.EmberTea>
+    IL_00B1: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_00B6: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_00BB: br.s IL_00D4
+    IL_00BD: ldloc.0
+    IL_00BE: ldarg.0
+    IL_00BF: ldnull
+    IL_00C0: ldstr "TEA_MASTER.pages.INITIAL.options.EMBER_TEA_LOCKED"
+    IL_00C5: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_00CA: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_00CF: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_00D4: ldloc.0
+    IL_00D5: ldarg.0
+    IL_00D6: ldarg.0
+    IL_00D7: ldftn MegaCrit.Sts2.Core.Models.Events.TeaMaster.TeaOfDiscourtesy
+    IL_00DD: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_00E2: ldstr "TEA_MASTER.pages.INITIAL.options.TEA_OF_DISCOURTESY"
+    IL_00E7: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromRelicExcludingItself<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>
+    IL_00EC: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_00F1: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_00F6: ldloc.0
+    IL_00F7: ret
+  METHOD [06003697] System.Threading.Tasks.Task BoneTea()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [06003698] System.Threading.Tasks.Task EmberTea()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [06003699] System.Threading.Tasks.Task TeaOfDiscourtesy()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600369A] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel..ctor
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.TeaMaster/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Models.Events.TeaMaster/<>c
+  FIELD <>9__4_0 : System.Func`2<MegaCrit.Sts2.Core.Entities.Players.Player, Boolean>
+  METHOD [0600A6B7] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.Events.TeaMaster/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<>c.<>9
+    IL_000A: ret
+  METHOD [0600A6B8] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600A6B9] Boolean <IsAllowed>b__4_0(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Gold
+    IL_0006: ldc.i4 150
+    IL_000B: clt
+    IL_000D: ldc.i4.0
+    IL_000E: ceq
+    IL_0010: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.TeaMaster
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.BoneTea>
+  METHOD [0600A6BA] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.TeaMaster, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.BoneTea>, 4:System.Exception
+    maxstack=3 codeSize=328
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_006B
+    IL_0011: ldloc.0
+    IL_0012: ldc.i4.1
+    IL_0013: beq IL_00C8
+    IL_0018: ldloc.1
+    IL_0019: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_001E: ldstr "BoneTeaCost"
+    IL_0023: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Item
+    IL_0028: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.get_BaseValue
+    IL_002D: ldloc.1
+    IL_002E: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0033: ldc.i4.1
+    IL_0034: call MegaCrit.Sts2.Core.Commands.PlayerCmd.LoseGold
+    IL_0039: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_003E: stloc.2
+    IL_003F: ldloca.s 2
+    IL_0041: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0046: brtrue.s IL_0087
+    IL_0048: ldarg.0
+    IL_0049: ldc.i4.0
+    IL_004A: dup
+    IL_004B: stloc.0
+    IL_004C: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>1__state
+    IL_0051: ldarg.0
+    IL_0052: ldloc.2
+    IL_0053: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>u__1
+    IL_0058: ldarg.0
+    IL_0059: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>t__builder
+    IL_005E: ldloca.s 2
+    IL_0060: ldarg.0
+    IL_0061: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8>
+    IL_0066: leave IL_012B
+    IL_006B: ldarg.0
+    IL_006C: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>u__1
+    IL_0071: stloc.2
+    IL_0072: ldarg.0
+    IL_0073: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>u__1
+    IL_0078: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_007E: ldarg.0
+    IL_007F: ldc.i4.m1
+    IL_0080: dup
+    IL_0081: stloc.0
+    IL_0082: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>1__state
+    IL_0087: ldloca.s 2
+    IL_0089: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_008E: ldloc.1
+    IL_008F: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0094: call MegaCrit.Sts2.Core.Commands.RelicCmd.Obtain<MegaCrit.Sts2.Core.Models.Relics.BoneTea>
+    IL_0099: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Models.Relics.BoneTea>.GetAwaiter
+    IL_009E: stloc.3
+    IL_009F: ldloca.s 3
+    IL_00A1: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.BoneTea>.get_IsCompleted
+    IL_00A6: brtrue.s IL_00E4
+    IL_00A8: ldarg.0
+    IL_00A9: ldc.i4.1
+    IL_00AA: dup
+    IL_00AB: stloc.0
+    IL_00AC: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>1__state
+    IL_00B1: ldarg.0
+    IL_00B2: ldloc.3
+    IL_00B3: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>u__2
+    IL_00B8: ldarg.0
+    IL_00B9: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>t__builder
+    IL_00BE: ldloca.s 3
+    IL_00C0: ldarg.0
+    IL_00C1: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.BoneTea>, MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8>
+    IL_00C6: leave.s IL_012B
+    IL_00C8: ldarg.0
+    IL_00C9: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>u__2
+    IL_00CE: stloc.3
+    IL_00CF: ldarg.0
+    IL_00D0: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>u__2
+    IL_00D5: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.BoneTea>
+    IL_00DB: ldarg.0
+    IL_00DC: ldc.i4.m1
+    IL_00DD: dup
+    IL_00DE: stloc.0
+    IL_00DF: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>1__state
+    IL_00E4: ldloca.s 3
+    IL_00E6: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.BoneTea>.GetResult
+    IL_00EB: pop
+    IL_00EC: ldloc.1
+    IL_00ED: ldloc.1
+    IL_00EE: ldstr "TEA_MASTER.pages.DONE.description"
+    IL_00F3: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_00F8: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_00FD: leave.s IL_0118
+    IL_00FF: stloc.s 4
+    IL_0101: ldarg.0
+    IL_0102: ldc.i4.s -2
+    IL_0104: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>1__state
+    IL_0109: ldarg.0
+    IL_010A: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>t__builder
+    IL_010F: ldloc.s 4
+    IL_0111: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0116: leave.s IL_012B
+    IL_0118: ldarg.0
+    IL_0119: ldc.i4.s -2
+    IL_011B: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>1__state
+    IL_0120: ldarg.0
+    IL_0121: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>t__builder
+    IL_0126: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_012B: ret
+  METHOD [0600A6BB] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<BoneTea>d__8.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.TeaMaster
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.EmberTea>
+  METHOD [0600A6BC] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.TeaMaster, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.EmberTea>, 4:System.Exception
+    maxstack=3 codeSize=328
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_006B
+    IL_0011: ldloc.0
+    IL_0012: ldc.i4.1
+    IL_0013: beq IL_00C8
+    IL_0018: ldloc.1
+    IL_0019: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_001E: ldstr "EmberTeaCost"
+    IL_0023: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Item
+    IL_0028: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.get_BaseValue
+    IL_002D: ldloc.1
+    IL_002E: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0033: ldc.i4.1
+    IL_0034: call MegaCrit.Sts2.Core.Commands.PlayerCmd.LoseGold
+    IL_0039: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_003E: stloc.2
+    IL_003F: ldloca.s 2
+    IL_0041: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0046: brtrue.s IL_0087
+    IL_0048: ldarg.0
+    IL_0049: ldc.i4.0
+    IL_004A: dup
+    IL_004B: stloc.0
+    IL_004C: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>1__state
+    IL_0051: ldarg.0
+    IL_0052: ldloc.2
+    IL_0053: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>u__1
+    IL_0058: ldarg.0
+    IL_0059: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>t__builder
+    IL_005E: ldloca.s 2
+    IL_0060: ldarg.0
+    IL_0061: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9>
+    IL_0066: leave IL_012B
+    IL_006B: ldarg.0
+    IL_006C: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>u__1
+    IL_0071: stloc.2
+    IL_0072: ldarg.0
+    IL_0073: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>u__1
+    IL_0078: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_007E: ldarg.0
+    IL_007F: ldc.i4.m1
+    IL_0080: dup
+    IL_0081: stloc.0
+    IL_0082: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>1__state
+    IL_0087: ldloca.s 2
+    IL_0089: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_008E: ldloc.1
+    IL_008F: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0094: call MegaCrit.Sts2.Core.Commands.RelicCmd.Obtain<MegaCrit.Sts2.Core.Models.Relics.EmberTea>
+    IL_0099: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Models.Relics.EmberTea>.GetAwaiter
+    IL_009E: stloc.3
+    IL_009F: ldloca.s 3
+    IL_00A1: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.EmberTea>.get_IsCompleted
+    IL_00A6: brtrue.s IL_00E4
+    IL_00A8: ldarg.0
+    IL_00A9: ldc.i4.1
+    IL_00AA: dup
+    IL_00AB: stloc.0
+    IL_00AC: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>1__state
+    IL_00B1: ldarg.0
+    IL_00B2: ldloc.3
+    IL_00B3: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>u__2
+    IL_00B8: ldarg.0
+    IL_00B9: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>t__builder
+    IL_00BE: ldloca.s 3
+    IL_00C0: ldarg.0
+    IL_00C1: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.EmberTea>, MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9>
+    IL_00C6: leave.s IL_012B
+    IL_00C8: ldarg.0
+    IL_00C9: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>u__2
+    IL_00CE: stloc.3
+    IL_00CF: ldarg.0
+    IL_00D0: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>u__2
+    IL_00D5: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.EmberTea>
+    IL_00DB: ldarg.0
+    IL_00DC: ldc.i4.m1
+    IL_00DD: dup
+    IL_00DE: stloc.0
+    IL_00DF: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>1__state
+    IL_00E4: ldloca.s 3
+    IL_00E6: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.EmberTea>.GetResult
+    IL_00EB: pop
+    IL_00EC: ldloc.1
+    IL_00ED: ldloc.1
+    IL_00EE: ldstr "TEA_MASTER.pages.DONE.description"
+    IL_00F3: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_00F8: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_00FD: leave.s IL_0118
+    IL_00FF: stloc.s 4
+    IL_0101: ldarg.0
+    IL_0102: ldc.i4.s -2
+    IL_0104: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>1__state
+    IL_0109: ldarg.0
+    IL_010A: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>t__builder
+    IL_010F: ldloc.s 4
+    IL_0111: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0116: leave.s IL_012B
+    IL_0118: ldarg.0
+    IL_0119: ldc.i4.s -2
+    IL_011B: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>1__state
+    IL_0120: ldarg.0
+    IL_0121: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>t__builder
+    IL_0126: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_012B: ret
+  METHOD [0600A6BD] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<EmberTea>d__9.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.TeaMaster
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>
+  METHOD [0600A6BE] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.TeaMaster, 2:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>, 3:System.Exception
+    maxstack=3 codeSize=204
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_004B
+    IL_0011: ldloc.1
+    IL_0012: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0017: call MegaCrit.Sts2.Core.Commands.RelicCmd.Obtain<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>
+    IL_001C: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>.GetAwaiter
+    IL_0021: stloc.2
+    IL_0022: ldloca.s 2
+    IL_0024: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>.get_IsCompleted
+    IL_0029: brtrue.s IL_0067
+    IL_002B: ldarg.0
+    IL_002C: ldc.i4.0
+    IL_002D: dup
+    IL_002E: stloc.0
+    IL_002F: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>1__state
+    IL_0034: ldarg.0
+    IL_0035: ldloc.2
+    IL_0036: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>u__1
+    IL_003B: ldarg.0
+    IL_003C: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>t__builder
+    IL_0041: ldloca.s 2
+    IL_0043: ldarg.0
+    IL_0044: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>, MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10>
+    IL_0049: leave.s IL_00AC
+    IL_004B: ldarg.0
+    IL_004C: ldfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>u__1
+    IL_0051: stloc.2
+    IL_0052: ldarg.0
+    IL_0053: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>u__1
+    IL_0058: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>
+    IL_005E: ldarg.0
+    IL_005F: ldc.i4.m1
+    IL_0060: dup
+    IL_0061: stloc.0
+    IL_0062: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>1__state
+    IL_0067: ldloca.s 2
+    IL_0069: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.TeaOfDiscourtesy>.GetResult
+    IL_006E: pop
+    IL_006F: ldloc.1
+    IL_0070: ldloc.1
+    IL_0071: ldstr "TEA_MASTER.pages.TEA_OF_DISCOURTESY.description"
+    IL_0076: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_007B: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_0080: leave.s IL_0099
+    IL_0082: stloc.3
+    IL_0083: ldarg.0
+    IL_0084: ldc.i4.s -2
+    IL_0086: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>1__state
+    IL_008B: ldarg.0
+    IL_008C: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>t__builder
+    IL_0091: ldloc.3
+    IL_0092: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0097: leave.s IL_00AC
+    IL_0099: ldarg.0
+    IL_009A: ldc.i4.s -2
+    IL_009C: stfld MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>1__state
+    IL_00A1: ldarg.0
+    IL_00A2: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>t__builder
+    IL_00A7: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_00AC: ret
+  METHOD [0600A6BF] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.TeaMaster/<TeaOfDiscourtesy>d__10.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

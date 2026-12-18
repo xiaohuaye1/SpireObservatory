@@ -1,0 +1,178 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Factories.PotionFactory : System.Object ====
+attrs: Public, Abstract, Sealed, BeforeFieldInit
+  FIELD _rareChance : Single = 0.1
+  FIELD _rareThreshold : Single = 0.1
+  FIELD _uncommonChance : Single = 0.25
+  FIELD _uncommonThreshold : Single = 0.35
+  METHOD [06004F18] static MegaCrit.Sts2.Core.Models.PotionModel CreateRandomPotionOutOfCombat(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Random.Rng, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>)
+    locals: 
+    maxstack=8 codeSize=16
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.1
+    IL_0002: ldarg.1
+    IL_0003: ldarg.2
+    IL_0004: call MegaCrit.Sts2.Core.Factories.PotionFactory.CreateRandomPotionsOutOfCombat
+    IL_0009: call System.Linq.Enumerable.First<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_000E: ret
+  METHOD [06004F19] static System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel> CreateRandomPotionsOutOfCombat(MegaCrit.Sts2.Core.Entities.Players.Player, Int32, MegaCrit.Sts2.Core.Random.Rng, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>)
+    locals: 0:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>
+    maxstack=3 codeSize=39
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Factories.PotionFactory.GetPotionOptions
+    IL_0006: stloc.0
+    IL_0007: ldarg.3
+    IL_0008: brfalse.s IL_0012
+    IL_000A: ldloc.0
+    IL_000B: ldarg.3
+    IL_000C: call System.Linq.Enumerable.Except<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0011: stloc.0
+    IL_0012: ldloc.0
+    IL_0013: ldarg.1
+    IL_0014: ldarg.2
+    IL_0015: call MegaCrit.Sts2.Core.Factories.PotionFactory.CreateRandomPotions
+    IL_001A: ret
+  METHOD [06004F1A] static MegaCrit.Sts2.Core.Models.PotionModel CreateRandomPotionInCombat(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Random.Rng, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>)
+    locals: 0:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>
+    maxstack=3 codeSize=80
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Factories.PotionFactory.GetPotionOptions
+    IL_0006: ldsfld MegaCrit.Sts2.Core.Factories.PotionFactory/<>c.<>9__6_0
+    IL_000B: dup
+    IL_000C: brtrue.s IL_0025
+    IL_000E: pop
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Factories.PotionFactory/<>c.<>9
+    IL_0014: ldftn MegaCrit.Sts2.Core.Factories.PotionFactory/<>c.<CreateRandomPotionInCombat>b__6_0
+    IL_001A: newobj System.Func`2<MegaCrit.Sts2.Core.Models.PotionModel, Boolean>..ctor
+    IL_001F: dup
+    IL_0020: stsfld MegaCrit.Sts2.Core.Factories.PotionFactory/<>c.<>9__6_0
+    IL_0025: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_002A: stloc.0
+    IL_002B: ldarg.2
+    IL_002C: brfalse.s IL_0036
+    IL_002E: ldloc.0
+    IL_002F: ldarg.2
+    IL_0030: call System.Linq.Enumerable.Except<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0035: stloc.0
+    IL_0036: ldloc.0
+    IL_0037: ldc.i4.1
+    IL_0038: ldarg.1
+    IL_0039: call MegaCrit.Sts2.Core.Factories.PotionFactory.CreateRandomPotions
+    IL_003E: call System.Linq.Enumerable.First<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0043: ret
+  METHOD [06004F1B] static System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel> CreateRandomPotions(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>, Int32, MegaCrit.Sts2.Core.Random.Rng)
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.PotionModel>, 1:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.PotionModel>, 2:Int32, 3:MegaCrit.Sts2.Core.Factories.PotionFactory/<>c__DisplayClass7_0, 4:Single, 5:MegaCrit.Sts2.Core.Models.PotionModel, 6:MegaCrit.Sts2.Core.Entities.Potions.PotionRarity
+    maxstack=4 codeSize=142
+    IL_0000: ldarg.0
+    IL_0001: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0006: stloc.0
+    IL_0007: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.PotionModel>..ctor
+    IL_000C: stloc.1
+    IL_000D: ldc.i4.0
+    IL_000E: stloc.2
+    IL_000F: br.s IL_007C
+    IL_0011: newobj MegaCrit.Sts2.Core.Factories.PotionFactory/<>c__DisplayClass7_0..ctor
+    IL_0016: stloc.3
+    IL_0017: ldarg.2
+    IL_0018: ldc.r4 1
+    IL_001D: callvirt MegaCrit.Sts2.Core.Random.Rng.NextFloat
+    IL_0022: stloc.s 4
+    IL_0024: ldloc.s 4
+    IL_0026: ldc.r4 0.1
+    IL_002B: ble.s IL_0038
+    IL_002D: ldloc.s 4
+    IL_002F: ldc.r4 0.35
+    IL_0034: ble.s IL_003D
+    IL_0036: br.s IL_0042
+    IL_0038: ldc.i4.3
+    IL_0039: stloc.s 6
+    IL_003B: br.s IL_0045
+    IL_003D: ldc.i4.2
+    IL_003E: stloc.s 6
+    IL_0040: br.s IL_0045
+    IL_0042: ldc.i4.1
+    IL_0043: stloc.s 6
+    IL_0045: ldloc.3
+    IL_0046: ldloc.s 6
+    IL_0048: stfld MegaCrit.Sts2.Core.Factories.PotionFactory/<>c__DisplayClass7_0.rarity
+    IL_004D: ldarg.2
+    IL_004E: ldloc.0
+    IL_004F: ldloc.3
+    IL_0050: ldftn MegaCrit.Sts2.Core.Factories.PotionFactory/<>c__DisplayClass7_0.<CreateRandomPotions>b__0
+    IL_0056: newobj System.Func`2<MegaCrit.Sts2.Core.Models.PotionModel, Boolean>..ctor
+    IL_005B: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0060: callvirt MegaCrit.Sts2.Core.Random.Rng.NextItem<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0065: stloc.s 5
+    IL_0067: ldloc.1
+    IL_0068: ldloc.s 5
+    IL_006A: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.PotionModel>.Add
+    IL_006F: ldloc.0
+    IL_0070: ldloc.s 5
+    IL_0072: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.PotionModel>.Remove
+    IL_0077: pop
+    IL_0078: ldloc.2
+    IL_0079: ldc.i4.1
+    IL_007A: add
+    IL_007B: stloc.2
+    IL_007C: ldloc.2
+    IL_007D: ldarg.1
+    IL_007E: blt.s IL_0011
+    IL_0080: ldloc.1
+    IL_0081: ret
+  METHOD [06004F1C] static System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel> GetPotionOptions(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=45
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Character
+    IL_0006: callvirt MegaCrit.Sts2.Core.Models.CharacterModel.get_PotionPool
+    IL_000B: ldarg.0
+    IL_000C: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_UnlockState
+    IL_0011: callvirt MegaCrit.Sts2.Core.Models.PotionPoolModel.GetUnlockedPotions
+    IL_0016: call MegaCrit.Sts2.Core.Models.ModelDb.PotionPool<MegaCrit.Sts2.Core.Models.PotionPools.SharedPotionPool>
+    IL_001B: ldarg.0
+    IL_001C: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_UnlockState
+    IL_0021: callvirt MegaCrit.Sts2.Core.Models.PotionPoolModel.GetUnlockedPotions
+    IL_0026: call System.Linq.Enumerable.Concat<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_002B: ret
+
+==== TYPE MegaCrit.Sts2.Core.Factories.PotionFactory/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Factories.PotionFactory/<>c
+  FIELD <>9__6_0 : System.Func`2<MegaCrit.Sts2.Core.Models.PotionModel, Boolean>
+  METHOD [0600B014] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Factories.PotionFactory/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Factories.PotionFactory/<>c.<>9
+    IL_000A: ret
+  METHOD [0600B015] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600B016] Boolean <CreateRandomPotionInCombat>b__6_0(MegaCrit.Sts2.Core.Models.PotionModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.PotionModel.get_CanBeGeneratedInCombat
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Factories.PotionFactory/<>c__DisplayClass7_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD rarity : MegaCrit.Sts2.Core.Entities.Potions.PotionRarity
+  METHOD [0600B017] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600B018] Boolean <CreateRandomPotions>b__0(MegaCrit.Sts2.Core.Models.PotionModel)
+    locals: 
+    maxstack=8 codeSize=16
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.PotionModel.get_Rarity
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Factories.PotionFactory/<>c__DisplayClass7_0.rarity
+    IL_000C: ceq
+    IL_000E: ret

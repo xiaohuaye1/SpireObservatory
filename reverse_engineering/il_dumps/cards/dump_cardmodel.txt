@@ -1,0 +1,485 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel : MegaCrit.Sts2.Core.Models.AbstractModel ====
+attrs: Public, Abstract, BeforeFieldInit
+  FIELD AfflictionChanged : System.Action
+  FIELD EnchantmentChanged : System.Action
+  FIELD EnergyCostChanged : System.Action
+  FIELD KeywordsChanged : System.Action
+  FIELD ReplayCountChanged : System.Action
+  FIELD Played : System.Action
+  FIELD Drawn : System.Action
+  FIELD StarCostChanged : System.Action
+  FIELD Upgraded : System.Action
+  FIELD Forged : System.Action
+  FIELD _titleLocString : MegaCrit.Sts2.Core.Localization.LocString
+  FIELD <Type>k__BackingField : MegaCrit.Sts2.Core.Entities.Cards.CardType
+  FIELD <Rarity>k__BackingField : MegaCrit.Sts2.Core.Entities.Cards.CardRarity
+  FIELD _pool : MegaCrit.Sts2.Core.Models.CardPoolModel
+  FIELD _owner : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD <CanonicalEnergyCost>k__BackingField : Int32
+  FIELD _energyCost : MegaCrit.Sts2.Core.Entities.Cards.CardEnergyCost
+  FIELD _baseReplayCount : Int32
+  FIELD _starCostSet : Boolean
+  FIELD _baseStarCost : Int32
+  FIELD _wasStarCostJustUpgraded : Boolean
+  FIELD _temporaryStarCosts : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost>
+  FIELD _lastStarsSpent : Int32
+  FIELD <TargetType>k__BackingField : MegaCrit.Sts2.Core.Entities.Cards.TargetType
+  FIELD _keywords : System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Entities.Cards.CardKeyword>
+  FIELD _tags : System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Entities.Cards.CardTag>
+  FIELD _dynamicVars : MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet
+  FIELD _exhaustOnNextPlay : Boolean
+  FIELD _hasSingleTurnRetain : Boolean
+  FIELD _hasSingleTurnSly : Boolean
+  FIELD <Enchantment>k__BackingField : MegaCrit.Sts2.Core.Models.EnchantmentModel
+  FIELD <Affliction>k__BackingField : MegaCrit.Sts2.Core.Models.AfflictionModel
+  FIELD _cloneOf : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD _isDupe : Boolean
+  FIELD _currentUpgradeLevel : Int32
+  FIELD _upgradePreviewType : MegaCrit.Sts2.Core.Entities.Cards.CardUpgradePreviewType
+  FIELD <ShouldShowInCardLibrary>k__BackingField : Boolean
+  FIELD _isEnchantmentPreview : Boolean
+  FIELD _floorAddedToDeck : System.Nullable`1<Int32>
+  FIELD _currentTarget : MegaCrit.Sts2.Core.Entities.Creatures.Creature
+  FIELD _currentPlayIndex : Int32
+  FIELD _deckVersion : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD <HasBeenRemovedFromState>k__BackingField : Boolean
+  FIELD _canonicalInstance : MegaCrit.Sts2.Core.Models.CardModel
+  PROP TitleLocString : MegaCrit.Sts2.Core.Localization.LocString
+  PROP Title : String
+  PROP Description : MegaCrit.Sts2.Core.Localization.LocString
+  PROP SelectionScreenPrompt : MegaCrit.Sts2.Core.Localization.LocString
+  PROP PortraitPath : String
+  PROP BetaPortraitPath : String
+  PROP MissingPortraitPath : String
+  PROP PortraitPngPath : String
+  PROP BetaPortraitPngPath : String
+  PROP HasPortrait : Boolean
+  PROP HasBetaPortrait : Boolean
+  PROP Portrait : Godot.Texture2D
+  PROP FramePath : String
+  PROP Frame : Godot.Texture2D
+  PROP PortraitBorderPath : String
+  PROP AncientBorderPath : String
+  PROP AncientTextBgPath : String
+  PROP AncientTextBg : Godot.Texture2D
+  PROP AncientBorder : Godot.Texture2D
+  PROP PortraitBorder : Godot.Texture2D
+  PROP EnergyIconPath : String
+  PROP EnergyIcon : Godot.Texture2D
+  PROP EnergyHoverTip : MegaCrit.Sts2.Core.HoverTips.IHoverTip
+  PROP BannerTexturePath : String
+  PROP BannerTexture : Godot.Texture2D
+  PROP BannerMaterialPath : String
+  PROP BannerMaterial : Godot.Material
+  PROP FrameMaterial : Godot.Material
+  PROP Type : MegaCrit.Sts2.Core.Entities.Cards.CardType
+  PROP Rarity : MegaCrit.Sts2.Core.Entities.Cards.CardRarity
+  PROP MultiplayerConstraint : MegaCrit.Sts2.Core.Entities.Cards.CardMultiplayerConstraint
+  PROP Pool : MegaCrit.Sts2.Core.Models.CardPoolModel
+  PROP VisualCardPool : MegaCrit.Sts2.Core.Models.CardPoolModel
+  PROP Owner : MegaCrit.Sts2.Core.Entities.Players.Player
+  PROP Pile : MegaCrit.Sts2.Core.Entities.Cards.CardPile
+  PROP CanonicalEnergyCost : Int32
+  PROP HasEnergyCostX : Boolean
+  PROP EnergyCost : MegaCrit.Sts2.Core.Entities.Cards.CardEnergyCost
+  PROP BaseReplayCount : Int32
+  PROP CanonicalStarCost : Int32
+  PROP BaseStarCost : Int32
+  PROP WasStarCostJustUpgraded : Boolean
+  PROP TemporaryStarCost : MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost
+  PROP CurrentStarCost : Int32
+  PROP HasStarCostX : Boolean
+  PROP LastStarsSpent : Int32
+  PROP TargetType : MegaCrit.Sts2.Core.Entities.Cards.TargetType
+  PROP CanonicalKeywords : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Cards.CardKeyword>
+  PROP LocalKeywords : System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Entities.Cards.CardKeyword>
+  PROP Keywords : System.Collections.Generic.IReadOnlySet`1<MegaCrit.Sts2.Core.Entities.Cards.CardKeyword>
+  PROP Tags : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Cards.CardTag>
+  PROP CanonicalTags : System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Entities.Cards.CardTag>
+  PROP DynamicVars : MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  PROP ExhaustOnNextPlay : Boolean
+  PROP HasSingleTurnRetain : Boolean
+  PROP ShouldRetainThisTurn : Boolean
+  PROP HasSingleTurnSly : Boolean
+  PROP IsSlyThisTurn : Boolean
+  PROP Enchantment : MegaCrit.Sts2.Core.Models.EnchantmentModel
+  PROP Affliction : MegaCrit.Sts2.Core.Models.AfflictionModel
+  PROP CanBeGeneratedInCombat : Boolean
+  PROP CanBeGeneratedByModifiers : Boolean
+  PROP OrbEvokeType : MegaCrit.Sts2.Core.Entities.Cards.OrbEvokeType
+  PROP GainsBlock : Boolean
+  PROP IsBasicStrikeOrDefend : Boolean
+  PROP CloneOf : MegaCrit.Sts2.Core.Models.CardModel
+  PROP IsClone : Boolean
+  PROP DupeOf : MegaCrit.Sts2.Core.Models.CardModel
+  PROP IsDupe : Boolean
+  PROP IsRemovable : Boolean
+  PROP IsTransformable : Boolean
+  PROP IsInCombat : Boolean
+  PROP CurrentUpgradeLevel : Int32
+  PROP MaxUpgradeLevel : Int32
+  PROP IsUpgraded : Boolean
+  PROP IsUpgradable : Boolean
+  PROP UpgradePreviewType : MegaCrit.Sts2.Core.Entities.Cards.CardUpgradePreviewType
+  PROP IsPlayable : Boolean
+  PROP ShouldShowInCardLibrary : Boolean
+  PROP ShouldGlowGold : Boolean
+  PROP ShouldGlowRed : Boolean
+  PROP ShouldGlowGoldInternal : Boolean
+  PROP ShouldGlowRedInternal : Boolean
+  PROP IsEnchantmentPreview : Boolean
+  PROP HasBuiltInOverlay : Boolean
+  PROP OverlayPath : String
+  PROP FloorAddedToDeck : System.Nullable`1<Int32>
+  PROP CurrentTarget : MegaCrit.Sts2.Core.Entities.Creatures.Creature
+  PROP CurrentPlayIndex : Int32
+  PROP DeckVersion : MegaCrit.Sts2.Core.Models.CardModel
+  PROP HasBeenRemovedFromState : Boolean
+  PROP ExtraHoverTips : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+  PROP HoverTips : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+  PROP CanonicalInstance : MegaCrit.Sts2.Core.Models.CardModel
+  PROP RunState : MegaCrit.Sts2.Core.Runs.IRunState
+  PROP CombatState : MegaCrit.Sts2.Core.Combat.ICombatState
+  PROP CardScope : MegaCrit.Sts2.Core.Runs.ICardScope
+  PROP HasTurnEndInHandEffect : Boolean
+  PROP ShouldReceiveCombatHooks : Boolean
+  PROP AllPortraitPaths : System.Collections.Generic.IEnumerable`1<String>
+  PROP RunAssetPaths : System.Collections.Generic.IEnumerable`1<String>
+  PROP ExtraRunAssetPaths : System.Collections.Generic.IEnumerable`1<String>
+  METHOD [0600182E] Void .ctor(Int32, MegaCrit.Sts2.Core.Entities.Cards.CardType, MegaCrit.Sts2.Core.Entities.Cards.CardRarity, MegaCrit.Sts2.Core.Entities.Cards.TargetType, Boolean)
+  METHOD [0600182F] Void add_AfflictionChanged(System.Action)
+  METHOD [06001830] Void remove_AfflictionChanged(System.Action)
+  METHOD [06001831] Void add_EnchantmentChanged(System.Action)
+  METHOD [06001832] Void remove_EnchantmentChanged(System.Action)
+  METHOD [06001833] Void add_EnergyCostChanged(System.Action)
+  METHOD [06001834] Void remove_EnergyCostChanged(System.Action)
+  METHOD [06001835] Void add_KeywordsChanged(System.Action)
+  METHOD [06001836] Void remove_KeywordsChanged(System.Action)
+  METHOD [06001837] Void add_ReplayCountChanged(System.Action)
+  METHOD [06001838] Void remove_ReplayCountChanged(System.Action)
+  METHOD [06001839] Void add_Played(System.Action)
+  METHOD [0600183A] Void remove_Played(System.Action)
+  METHOD [0600183B] Void add_Drawn(System.Action)
+  METHOD [0600183C] Void remove_Drawn(System.Action)
+  METHOD [0600183D] Void add_StarCostChanged(System.Action)
+  METHOD [0600183E] Void remove_StarCostChanged(System.Action)
+  METHOD [0600183F] Void add_Upgraded(System.Action)
+  METHOD [06001840] Void remove_Upgraded(System.Action)
+  METHOD [06001841] Void add_Forged(System.Action)
+  METHOD [06001842] Void remove_Forged(System.Action)
+  METHOD [06001843] MegaCrit.Sts2.Core.Localization.LocString get_TitleLocString()
+  METHOD [06001844] virtual String get_Title()
+  METHOD [06001845] MegaCrit.Sts2.Core.Localization.LocString get_Description()
+  METHOD [06001846] MegaCrit.Sts2.Core.Localization.LocString get_SelectionScreenPrompt()
+  METHOD [06001847] virtual String get_PortraitPath()
+  METHOD [06001848] virtual String get_BetaPortraitPath()
+  METHOD [06001849] static String get_MissingPortraitPath()
+  METHOD [0600184A] virtual String get_PortraitPngPath()
+  METHOD [0600184B] String get_BetaPortraitPngPath()
+  METHOD [0600184C] Boolean get_HasPortrait()
+  METHOD [0600184D] Boolean get_HasBetaPortrait()
+  METHOD [0600184E] Godot.Texture2D get_Portrait()
+  METHOD [0600184F] String get_FramePath()
+  METHOD [06001850] Godot.Texture2D get_Frame()
+  METHOD [06001851] String get_PortraitBorderPath()
+  METHOD [06001852] static String get_AncientBorderPath()
+  METHOD [06001853] String get_AncientTextBgPath()
+  METHOD [06001854] Godot.Texture2D get_AncientTextBg()
+  METHOD [06001855] Godot.Texture2D get_AncientBorder()
+  METHOD [06001856] Godot.Texture2D get_PortraitBorder()
+  METHOD [06001857] String get_EnergyIconPath()
+  METHOD [06001858] Godot.Texture2D get_EnergyIcon()
+  METHOD [06001859] MegaCrit.Sts2.Core.HoverTips.IHoverTip get_EnergyHoverTip()
+  METHOD [0600185A] String get_BannerTexturePath()
+  METHOD [0600185B] Godot.Texture2D get_BannerTexture()
+  METHOD [0600185C] String get_BannerMaterialPath()
+  METHOD [0600185D] Godot.Material get_BannerMaterial()
+  METHOD [0600185E] Godot.Material get_FrameMaterial()
+  METHOD [0600185F] virtual MegaCrit.Sts2.Core.Entities.Cards.CardType get_Type()
+  METHOD [06001860] virtual MegaCrit.Sts2.Core.Entities.Cards.CardRarity get_Rarity()
+  METHOD [06001861] virtual MegaCrit.Sts2.Core.Entities.Cards.CardMultiplayerConstraint get_MultiplayerConstraint()
+  METHOD [06001862] virtual MegaCrit.Sts2.Core.Models.CardPoolModel get_Pool()
+  METHOD [06001863] virtual MegaCrit.Sts2.Core.Models.CardPoolModel get_VisualCardPool()
+  METHOD [06001864] MegaCrit.Sts2.Core.Entities.Players.Player get_Owner()
+  METHOD [06001865] Void set_Owner(MegaCrit.Sts2.Core.Entities.Players.Player)
+  METHOD [06001866] MegaCrit.Sts2.Core.Entities.Cards.CardPile get_Pile()
+  METHOD [06001867] virtual Int32 get_CanonicalEnergyCost()
+  METHOD [06001868] virtual Boolean get_HasEnergyCostX()
+  METHOD [06001869] Void MockSetEnergyCost(MegaCrit.Sts2.Core.Entities.Cards.CardEnergyCost)
+  METHOD [0600186A] MegaCrit.Sts2.Core.Entities.Cards.CardEnergyCost get_EnergyCost()
+  METHOD [0600186B] Void InvokeEnergyCostChanged()
+  METHOD [0600186C] Int32 ResolveEnergyXValue()
+  METHOD [0600186D] Int32 get_BaseReplayCount()
+  METHOD [0600186E] Void set_BaseReplayCount(Int32)
+  METHOD [0600186F] Int32 GetEnchantedReplayCount()
+  METHOD [06001870] virtual Int32 get_CanonicalStarCost()
+  METHOD [06001871] Int32 get_BaseStarCost()
+  METHOD [06001872] Void set_BaseStarCost(Int32)
+  METHOD [06001873] Boolean get_WasStarCostJustUpgraded()
+  METHOD [06001874] MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost get_TemporaryStarCost()
+  METHOD [06001875] virtual Int32 get_CurrentStarCost()
+  METHOD [06001876] virtual Boolean get_HasStarCostX()
+  METHOD [06001877] Int32 get_LastStarsSpent()
+  METHOD [06001878] Void set_LastStarsSpent(Int32)
+  METHOD [06001879] Int32 ResolveStarXValue()
+  METHOD [0600187A] virtual MegaCrit.Sts2.Core.Entities.Cards.TargetType get_TargetType()
+  METHOD [0600187B] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Cards.CardKeyword> get_CanonicalKeywords()
+  METHOD [0600187C] System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Entities.Cards.CardKeyword> get_LocalKeywords()
+  METHOD [0600187D] System.Collections.Generic.IReadOnlySet`1<MegaCrit.Sts2.Core.Entities.Cards.CardKeyword> get_Keywords()
+  METHOD [0600187E] System.Collections.Generic.IReadOnlySet`1<MegaCrit.Sts2.Core.Entities.Cards.CardKeyword> GetKeywordsWithSources(MegaCrit.Sts2.Core.Entities.Cards.KeywordSources)
+  METHOD [0600187F] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Cards.CardTag> get_Tags()
+  METHOD [06001880] virtual System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Entities.Cards.CardTag> get_CanonicalTags()
+  METHOD [06001881] MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet get_DynamicVars()
+  METHOD [06001882] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+  METHOD [06001883] Boolean get_ExhaustOnNextPlay()
+  METHOD [06001884] Void set_ExhaustOnNextPlay(Boolean)
+  METHOD [06001885] Boolean get_HasSingleTurnRetain()
+  METHOD [06001886] Void set_HasSingleTurnRetain(Boolean)
+  METHOD [06001887] Boolean get_ShouldRetainThisTurn()
+  METHOD [06001888] Boolean get_HasSingleTurnSly()
+  METHOD [06001889] Void set_HasSingleTurnSly(Boolean)
+  METHOD [0600188A] Boolean get_IsSlyThisTurn()
+  METHOD [0600188B] MegaCrit.Sts2.Core.Models.EnchantmentModel get_Enchantment()
+  METHOD [0600188C] Void set_Enchantment(MegaCrit.Sts2.Core.Models.EnchantmentModel)
+  METHOD [0600188D] MegaCrit.Sts2.Core.Models.AfflictionModel get_Affliction()
+  METHOD [0600188E] Void set_Affliction(MegaCrit.Sts2.Core.Models.AfflictionModel)
+  METHOD [0600188F] virtual Boolean get_CanBeGeneratedInCombat()
+  METHOD [06001890] virtual Boolean get_CanBeGeneratedByModifiers()
+  METHOD [06001891] virtual MegaCrit.Sts2.Core.Entities.Cards.OrbEvokeType get_OrbEvokeType()
+  METHOD [06001892] virtual Boolean get_GainsBlock()
+  METHOD [06001893] virtual Boolean get_IsBasicStrikeOrDefend()
+  METHOD [06001894] MegaCrit.Sts2.Core.Models.CardModel get_CloneOf()
+  METHOD [06001895] Boolean get_IsClone()
+  METHOD [06001896] MegaCrit.Sts2.Core.Models.CardModel get_DupeOf()
+  METHOD [06001897] Boolean get_IsDupe()
+  METHOD [06001898] Void set_IsDupe(Boolean)
+  METHOD [06001899] Boolean get_IsRemovable()
+  METHOD [0600189A] Boolean get_IsTransformable()
+  METHOD [0600189B] Boolean get_IsInCombat()
+  METHOD [0600189C] Int32 get_CurrentUpgradeLevel()
+  METHOD [0600189D] Void set_CurrentUpgradeLevel(Int32)
+  METHOD [0600189E] virtual Int32 get_MaxUpgradeLevel()
+  METHOD [0600189F] Boolean get_IsUpgraded()
+  METHOD [060018A0] Boolean get_IsUpgradable()
+  METHOD [060018A1] MegaCrit.Sts2.Core.Entities.Cards.CardUpgradePreviewType get_UpgradePreviewType()
+  METHOD [060018A2] Void set_UpgradePreviewType(MegaCrit.Sts2.Core.Entities.Cards.CardUpgradePreviewType)
+  METHOD [060018A3] virtual Boolean get_IsPlayable()
+  METHOD [060018A4] Boolean get_ShouldShowInCardLibrary()
+  METHOD [060018A5] Boolean get_ShouldGlowGold()
+  METHOD [060018A6] Boolean get_ShouldGlowRed()
+  METHOD [060018A7] virtual Boolean get_ShouldGlowGoldInternal()
+  METHOD [060018A8] virtual Boolean get_ShouldGlowRedInternal()
+  METHOD [060018A9] Boolean get_IsEnchantmentPreview()
+  METHOD [060018AA] Void set_IsEnchantmentPreview(Boolean)
+  METHOD [060018AB] virtual Boolean get_HasBuiltInOverlay()
+  METHOD [060018AC] String get_OverlayPath()
+  METHOD [060018AD] Godot.Control CreateOverlay()
+  METHOD [060018AE] System.Nullable`1<Int32> get_FloorAddedToDeck()
+  METHOD [060018AF] Void set_FloorAddedToDeck(System.Nullable`1<Int32>)
+  METHOD [060018B0] MegaCrit.Sts2.Core.Entities.Creatures.Creature get_CurrentTarget()
+  METHOD [060018B1] Void set_CurrentTarget(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060018B2] Int32 get_CurrentPlayIndex()
+  METHOD [060018B3] Void set_CurrentPlayIndex(Int32)
+  METHOD [060018B4] MegaCrit.Sts2.Core.Models.CardModel get_DeckVersion()
+  METHOD [060018B5] Void set_DeckVersion(MegaCrit.Sts2.Core.Models.CardModel)
+  METHOD [060018B6] Boolean get_HasBeenRemovedFromState()
+  METHOD [060018B7] Void set_HasBeenRemovedFromState(Boolean)
+  METHOD [060018B8] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip> get_ExtraHoverTips()
+  METHOD [060018B9] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip> get_HoverTips()
+  METHOD [060018BA] MegaCrit.Sts2.Core.Models.CardModel get_CanonicalInstance()
+  METHOD [060018BB] Void set_CanonicalInstance(MegaCrit.Sts2.Core.Models.CardModel)
+  METHOD [060018BC] MegaCrit.Sts2.Core.Runs.IRunState get_RunState()
+  METHOD [060018BD] MegaCrit.Sts2.Core.Combat.ICombatState get_CombatState()
+  METHOD [060018BE] MegaCrit.Sts2.Core.Runs.ICardScope get_CardScope()
+  METHOD [060018BF] MegaCrit.Sts2.Core.Models.CardModel ToMutable()
+  METHOD [060018C0] virtual Void DeepCloneFields()
+  METHOD [060018C1] virtual Void AfterCloned()
+  METHOD [060018C2] virtual Void AfterCreated()
+  METHOD [060018C3] virtual Void AfterDeserialized()
+  METHOD [060018C4] Void NeverEverCallThisOutsideOfTests_ClearOwner()
+  METHOD [060018C5] Void SetToFreeThisTurn()
+  METHOD [060018C6] Void SetToFreeThisCombat()
+  METHOD [060018C7] Void SetStarCostUntilPlayed(Int32)
+  METHOD [060018C8] Void SetStarCostThisTurn(Int32)
+  METHOD [060018C9] Void SetStarCostThisCombat(Int32)
+  METHOD [060018CA] Int32 GetStarCostThisCombat()
+  METHOD [060018CB] Void AddTemporaryStarCost(MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost)
+  METHOD [060018CC] Void UpgradeStarCostBy(Int32)
+  METHOD [060018CD] Void AddKeyword(MegaCrit.Sts2.Core.Entities.Cards.CardKeyword)
+  METHOD [060018CE] Void RemoveKeyword(MegaCrit.Sts2.Core.Entities.Cards.CardKeyword)
+  METHOD [060018CF] Void GiveSingleTurnRetain()
+  METHOD [060018D0] Void GiveSingleTurnSly()
+  METHOD [060018D1] String GetDescriptionForPile(MegaCrit.Sts2.Core.Entities.Cards.PileType, MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060018D2] String GetDescriptionForUpgradePreview()
+  METHOD [060018D3] String GetDescriptionForPile(MegaCrit.Sts2.Core.Entities.Cards.PileType, MegaCrit.Sts2.Core.Models.CardModel/DescriptionPreviewType, MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060018D4] Void UpdateDynamicVarPreview(MegaCrit.Sts2.Core.Entities.Cards.CardPreviewMode, MegaCrit.Sts2.Core.Entities.Creatures.Creature, MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet)
+  METHOD [060018D5] Void EnchantInternal(MegaCrit.Sts2.Core.Models.EnchantmentModel, System.Decimal)
+  METHOD [060018D6] Void AfflictInternal(MegaCrit.Sts2.Core.Models.AfflictionModel, System.Decimal)
+  METHOD [060018D7] Void ClearEnchantmentInternal()
+  METHOD [060018D8] Void ClearAfflictionInternal()
+  METHOD [060018D9] virtual Void AddExtraArgsToDescription(MegaCrit.Sts2.Core.Localization.LocString)
+  METHOD [060018DA] Int32 GetStarCostWithModifiers()
+  METHOD [060018DB] Boolean CostsEnergyOrStars(Boolean)
+  METHOD [060018DC] Void RemoveFromCurrentPile(Boolean)
+  METHOD [060018DD] Void RemoveFromState()
+  METHOD [060018DE] Void EndOfTurnCleanup()
+  METHOD [060018DF] virtual Void AfterTransformedFrom()
+  METHOD [060018E0] virtual Void AfterTransformedTo()
+  METHOD [060018E1] Void AfterForged()
+  METHOD [060018E2] virtual System.Threading.Tasks.Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext, MegaCrit.Sts2.Core.Entities.Cards.CardPlay)
+  METHOD [060018E3] virtual System.Threading.Tasks.Task OnEnqueuePlayVfx(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060018E4] virtual Void OnUpgrade()
+  METHOD [060018E5] virtual Boolean get_HasTurnEndInHandEffect()
+  METHOD [060018E6] virtual System.Threading.Tasks.Task OnTurnEndInHand(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext)
+  METHOD [060018E7] System.Threading.Tasks.Task OnTurnEndInHandWrapper(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext)
+  METHOD [060018E8] Boolean CanPlayTargeting(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060018E9] Boolean CanPlay()
+  METHOD [060018EA] Boolean CanPlay(ref MegaCrit.Sts2.Core.Entities.Cards.UnplayableReason, ref MegaCrit.Sts2.Core.Models.AbstractModel)
+  METHOD [060018EB] Boolean IsValidTarget(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060018EC] Boolean TryManualPlay(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060018ED] Void EnqueueManualPlay(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060018EE] System.Threading.Tasks.Task`1<System.ValueTuple`2<Int32, Int32>> SpendResources()
+  METHOD [060018EF] System.Threading.Tasks.Task SpendEnergy(Int32)
+  METHOD [060018F0] System.Threading.Tasks.Task SpendStars(Int32)
+  METHOD [060018F1] System.Threading.Tasks.Task OnPlayWrapper(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext, MegaCrit.Sts2.Core.Entities.Creatures.Creature, Boolean, MegaCrit.Sts2.Core.Entities.Cards.ResourceInfo, Boolean)
+  METHOD [060018F2] System.Threading.Tasks.Task`1<Int32> GeneratePlayCount(MegaCrit.Sts2.Core.Combat.ICombatState, MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060018F3] System.Threading.Tasks.Task PlayPowerCardFlyVfx()
+  METHOD [060018F4] virtual MegaCrit.Sts2.Core.Entities.Cards.CardLocation GetResultLocationForCardPlay()
+  METHOD [060018F5] System.Threading.Tasks.Task MoveToResultPileWithoutPlaying(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext)
+  METHOD [060018F6] Void UpgradeInternal()
+  METHOD [060018F7] Void FinalizeUpgradeInternal()
+  METHOD [060018F8] Void DowngradeInternal()
+  METHOD [060018F9] virtual Void AfterDowngraded()
+  METHOD [060018FA] Void InvokeDrawn()
+  METHOD [060018FB] MegaCrit.Sts2.Core.Models.CardModel CreateClone()
+  METHOD [060018FC] MegaCrit.Sts2.Core.Models.CardModel CreateCloneForPlayer(MegaCrit.Sts2.Core.Entities.Players.Player)
+  METHOD [060018FD] Void GiveToAnotherPlayer(MegaCrit.Sts2.Core.Entities.Players.Player)
+  METHOD [060018FE] MegaCrit.Sts2.Core.Models.CardModel CreateDupe(MegaCrit.Sts2.Core.Entities.Players.Player)
+  METHOD [060018FF] virtual Boolean get_ShouldReceiveCombatHooks()
+  METHOD [06001900] MegaCrit.Sts2.Core.Saves.Runs.SerializableCard ToSerializable()
+  METHOD [06001901] static MegaCrit.Sts2.Core.Models.CardModel FromSerializable(MegaCrit.Sts2.Core.Saves.Runs.SerializableCard)
+  METHOD [06001902] virtual Int32 CompareTo(MegaCrit.Sts2.Core.Models.AbstractModel)
+  METHOD [06001903] virtual System.Collections.Generic.IEnumerable`1<String> get_AllPortraitPaths()
+  METHOD [06001904] System.Collections.Generic.IEnumerable`1<String> get_RunAssetPaths()
+  METHOD [06001905] virtual System.Collections.Generic.IEnumerable`1<String> get_ExtraRunAssetPaths()
+  METHOD [06001906] Boolean <get_Pool>b__99_0(MegaCrit.Sts2.Core.Models.CardPoolModel)
+  METHOD [06001907] Boolean <get_Pile>b__107_0(MegaCrit.Sts2.Core.Entities.Cards.CardPile)
+  METHOD [06001908] Boolean <UpgradeStarCostBy>b__301_0(MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost)
+
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel/DescriptionPreviewType : System.Enum ====
+attrs: NestedPrivate, Sealed
+  FIELD value__ : Int32
+  FIELD None : MegaCrit.Sts2.Core.Models.CardModel/DescriptionPreviewType = 0
+  FIELD Upgrade : MegaCrit.Sts2.Core.Models.CardModel/DescriptionPreviewType = 1
+
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Models.CardModel/<>c
+  FIELD <>9__299_0 : System.Func`2<MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost, Boolean>
+  FIELD <>9__308_0 : System.Func`2<String, Boolean>
+  FIELD <>9__319_0 : System.Predicate`1<MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost>
+  FIELD <>9__332_0 : System.Func`2<MegaCrit.Sts2.Core.Entities.Creatures.Creature, Boolean>
+  FIELD <>9__339_0 : System.Predicate`1<MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost>
+  METHOD [06009AFB] static Void .cctor()
+  METHOD [06009AFC] Void .ctor()
+  METHOD [06009AFD] Boolean <GetStarCostThisCombat>b__299_0(MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost)
+  METHOD [06009AFE] Boolean <GetDescriptionForPile>b__308_0(String)
+  METHOD [06009AFF] Boolean <EndOfTurnCleanup>b__319_0(MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost)
+  METHOD [06009B00] Boolean <CanPlay>b__332_0(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [06009B01] Boolean <OnPlayWrapper>b__339_0(MegaCrit.Sts2.Core.Entities.Cards.TemporaryCardCost)
+
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel/<GeneratePlayCount>d__340 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD combatState : MegaCrit.Sts2.Core.Combat.ICombatState
+  FIELD target : MegaCrit.Sts2.Core.Entities.Creatures.Creature
+  FIELD <playCount>5__2 : Int32
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009B02] virtual Void MoveNext()
+  METHOD [06009B03] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel/<MoveToResultPileWithoutPlaying>d__343 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD choiceContext : MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Nullable`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>>
+  FIELD <>u__3 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>
+  METHOD [06009B04] virtual Void MoveNext()
+  METHOD [06009B05] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel/<OnPlayWrapper>d__339 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD choiceContext : MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD target : MegaCrit.Sts2.Core.Entities.Creatures.Creature
+  FIELD isAutoPlay : Boolean
+  FIELD skipCardPileVisuals : Boolean
+  FIELD resources : MegaCrit.Sts2.Core.Entities.Cards.ResourceInfo
+  FIELD <combatState>5__2 : MegaCrit.Sts2.Core.Combat.ICombatState
+  FIELD <resultLocation>5__3 : MegaCrit.Sts2.Core.Entities.Cards.CardLocation
+  FIELD <playCount>5__4 : Int32
+  FIELD <playStartTime>5__5 : UInt64
+  FIELD <effectCombatId>5__6 : System.Nullable`1<MegaCrit.Sts2.Core.Combat.CombatId>
+  FIELD <originalOwner>5__7 : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>
+  FIELD <>7__wrap7 : System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Models.AbstractModel>
+  FIELD <>u__3 : System.Runtime.CompilerServices.TaskAwaiter`1<Int32>
+  FIELD <>7__wrap8 : Object
+  FIELD <>7__wrap9 : Int32
+  FIELD <i>5__11 : Int32
+  FIELD <cardPlay>5__12 : MegaCrit.Sts2.Core.Entities.Cards.CardPlay
+  FIELD <affliction>5__13 : MegaCrit.Sts2.Core.Models.AfflictionModel
+  FIELD <>u__4 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Nullable`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>>
+  METHOD [06009B06] virtual Void MoveNext()
+  METHOD [06009B07] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel/<PlayPowerCardFlyVfx>d__341 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD <node>5__2 : MegaCrit.Sts2.Core.Nodes.Cards.NCard
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009B08] virtual Void MoveNext()
+  METHOD [06009B09] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel/<SpendEnergy>d__337 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD amount : Int32
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009B0A] virtual Void MoveNext()
+  METHOD [06009B0B] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel/<SpendResources>d__336 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Int32, Int32>>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD <energyToSpend>5__2 : Int32
+  FIELD <starsToSpend>5__3 : Int32
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009B0C] virtual Void MoveNext()
+  METHOD [06009B0D] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+
+==== TYPE MegaCrit.Sts2.Core.Models.CardModel/<SpendStars>d__338 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD amount : Int32
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009B0E] virtual Void MoveNext()
+  METHOD [06009B0F] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)

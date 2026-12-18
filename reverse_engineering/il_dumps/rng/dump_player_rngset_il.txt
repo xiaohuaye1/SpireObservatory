@@ -1,0 +1,216 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Random.PlayerRngSet : System.Object ====
+attrs: Public, BeforeFieldInit
+  FIELD _rngs : System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>
+  FIELD <Seed>k__BackingField : UInt64
+  PROP Rewards : MegaCrit.Sts2.Core.Random.Rng
+  PROP Shops : MegaCrit.Sts2.Core.Random.Rng
+  PROP Transformations : MegaCrit.Sts2.Core.Random.Rng
+  PROP Seed : UInt64
+  METHOD [06000FD9] MegaCrit.Sts2.Core.Random.Rng get_Rewards()
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.0
+    IL_0002: call MegaCrit.Sts2.Core.Random.PlayerRngSet.GetRng
+    IL_0007: ret
+  METHOD [06000FDA] MegaCrit.Sts2.Core.Random.Rng get_Shops()
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.1
+    IL_0002: call MegaCrit.Sts2.Core.Random.PlayerRngSet.GetRng
+    IL_0007: ret
+  METHOD [06000FDB] MegaCrit.Sts2.Core.Random.Rng get_Transformations()
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.2
+    IL_0002: call MegaCrit.Sts2.Core.Random.PlayerRngSet.GetRng
+    IL_0007: ret
+  METHOD [06000FDC] UInt64 get_Seed()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Random.PlayerRngSet.<Seed>k__BackingField
+    IL_0006: ret
+  METHOD [06000FDD] Void .ctor(UInt64)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType[], 1:Int32, 2:MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType
+    maxstack=4 codeSize=80
+    IL_0000: ldarg.0
+    IL_0001: newobj System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>..ctor
+    IL_0006: stfld MegaCrit.Sts2.Core.Random.PlayerRngSet._rngs
+    IL_000B: ldarg.0
+    IL_000C: call System.Object..ctor
+    IL_0011: ldarg.0
+    IL_0012: ldarg.1
+    IL_0013: stfld MegaCrit.Sts2.Core.Random.PlayerRngSet.<Seed>k__BackingField
+    IL_0018: call System.Enum.GetValues<>
+    IL_001D: stloc.0
+    IL_001E: ldc.i4.0
+    IL_001F: stloc.1
+    IL_0020: br.s IL_003D
+    IL_0022: ldloc.0
+    IL_0023: ldloc.1
+    IL_0024: ldelem.i4
+    IL_0025: stloc.2
+    IL_0026: ldarg.0
+    IL_0027: ldfld MegaCrit.Sts2.Core.Random.PlayerRngSet._rngs
+    IL_002C: ldloc.2
+    IL_002D: ldarg.0
+    IL_002E: ldloc.2
+    IL_002F: call MegaCrit.Sts2.Core.Random.PlayerRngSet.CreateRng
+    IL_0034: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>.set_Item
+    IL_0039: ldloc.1
+    IL_003A: ldc.i4.1
+    IL_003B: add
+    IL_003C: stloc.1
+    IL_003D: ldloc.1
+    IL_003E: ldloc.0
+    IL_003F: ldlen
+    IL_0040: conv.i4
+    IL_0041: blt.s IL_0022
+    IL_0043: ret
+  METHOD [06000FDE] MegaCrit.Sts2.Core.Random.Rng CreateRng(MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType)
+    locals: 0:String
+    maxstack=2 codeSize=44
+    IL_0000: ldarga.s 1
+    IL_0002: constrained. MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType
+    IL_0008: callvirt System.Object.ToString
+    IL_000D: call MegaCrit.Sts2.Core.Helpers.StringHelper.SnakeCase
+    IL_0012: stloc.0
+    IL_0013: ldarg.0
+    IL_0014: call MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Seed
+    IL_0019: ldloc.0
+    IL_001A: newobj MegaCrit.Sts2.Core.Random.Rng..ctor
+    IL_001F: ret
+  METHOD [06000FDF] MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet ToSerializable()
+    locals: 0:MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet, 1:System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>, 2:MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, 3:MegaCrit.Sts2.Core.Random.Rng, 4:System.Collections.Generic.KeyValuePair`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>, 5:MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, 6:MegaCrit.Sts2.Core.Random.Rng
+    maxstack=3 codeSize=132
+    IL_0000: newobj MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet..ctor
+    IL_0005: dup
+    IL_0006: ldarg.0
+    IL_0007: call MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Seed
+    IL_000C: callvirt MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet.set_Seed
+    IL_0011: stloc.0
+    IL_0012: ldarg.0
+    IL_0013: ldfld MegaCrit.Sts2.Core.Random.PlayerRngSet._rngs
+    IL_0018: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>.GetEnumerator
+    IL_001D: stloc.1
+    IL_001E: br.s IL_004C
+    IL_0020: ldloca.s 1
+    IL_0022: call System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>.get_Current
+    IL_0027: stloc.s 4
+    IL_0029: ldloca.s 4
+    IL_002B: ldloca.s 5
+    IL_002D: ldloca.s 6
+    IL_002F: call System.Collections.Generic.KeyValuePair`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>.Deconstruct
+    IL_0034: ldloc.s 5
+    IL_0036: stloc.2
+    IL_0037: ldloc.s 6
+    IL_0039: stloc.3
+    IL_003A: ldloc.0
+    IL_003B: callvirt MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet.get_Rngs
+    IL_0040: ldloc.2
+    IL_0041: ldloc.3
+    IL_0042: callvirt MegaCrit.Sts2.Core.Random.Rng.ToSerializable
+    IL_0047: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>.set_Item
+    IL_004C: ldloca.s 1
+    IL_004E: call System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>.MoveNext
+    IL_0053: brtrue.s IL_0020
+    IL_0055: leave.s IL_0065
+    IL_0057: ldloca.s 1
+    IL_0059: constrained. System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>
+    IL_005F: callvirt System.IDisposable.Dispose
+    IL_0064: endfinally
+    IL_0065: ldloc.0
+    IL_0066: ret
+  METHOD [06000FE0] static MegaCrit.Sts2.Core.Random.PlayerRngSet FromSerializable(MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet)
+    locals: 0:MegaCrit.Sts2.Core.Random.PlayerRngSet, 1:System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>, 2:MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, 3:MegaCrit.Sts2.Core.Saves.SerializableRng, 4:System.Collections.Generic.KeyValuePair`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>, 5:MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, 6:MegaCrit.Sts2.Core.Saves.SerializableRng
+    maxstack=3 codeSize=128
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet.get_Seed
+    IL_0006: newobj MegaCrit.Sts2.Core.Random.PlayerRngSet..ctor
+    IL_000B: stloc.0
+    IL_000C: ldarg.0
+    IL_000D: callvirt MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet.get_Rngs
+    IL_0012: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>.GetEnumerator
+    IL_0017: stloc.1
+    IL_0018: br.s IL_0046
+    IL_001A: ldloca.s 1
+    IL_001C: call System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>.get_Current
+    IL_0021: stloc.s 4
+    IL_0023: ldloca.s 4
+    IL_0025: ldloca.s 5
+    IL_0027: ldloca.s 6
+    IL_0029: call System.Collections.Generic.KeyValuePair`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>.Deconstruct
+    IL_002E: ldloc.s 5
+    IL_0030: stloc.2
+    IL_0031: ldloc.s 6
+    IL_0033: stloc.3
+    IL_0034: ldloc.0
+    IL_0035: ldfld MegaCrit.Sts2.Core.Random.PlayerRngSet._rngs
+    IL_003A: ldloc.2
+    IL_003B: ldloc.3
+    IL_003C: newobj MegaCrit.Sts2.Core.Random.Rng..ctor
+    IL_0041: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>.set_Item
+    IL_0046: ldloca.s 1
+    IL_0048: call System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>.MoveNext
+    IL_004D: brtrue.s IL_001A
+    IL_004F: leave.s IL_005F
+    IL_0051: ldloca.s 1
+    IL_0053: constrained. System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>
+    IL_0059: callvirt System.IDisposable.Dispose
+    IL_005E: endfinally
+    IL_005F: ldloc.0
+    IL_0060: ret
+  METHOD [06000FE1] Void LoadFromSerializable(MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet)
+    locals: 0:System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>, 1:MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, 2:MegaCrit.Sts2.Core.Saves.SerializableRng, 3:System.Collections.Generic.KeyValuePair`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>, 4:MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, 5:MegaCrit.Sts2.Core.Saves.SerializableRng
+    maxstack=3 codeSize=136
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Seed
+    IL_0006: ldarg.1
+    IL_0007: callvirt MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet.get_Seed
+    IL_000C: beq.s IL_0019
+    IL_000E: ldstr "RngSet seed should not change during the run!"
+    IL_0013: newobj System.NotImplementedException..ctor
+    IL_0018: throw
+    IL_0019: ldarg.1
+    IL_001A: callvirt MegaCrit.Sts2.Core.Saves.SerializablePlayerRngSet.get_Rngs
+    IL_001F: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>.GetEnumerator
+    IL_0024: stloc.0
+    IL_0025: br.s IL_0052
+    IL_0027: ldloca.s 0
+    IL_0029: call System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>.get_Current
+    IL_002E: stloc.3
+    IL_002F: ldloca.s 3
+    IL_0031: ldloca.s 4
+    IL_0033: ldloca.s 5
+    IL_0035: call System.Collections.Generic.KeyValuePair`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>.Deconstruct
+    IL_003A: ldloc.s 4
+    IL_003C: stloc.1
+    IL_003D: ldloc.s 5
+    IL_003F: stloc.2
+    IL_0040: ldarg.0
+    IL_0041: ldfld MegaCrit.Sts2.Core.Random.PlayerRngSet._rngs
+    IL_0046: ldloc.1
+    IL_0047: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>.get_Item
+    IL_004C: ldloc.2
+    IL_004D: callvirt MegaCrit.Sts2.Core.Random.Rng.LoadFromSerializable
+    IL_0052: ldloca.s 0
+    IL_0054: call System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>.MoveNext
+    IL_0059: brtrue.s IL_0027
+    IL_005B: leave.s IL_006B
+    IL_005D: ldloca.s 0
+    IL_005F: constrained. System.Collections.Generic.Dictionary`2/Enumerator<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Saves.SerializableRng>
+    IL_0065: callvirt System.IDisposable.Dispose
+    IL_006A: endfinally
+    IL_006B: ret
+  METHOD [06000FE2] MegaCrit.Sts2.Core.Random.Rng GetRng(MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Random.PlayerRngSet._rngs
+    IL_0006: ldarg.1
+    IL_0007: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Entities.Rngs.PlayerRngType, MegaCrit.Sts2.Core.Random.Rng>.get_Item
+    IL_000C: ret

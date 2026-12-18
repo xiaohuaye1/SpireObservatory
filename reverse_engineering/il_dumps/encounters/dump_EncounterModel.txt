@@ -1,0 +1,98 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.EncounterModel : MegaCrit.Sts2.Core.Models.AbstractModel ====
+attrs: Public, Abstract, BeforeFieldInit
+  FIELD _locTable : String = "encounters"
+  FIELD _rng : MegaCrit.Sts2.Core.Random.Rng
+  FIELD _monstersWithSlots : System.Collections.Generic.IReadOnlyList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>
+  FIELD _spawnedEnemies : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.MonsterModel>
+  FIELD _canonicalInstance : MegaCrit.Sts2.Core.Models.EncounterModel
+  FIELD _backgroundAssets : MegaCrit.Sts2.Core.Rooms.BackgroundAssets
+  PROP ShouldReceiveCombatHooks : Boolean
+  PROP Rng : MegaCrit.Sts2.Core.Random.Rng
+  PROP RoomType : MegaCrit.Sts2.Core.Rooms.RoomType
+  PROP IsWeak : Boolean
+  PROP ShouldGiveRewards : Boolean
+  PROP MinGoldReward : Int32
+  PROP MaxGoldReward : Int32
+  PROP CustomRewardDescription : MegaCrit.Sts2.Core.Localization.LocString
+  PROP Tags : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag>
+  PROP HaveMonstersBeenGenerated : Boolean
+  PROP MonstersWithSlots : System.Collections.Generic.IReadOnlyList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>
+  PROP SpawnedEnemies : System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Models.MonsterModel>
+  PROP AllPossibleMonsters : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel>
+  PROP CanonicalInstance : MegaCrit.Sts2.Core.Models.EncounterModel
+  PROP HasScene : Boolean
+  PROP Slots : System.Collections.Generic.IReadOnlyList`1<String>
+  PROP FullyCenterPlayers : Boolean
+  PROP ScenePath : String
+  PROP HasCustomBackground : Boolean
+  PROP CustomBgm : String
+  PROP HasBgm : Boolean
+  PROP AmbientSfx : String
+  PROP HasAmbientSfx : Boolean
+  PROP BossNodePath : String
+  PROP BossNodeSpineResource : MegaCrit.Sts2.Core.Bindings.MegaSpine.MegaSkeletonDataResource
+  PROP Title : MegaCrit.Sts2.Core.Localization.LocString
+  PROP MapNodeAssetPaths : System.Collections.Generic.IEnumerable`1<String>
+  PROP ExtraAssetPaths : System.Collections.Generic.IEnumerable`1<String>
+  METHOD [060019A6] virtual Boolean get_ShouldReceiveCombatHooks()
+  METHOD [060019A7] MegaCrit.Sts2.Core.Random.Rng get_Rng()
+  METHOD [060019A8] virtual MegaCrit.Sts2.Core.Rooms.RoomType get_RoomType()
+  METHOD [060019A9] virtual Boolean get_IsWeak()
+  METHOD [060019AA] virtual Boolean get_ShouldGiveRewards()
+  METHOD [060019AB] virtual Int32 get_MinGoldReward()
+  METHOD [060019AC] virtual Int32 get_MaxGoldReward()
+  METHOD [060019AD] MegaCrit.Sts2.Core.Localization.LocString get_CustomRewardDescription()
+  METHOD [060019AE] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag> get_Tags()
+  METHOD [060019AF] Boolean get_HaveMonstersBeenGenerated()
+  METHOD [060019B0] virtual Single GetCameraScaling()
+  METHOD [060019B1] virtual Godot.Vector2 GetCameraOffset()
+  METHOD [060019B2] String GetNextSlot(MegaCrit.Sts2.Core.Combat.ICombatState)
+  METHOD [060019B3] virtual System.Collections.Generic.IReadOnlyList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>> GenerateMonsters()
+  METHOD [060019B4] Void GenerateMonstersWithSlots(MegaCrit.Sts2.Core.Runs.IRunState)
+  METHOD [060019B5] System.Collections.Generic.IReadOnlyList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>> get_MonstersWithSlots()
+  METHOD [060019B6] System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Models.MonsterModel> get_SpawnedEnemies()
+  METHOD [060019B7] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel> get_AllPossibleMonsters()
+  METHOD [060019B8] Boolean SharesTagsWith(MegaCrit.Sts2.Core.Models.EncounterModel)
+  METHOD [060019B9] MegaCrit.Sts2.Core.Models.EncounterModel get_CanonicalInstance()
+  METHOD [060019BA] Void set_CanonicalInstance(MegaCrit.Sts2.Core.Models.EncounterModel)
+  METHOD [060019BB] virtual Boolean get_HasScene()
+  METHOD [060019BC] virtual System.Collections.Generic.IReadOnlyList`1<String> get_Slots()
+  METHOD [060019BD] virtual Boolean get_FullyCenterPlayers()
+  METHOD [060019BE] String get_ScenePath()
+  METHOD [060019BF] virtual Boolean get_HasCustomBackground()
+  METHOD [060019C0] MegaCrit.Sts2.Core.Nodes.Rooms.NCombatBackground CreateBackground(MegaCrit.Sts2.Core.Models.ActModel, MegaCrit.Sts2.Core.Random.Rng)
+  METHOD [060019C1] MegaCrit.Sts2.Core.Rooms.BackgroundAssets GetBackgroundAssets(MegaCrit.Sts2.Core.Models.ActModel, MegaCrit.Sts2.Core.Random.Rng)
+  METHOD [060019C2] MegaCrit.Sts2.Core.Rooms.BackgroundAssets CreateBackgroundAssetsForCustom(MegaCrit.Sts2.Core.Random.Rng)
+  METHOD [060019C3] virtual String get_CustomBgm()
+  METHOD [060019C4] Boolean get_HasBgm()
+  METHOD [060019C5] virtual String get_AmbientSfx()
+  METHOD [060019C6] Boolean get_HasAmbientSfx()
+  METHOD [060019C7] Godot.Control CreateScene()
+  METHOD [060019C8] virtual String get_BossNodePath()
+  METHOD [060019C9] virtual MegaCrit.Sts2.Core.Bindings.MegaSpine.MegaSkeletonDataResource get_BossNodeSpineResource()
+  METHOD [060019CA] MegaCrit.Sts2.Core.Localization.LocString get_Title()
+  METHOD [060019CB] MegaCrit.Sts2.Core.Models.EncounterModel ToMutable()
+  METHOD [060019CC] System.Collections.Generic.IEnumerable`1<String> get_MapNodeAssetPaths()
+  METHOD [060019CD] System.Collections.Generic.IEnumerable`1<String> GetAssetPaths(MegaCrit.Sts2.Core.Runs.IRunState)
+  METHOD [060019CE] virtual System.Collections.Generic.IEnumerable`1<String> get_ExtraAssetPaths()
+  METHOD [060019CF] Void DebugRandomizeRng()
+  METHOD [060019D0] MegaCrit.Sts2.Core.Localization.LocString GetLossMessageFor(MegaCrit.Sts2.Core.Models.CharacterModel)
+  METHOD [060019D1] virtual Single CalculateGoldProportion(MegaCrit.Sts2.Core.Combat.CombatState)
+  METHOD [060019D2] virtual System.Collections.Generic.Dictionary`2<String, String> SaveCustomState()
+  METHOD [060019D3] virtual Void LoadCustomState(System.Collections.Generic.Dictionary`2<String, String>)
+  METHOD [060019D4] static MegaCrit.Sts2.Core.Localization.LocString L10NLookup(String)
+  METHOD [060019D5] Void OnCreatureSpawned(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+  METHOD [060019D6] Void .ctor()
+
+==== TYPE MegaCrit.Sts2.Core.Models.EncounterModel/<>c__DisplayClass24_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD combatState : MegaCrit.Sts2.Core.Combat.ICombatState
+  METHOD [06009B1D] Void .ctor()
+  METHOD [06009B1E] Boolean <GetNextSlot>b__0(String)
+
+==== TYPE MegaCrit.Sts2.Core.Models.EncounterModel/<>c__DisplayClass24_1 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD s : String
+  METHOD [06009B1F] Void .ctor()
+  METHOD [06009B20] Boolean <GetNextSlot>b__1(MegaCrit.Sts2.Core.Entities.Creatures.Creature)

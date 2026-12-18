@@ -1,0 +1,777 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SelfHelpBook : MegaCrit.Sts2.Core.Models.EventModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD _readTheBackDescriptionKey : String = "SELF_HELP_BOOK.pages.READ_THE_BACK.description"
+  FIELD _readPassageDescriptionKey : String = "SELF_HELP_BOOK.pages.READ_PASSAGE.description"
+  FIELD _readEntireBookDescriptionKey : String = "SELF_HELP_BOOK.pages.READ_ENTIRE_BOOK.description"
+  FIELD _sharpAmount : Int32 = 2
+  FIELD _nimbleAmount : Int32 = 2
+  FIELD _swiftAmount : Int32 = 2
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  METHOD [0600363A] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+    locals: 
+    maxstack=5 codeSize=165
+    IL_0000: ldc.i4.6
+    IL_0001: newarr MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldstr "Enchantment1"
+    IL_000D: call MegaCrit.Sts2.Core.Models.ModelDb.Enchantment<MegaCrit.Sts2.Core.Models.Enchantments.Sharp>
+    IL_0012: callvirt MegaCrit.Sts2.Core.Models.EnchantmentModel.get_Title
+    IL_0017: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_001C: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar..ctor
+    IL_0021: stelem.ref
+    IL_0022: dup
+    IL_0023: ldc.i4.1
+    IL_0024: ldstr "Enchantment2"
+    IL_0029: call MegaCrit.Sts2.Core.Models.ModelDb.Enchantment<MegaCrit.Sts2.Core.Models.Enchantments.Nimble>
+    IL_002E: callvirt MegaCrit.Sts2.Core.Models.EnchantmentModel.get_Title
+    IL_0033: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_0038: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar..ctor
+    IL_003D: stelem.ref
+    IL_003E: dup
+    IL_003F: ldc.i4.2
+    IL_0040: ldstr "Enchantment3"
+    IL_0045: call MegaCrit.Sts2.Core.Models.ModelDb.Enchantment<MegaCrit.Sts2.Core.Models.Enchantments.Swift>
+    IL_004A: callvirt MegaCrit.Sts2.Core.Models.EnchantmentModel.get_Title
+    IL_004F: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_0054: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar..ctor
+    IL_0059: stelem.ref
+    IL_005A: dup
+    IL_005B: ldc.i4.3
+    IL_005C: ldstr "Enchantment1Amount"
+    IL_0061: ldc.i4.2
+    IL_0062: newobj System.Decimal..ctor
+    IL_0067: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.IntVar..ctor
+    IL_006C: stelem.ref
+    IL_006D: dup
+    IL_006E: ldc.i4.4
+    IL_006F: ldstr "Enchantment2Amount"
+    IL_0074: ldc.i4.2
+    IL_0075: newobj System.Decimal..ctor
+    IL_007A: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.IntVar..ctor
+    IL_007F: stelem.ref
+    IL_0080: dup
+    IL_0081: ldc.i4.5
+    IL_0082: ldstr "Enchantment3Amount"
+    IL_0087: ldc.i4.2
+    IL_0088: newobj System.Decimal..ctor
+    IL_008D: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.IntVar..ctor
+    IL_0092: stelem.ref
+    IL_0093: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>..ctor
+    IL_0098: ret
+  METHOD [0600363B] virtual System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> GenerateInitialOptions()
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>, 1:Boolean, 2:Boolean, 3:Boolean
+    maxstack=5 codeSize=297
+    IL_0000: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_0005: stloc.0
+    IL_0006: ldarg.0
+    IL_0007: ldarg.0
+    IL_0008: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_000D: ldc.i4.1
+    IL_000E: call MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.PlayerHasCardsAvailable<MegaCrit.Sts2.Core.Models.Enchantments.Sharp>
+    IL_0013: stloc.1
+    IL_0014: ldarg.0
+    IL_0015: ldarg.0
+    IL_0016: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_001B: ldc.i4.2
+    IL_001C: call MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.PlayerHasCardsAvailable<MegaCrit.Sts2.Core.Models.Enchantments.Nimble>
+    IL_0021: stloc.2
+    IL_0022: ldarg.0
+    IL_0023: ldarg.0
+    IL_0024: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0029: ldc.i4.3
+    IL_002A: call MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.PlayerHasCardsAvailable<MegaCrit.Sts2.Core.Models.Enchantments.Swift>
+    IL_002F: stloc.3
+    IL_0030: ldloc.1
+    IL_0031: ldloc.2
+    IL_0032: or
+    IL_0033: ldloc.3
+    IL_0034: or
+    IL_0035: brfalse IL_00F9
+    IL_003A: ldloc.1
+    IL_003B: brfalse.s IL_0062
+    IL_003D: ldloc.0
+    IL_003E: ldarg.0
+    IL_003F: ldarg.0
+    IL_0040: ldftn MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.ReadTheBack
+    IL_0046: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_004B: ldstr "SELF_HELP_BOOK.pages.INITIAL.options.READ_THE_BACK"
+    IL_0050: ldc.i4.2
+    IL_0051: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromEnchantment<MegaCrit.Sts2.Core.Models.Enchantments.Sharp>
+    IL_0056: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_005B: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_0060: br.s IL_0079
+    IL_0062: ldloc.0
+    IL_0063: ldarg.0
+    IL_0064: ldnull
+    IL_0065: ldstr "SELF_HELP_BOOK.pages.INITIAL.options.READ_THE_BACK_LOCKED"
+    IL_006A: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_006F: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0074: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_0079: ldloc.2
+    IL_007A: brfalse.s IL_00A1
+    IL_007C: ldloc.0
+    IL_007D: ldarg.0
+    IL_007E: ldarg.0
+    IL_007F: ldftn MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.ReadPassage
+    IL_0085: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_008A: ldstr "SELF_HELP_BOOK.pages.INITIAL.options.READ_PASSAGE"
+    IL_008F: ldc.i4.2
+    IL_0090: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromEnchantment<MegaCrit.Sts2.Core.Models.Enchantments.Nimble>
+    IL_0095: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_009A: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_009F: br.s IL_00B8
+    IL_00A1: ldloc.0
+    IL_00A2: ldarg.0
+    IL_00A3: ldnull
+    IL_00A4: ldstr "SELF_HELP_BOOK.pages.INITIAL.options.READ_PASSAGE_LOCKED"
+    IL_00A9: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_00AE: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_00B3: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_00B8: ldloc.3
+    IL_00B9: brfalse.s IL_00E0
+    IL_00BB: ldloc.0
+    IL_00BC: ldarg.0
+    IL_00BD: ldarg.0
+    IL_00BE: ldftn MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.ReadEntireBook
+    IL_00C4: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_00C9: ldstr "SELF_HELP_BOOK.pages.INITIAL.options.READ_ENTIRE_BOOK"
+    IL_00CE: ldc.i4.2
+    IL_00CF: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromEnchantment<MegaCrit.Sts2.Core.Models.Enchantments.Swift>
+    IL_00D4: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_00D9: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_00DE: br.s IL_011B
+    IL_00E0: ldloc.0
+    IL_00E1: ldarg.0
+    IL_00E2: ldnull
+    IL_00E3: ldstr "SELF_HELP_BOOK.pages.INITIAL.options.READ_ENTIRE_BOOK_LOCKED"
+    IL_00E8: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_00ED: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_00F2: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_00F7: br.s IL_011B
+    IL_00F9: ldloc.0
+    IL_00FA: ldarg.0
+    IL_00FB: ldarg.0
+    IL_00FC: ldftn MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.SkipBook
+    IL_0102: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_0107: ldstr "SELF_HELP_BOOK.pages.INITIAL.options.NO_OPTIONS"
+    IL_010C: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_0111: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0116: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Add
+    IL_011B: ldloc.0
+    IL_011C: ret
+  METHOD [0600363C] System.Threading.Tasks.Task ReadTheBack()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600363D] System.Threading.Tasks.Task ReadPassage()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600363E] System.Threading.Tasks.Task ReadEntireBook()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600363F] Boolean PlayerHasCardsAvailable(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Entities.Cards.CardType)
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1<!!0>
+    maxstack=3 codeSize=81
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1<!!0>..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.0
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1<!!0>.<>4__this
+    IL_000D: ldloc.0
+    IL_000E: ldarg.2
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1<!!0>.typeRestriction
+    IL_0014: ldloc.0
+    IL_0015: call MegaCrit.Sts2.Core.Models.ModelDb.Enchantment<!!0>
+    IL_001A: box !!0
+    IL_001F: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1<!!0>.enchantment
+    IL_0024: ldc.i4.6
+    IL_0025: ldarg.1
+    IL_0026: call MegaCrit.Sts2.Core.Entities.Cards.PileTypeExtensions.GetPile
+    IL_002B: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPile.get_Cards
+    IL_0030: ldloc.0
+    IL_0031: ldftn MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1<!!0>.<PlayerHasCardsAvailable>b__0
+    IL_0037: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_003C: call System.Linq.Enumerable.FirstOrDefault<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0041: ldnull
+    IL_0042: cgt.un
+    IL_0044: ret
+  METHOD [06003640] System.Threading.Tasks.Task SelectAndEnchant(Int32, MegaCrit.Sts2.Core.Entities.Cards.CardType, MegaCrit.Sts2.Core.Localization.LocString)
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>
+    maxstack=2 codeSize=91
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>.amount
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.2
+    IL_001F: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>.typeRestriction
+    IL_0024: ldloca.s 0
+    IL_0026: ldarg.3
+    IL_0027: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>.finalDescription
+    IL_002C: ldloca.s 0
+    IL_002E: ldc.i4.m1
+    IL_002F: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>.<>1__state
+    IL_0034: ldloca.s 0
+    IL_0036: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>.<>t__builder
+    IL_003B: ldloca.s 0
+    IL_003D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>>
+    IL_0042: ldloca.s 0
+    IL_0044: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!!0>.<>t__builder
+    IL_0049: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_004E: ret
+  METHOD [06003641] Boolean DeckFilter(MegaCrit.Sts2.Core.Models.CardModel, MegaCrit.Sts2.Core.Models.EnchantmentModel, MegaCrit.Sts2.Core.Entities.Cards.CardType)
+    locals: 
+    maxstack=8 codeSize=34
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Pile
+    IL_0006: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPile.get_Type
+    IL_000B: ldc.i4.6
+    IL_000C: bne.un.s IL_001F
+    IL_000E: ldarg.1
+    IL_000F: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Type
+    IL_0014: ldarg.3
+    IL_0015: bne.un.s IL_001F
+    IL_0017: ldarg.2
+    IL_0018: ldarg.1
+    IL_0019: callvirt MegaCrit.Sts2.Core.Models.EnchantmentModel.CanEnchant
+    IL_001E: ret
+    IL_001F: ldc.i4.0
+    IL_0020: ret
+  METHOD [06003642] System.Threading.Tasks.Task ApplyEnchantment(MegaCrit.Sts2.Core.Models.CardModel, Int32)
+    locals: 0:MegaCrit.Sts2.Core.Nodes.Vfx.NCardEnchantVfx
+    maxstack=2 codeSize=68
+    IL_0000: ldarg.1
+    IL_0001: ldarg.2
+    IL_0002: call System.Decimal.op_Implicit
+    IL_0007: call MegaCrit.Sts2.Core.Commands.CardCmd.Enchant<!!0>
+    IL_000C: pop
+    IL_000D: ldarg.1
+    IL_000E: call MegaCrit.Sts2.Core.Nodes.Vfx.NCardEnchantVfx.Create
+    IL_0013: stloc.0
+    IL_0014: ldloc.0
+    IL_0015: brfalse.s IL_0032
+    IL_0017: call MegaCrit.Sts2.Core.Nodes.NRun.get_Instance
+    IL_001C: dup
+    IL_001D: brtrue.s IL_0022
+    IL_001F: pop
+    IL_0020: br.s IL_0032
+    IL_0022: call MegaCrit.Sts2.Core.Nodes.NRun.get_GlobalUi
+    IL_0027: callvirt MegaCrit.Sts2.Core.Nodes.CommonUi.NGlobalUi.get_CardPreviewContainer
+    IL_002C: ldloc.0
+    IL_002D: call MegaCrit.Sts2.Core.Helpers.GodotTreeExtensions.AddChildSafely
+    IL_0032: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_0037: ret
+  METHOD [06003643] System.Threading.Tasks.Task SkipBook()
+    locals: 
+    maxstack=8 codeSize=24
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: ldstr "SELF_HELP_BOOK.pages.NO_OPTIONS.description"
+    IL_0007: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_000C: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_0011: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_0016: ret
+  METHOD [06003644] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel..ctor
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.SelfHelpBook
+  FIELD enchantment : MegaCrit.Sts2.Core.Models.EnchantmentModel
+  FIELD typeRestriction : MegaCrit.Sts2.Core.Entities.Cards.CardType
+  METHOD [0600A675] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600A676] Boolean <PlayerHasCardsAvailable>b__0(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=26
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1<!0>.<>4__this
+    IL_0006: ldarg.1
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1<!0>.enchantment
+    IL_000D: ldarg.0
+    IL_000E: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass12_0`1<!0>.typeRestriction
+    IL_0013: call MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.DeckFilter
+    IL_0018: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass13_0`1 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD typeRestriction : MegaCrit.Sts2.Core.Entities.Cards.CardType
+  METHOD [0600A677] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600A678] Boolean <SelectAndEnchant>b__0(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=16
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Type
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass13_0`1<!0>.typeRestriction
+    IL_000C: ceq
+    IL_000E: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.SelfHelpBook
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A679] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Exception
+    maxstack=5 codeSize=192
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0053
+    IL_0011: ldloc.1
+    IL_0012: ldc.i4.2
+    IL_0013: ldc.i4.3
+    IL_0014: ldloc.1
+    IL_0015: ldstr "SELF_HELP_BOOK.pages.READ_ENTIRE_BOOK.description"
+    IL_001A: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_001F: call MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.SelectAndEnchant<MegaCrit.Sts2.Core.Models.Enchantments.Swift>
+    IL_0024: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0029: stloc.2
+    IL_002A: ldloca.s 2
+    IL_002C: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0031: brtrue.s IL_006F
+    IL_0033: ldarg.0
+    IL_0034: ldc.i4.0
+    IL_0035: dup
+    IL_0036: stloc.0
+    IL_0037: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>1__state
+    IL_003C: ldarg.0
+    IL_003D: ldloc.2
+    IL_003E: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>u__1
+    IL_0043: ldarg.0
+    IL_0044: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>t__builder
+    IL_0049: ldloca.s 2
+    IL_004B: ldarg.0
+    IL_004C: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11>
+    IL_0051: leave.s IL_00A2
+    IL_0053: ldarg.0
+    IL_0054: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>u__1
+    IL_0059: stloc.2
+    IL_005A: ldarg.0
+    IL_005B: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>u__1
+    IL_0060: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0066: ldarg.0
+    IL_0067: ldc.i4.m1
+    IL_0068: dup
+    IL_0069: stloc.0
+    IL_006A: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>1__state
+    IL_006F: ldloca.s 2
+    IL_0071: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0076: leave.s IL_008F
+    IL_0078: stloc.3
+    IL_0079: ldarg.0
+    IL_007A: ldc.i4.s -2
+    IL_007C: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>1__state
+    IL_0081: ldarg.0
+    IL_0082: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>t__builder
+    IL_0087: ldloc.3
+    IL_0088: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_008D: leave.s IL_00A2
+    IL_008F: ldarg.0
+    IL_0090: ldc.i4.s -2
+    IL_0092: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>1__state
+    IL_0097: ldarg.0
+    IL_0098: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>t__builder
+    IL_009D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_00A2: ret
+  METHOD [0600A67A] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadEntireBook>d__11.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.SelfHelpBook
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A67B] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Exception
+    maxstack=5 codeSize=192
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0053
+    IL_0011: ldloc.1
+    IL_0012: ldc.i4.2
+    IL_0013: ldc.i4.2
+    IL_0014: ldloc.1
+    IL_0015: ldstr "SELF_HELP_BOOK.pages.READ_PASSAGE.description"
+    IL_001A: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_001F: call MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.SelectAndEnchant<MegaCrit.Sts2.Core.Models.Enchantments.Nimble>
+    IL_0024: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0029: stloc.2
+    IL_002A: ldloca.s 2
+    IL_002C: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0031: brtrue.s IL_006F
+    IL_0033: ldarg.0
+    IL_0034: ldc.i4.0
+    IL_0035: dup
+    IL_0036: stloc.0
+    IL_0037: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>1__state
+    IL_003C: ldarg.0
+    IL_003D: ldloc.2
+    IL_003E: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>u__1
+    IL_0043: ldarg.0
+    IL_0044: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>t__builder
+    IL_0049: ldloca.s 2
+    IL_004B: ldarg.0
+    IL_004C: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10>
+    IL_0051: leave.s IL_00A2
+    IL_0053: ldarg.0
+    IL_0054: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>u__1
+    IL_0059: stloc.2
+    IL_005A: ldarg.0
+    IL_005B: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>u__1
+    IL_0060: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0066: ldarg.0
+    IL_0067: ldc.i4.m1
+    IL_0068: dup
+    IL_0069: stloc.0
+    IL_006A: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>1__state
+    IL_006F: ldloca.s 2
+    IL_0071: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0076: leave.s IL_008F
+    IL_0078: stloc.3
+    IL_0079: ldarg.0
+    IL_007A: ldc.i4.s -2
+    IL_007C: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>1__state
+    IL_0081: ldarg.0
+    IL_0082: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>t__builder
+    IL_0087: ldloc.3
+    IL_0088: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_008D: leave.s IL_00A2
+    IL_008F: ldarg.0
+    IL_0090: ldc.i4.s -2
+    IL_0092: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>1__state
+    IL_0097: ldarg.0
+    IL_0098: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>t__builder
+    IL_009D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_00A2: ret
+  METHOD [0600A67C] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadPassage>d__10.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.SelfHelpBook
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A67D] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Exception
+    maxstack=5 codeSize=192
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0053
+    IL_0011: ldloc.1
+    IL_0012: ldc.i4.2
+    IL_0013: ldc.i4.1
+    IL_0014: ldloc.1
+    IL_0015: ldstr "SELF_HELP_BOOK.pages.READ_THE_BACK.description"
+    IL_001A: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_001F: call MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.SelectAndEnchant<MegaCrit.Sts2.Core.Models.Enchantments.Sharp>
+    IL_0024: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0029: stloc.2
+    IL_002A: ldloca.s 2
+    IL_002C: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0031: brtrue.s IL_006F
+    IL_0033: ldarg.0
+    IL_0034: ldc.i4.0
+    IL_0035: dup
+    IL_0036: stloc.0
+    IL_0037: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>1__state
+    IL_003C: ldarg.0
+    IL_003D: ldloc.2
+    IL_003E: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>u__1
+    IL_0043: ldarg.0
+    IL_0044: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>t__builder
+    IL_0049: ldloca.s 2
+    IL_004B: ldarg.0
+    IL_004C: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9>
+    IL_0051: leave.s IL_00A2
+    IL_0053: ldarg.0
+    IL_0054: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>u__1
+    IL_0059: stloc.2
+    IL_005A: ldarg.0
+    IL_005B: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>u__1
+    IL_0060: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0066: ldarg.0
+    IL_0067: ldc.i4.m1
+    IL_0068: dup
+    IL_0069: stloc.0
+    IL_006A: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>1__state
+    IL_006F: ldloca.s 2
+    IL_0071: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0076: leave.s IL_008F
+    IL_0078: stloc.3
+    IL_0079: ldarg.0
+    IL_007A: ldc.i4.s -2
+    IL_007C: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>1__state
+    IL_0081: ldarg.0
+    IL_0082: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>t__builder
+    IL_0087: ldloc.3
+    IL_0088: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_008D: leave.s IL_00A2
+    IL_008F: ldarg.0
+    IL_0090: ldc.i4.s -2
+    IL_0092: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>1__state
+    IL_0097: ldarg.0
+    IL_0098: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>t__builder
+    IL_009D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_00A2: ret
+  METHOD [0600A67E] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<ReadTheBack>d__9.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD typeRestriction : MegaCrit.Sts2.Core.Entities.Cards.CardType
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.SelfHelpBook
+  FIELD amount : Int32
+  FIELD finalDescription : MegaCrit.Sts2.Core.Localization.LocString
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A67F] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook, 2:MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass13_0`1<!0>, 3:MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs, 4:MegaCrit.Sts2.Core.Models.EnchantmentModel, 5:MegaCrit.Sts2.Core.Models.CardModel, 6:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>, 7:System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, 8:System.Runtime.CompilerServices.TaskAwaiter, 9:System.Exception
+    maxstack=5 codeSize=404
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse IL_009A
+    IL_0014: ldloc.0
+    IL_0015: ldc.i4.1
+    IL_0016: beq IL_010C
+    IL_001B: newobj MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass13_0`1<!0>..ctor
+    IL_0020: stloc.2
+    IL_0021: ldloc.2
+    IL_0022: ldarg.0
+    IL_0023: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.typeRestriction
+    IL_0028: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass13_0`1<!0>.typeRestriction
+    IL_002D: ldloca.s 3
+    IL_002F: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs.get_EnchantSelectionPrompt
+    IL_0034: ldc.i4.1
+    IL_0035: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs..ctor
+    IL_003A: call MegaCrit.Sts2.Core.Models.ModelDb.Enchantment<!0>
+    IL_003F: box !0
+    IL_0044: stloc.s 4
+    IL_0046: ldloc.1
+    IL_0047: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_004C: ldloc.s 4
+    IL_004E: ldarg.0
+    IL_004F: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.amount
+    IL_0054: ldloc.2
+    IL_0055: ldftn MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<>c__DisplayClass13_0`1<!0>.<SelectAndEnchant>b__0
+    IL_005B: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_0060: ldloc.3
+    IL_0061: call MegaCrit.Sts2.Core.Commands.CardSelectCmd.FromDeckForEnchantment
+    IL_0066: callvirt System.Threading.Tasks.Task`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetAwaiter
+    IL_006B: stloc.s 7
+    IL_006D: ldloca.s 7
+    IL_006F: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.get_IsCompleted
+    IL_0074: brtrue.s IL_00B7
+    IL_0076: ldarg.0
+    IL_0077: ldc.i4.0
+    IL_0078: dup
+    IL_0079: stloc.0
+    IL_007A: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>1__state
+    IL_007F: ldarg.0
+    IL_0080: ldloc.s 7
+    IL_0082: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>u__1
+    IL_0087: ldarg.0
+    IL_0088: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>t__builder
+    IL_008D: ldloca.s 7
+    IL_008F: ldarg.0
+    IL_0090: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>>
+    IL_0095: leave IL_016A
+    IL_009A: ldarg.0
+    IL_009B: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>u__1
+    IL_00A0: stloc.s 7
+    IL_00A2: ldarg.0
+    IL_00A3: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>u__1
+    IL_00A8: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+    IL_00AE: ldarg.0
+    IL_00AF: ldc.i4.m1
+    IL_00B0: dup
+    IL_00B1: stloc.0
+    IL_00B2: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>1__state
+    IL_00B7: ldloca.s 7
+    IL_00B9: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetResult
+    IL_00BE: stloc.s 6
+    IL_00C0: ldloc.s 6
+    IL_00C2: call System.Linq.Enumerable.FirstOrDefault<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_00C7: stloc.s 5
+    IL_00C9: ldloc.s 5
+    IL_00CB: brfalse.s IL_0130
+    IL_00CD: ldloc.1
+    IL_00CE: ldloc.s 5
+    IL_00D0: ldarg.0
+    IL_00D1: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.amount
+    IL_00D6: call MegaCrit.Sts2.Core.Models.Events.SelfHelpBook.ApplyEnchantment<!0>
+    IL_00DB: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_00E0: stloc.s 8
+    IL_00E2: ldloca.s 8
+    IL_00E4: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_00E9: brtrue.s IL_0129
+    IL_00EB: ldarg.0
+    IL_00EC: ldc.i4.1
+    IL_00ED: dup
+    IL_00EE: stloc.0
+    IL_00EF: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>1__state
+    IL_00F4: ldarg.0
+    IL_00F5: ldloc.s 8
+    IL_00F7: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>u__2
+    IL_00FC: ldarg.0
+    IL_00FD: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>t__builder
+    IL_0102: ldloca.s 8
+    IL_0104: ldarg.0
+    IL_0105: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>>
+    IL_010A: leave.s IL_016A
+    IL_010C: ldarg.0
+    IL_010D: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>u__2
+    IL_0112: stloc.s 8
+    IL_0114: ldarg.0
+    IL_0115: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>u__2
+    IL_011A: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0120: ldarg.0
+    IL_0121: ldc.i4.m1
+    IL_0122: dup
+    IL_0123: stloc.0
+    IL_0124: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>1__state
+    IL_0129: ldloca.s 8
+    IL_012B: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0130: ldloc.1
+    IL_0131: ldarg.0
+    IL_0132: ldfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.finalDescription
+    IL_0137: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_013C: leave.s IL_0157
+    IL_013E: stloc.s 9
+    IL_0140: ldarg.0
+    IL_0141: ldc.i4.s -2
+    IL_0143: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>1__state
+    IL_0148: ldarg.0
+    IL_0149: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>t__builder
+    IL_014E: ldloc.s 9
+    IL_0150: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0155: leave.s IL_016A
+    IL_0157: ldarg.0
+    IL_0158: ldc.i4.s -2
+    IL_015A: stfld MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>1__state
+    IL_015F: ldarg.0
+    IL_0160: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>t__builder
+    IL_0165: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_016A: ret
+  METHOD [0600A680] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.SelfHelpBook/<SelectAndEnchant>d__13`1<!0>.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

@@ -1,0 +1,55 @@
+﻿  METHOD [06000C4C] MegaCrit.Sts2.Core.Rooms.RoomType RollRoomTypeFor(MegaCrit.Sts2.Core.Map.MapPointType, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Rooms.RoomType>)
+    locals: 0:MegaCrit.Sts2.Core.Rooms.RoomType, 1:MegaCrit.Sts2.Core.Rooms.RoomType
+    maxstack=3 codeSize=152
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: ldloca.s 0
+    IL_0004: call MegaCrit.Sts2.Core.Runs.RunManager.TryGetRoomTypeForTutorial
+    IL_0009: brfalse.s IL_000D
+    IL_000B: ldloc.0
+    IL_000C: ret
+    IL_000D: ldarg.1
+    IL_000E: switch (IL_0039, IL_003D, IL_005C, IL_0060, IL_0064, IL_0068, IL_006C, IL_0070, IL_0074)
+    IL_0037: br.s IL_0078
+    IL_0039: ldc.i4.0
+    IL_003A: stloc.1
+    IL_003B: br.s IL_008A
+    IL_003D: ldarg.0
+    IL_003E: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0043: callvirt MegaCrit.Sts2.Core.Runs.RunState.get_Odds
+    IL_0048: callvirt MegaCrit.Sts2.Core.Odds.RunOddsSet.get_UnknownMapPoint
+    IL_004D: ldarg.2
+    IL_004E: ldarg.0
+    IL_004F: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0054: callvirt MegaCrit.Sts2.Core.Odds.UnknownMapPointOdds.Roll
+    IL_0059: stloc.1
+    IL_005A: br.s IL_008A
+    IL_005C: ldc.i4.5
+    IL_005D: stloc.1
+    IL_005E: br.s IL_008A
+    IL_0060: ldc.i4.4
+    IL_0061: stloc.1
+    IL_0062: br.s IL_008A
+    IL_0064: ldc.i4.7
+    IL_0065: stloc.1
+    IL_0066: br.s IL_008A
+    IL_0068: ldc.i4.1
+    IL_0069: stloc.1
+    IL_006A: br.s IL_008A
+    IL_006C: ldc.i4.2
+    IL_006D: stloc.1
+    IL_006E: br.s IL_008A
+    IL_0070: ldc.i4.3
+    IL_0071: stloc.1
+    IL_0072: br.s IL_008A
+    IL_0074: ldc.i4.6
+    IL_0075: stloc.1
+    IL_0076: br.s IL_008A
+    IL_0078: ldstr "pointType"
+    IL_007D: ldarg.1
+    IL_007E: box MegaCrit.Sts2.Core.Map.MapPointType
+    IL_0083: ldnull
+    IL_0084: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0089: throw
+    IL_008A: ldloc.1
+    IL_008B: ret

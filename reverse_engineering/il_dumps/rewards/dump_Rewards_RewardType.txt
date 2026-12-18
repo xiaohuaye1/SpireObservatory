@@ -1,0 +1,38 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Rewards.RewardType : System.Enum ====
+attrs: Public, Sealed
+  FIELD value__ : Int32
+  FIELD None : MegaCrit.Sts2.Core.Rewards.RewardType = 0
+  FIELD Card : MegaCrit.Sts2.Core.Rewards.RewardType = 1
+  FIELD Gold : MegaCrit.Sts2.Core.Rewards.RewardType = 2
+  FIELD Potion : MegaCrit.Sts2.Core.Rewards.RewardType = 3
+  FIELD Relic : MegaCrit.Sts2.Core.Rewards.RewardType = 4
+  FIELD RemoveCard : MegaCrit.Sts2.Core.Rewards.RewardType = 5
+  FIELD SpecialCard : MegaCrit.Sts2.Core.Rewards.RewardType = 6
+
+==== TYPE MegaCrit.Sts2.Core.Rewards.RewardTypeExtensions : System.Object ====
+attrs: Public, Abstract, Sealed, BeforeFieldInit
+  METHOD [06000FB7] static System.Collections.Generic.IEnumerable`1<String> GetAssetPaths(MegaCrit.Sts2.Core.Rewards.RewardType)
+    locals: 0:System.Collections.Generic.IEnumerable`1<String>
+    maxstack=2 codeSize=86
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.1
+    IL_0002: sub
+    IL_0003: switch (IL_0022, IL_002A, IL_0042, IL_0042, IL_0032, IL_003A)
+    IL_0020: br.s IL_0042
+    IL_0022: call MegaCrit.Sts2.Core.Rewards.CardReward.get_AssetPaths
+    IL_0027: stloc.0
+    IL_0028: br.s IL_0048
+    IL_002A: call MegaCrit.Sts2.Core.Rewards.GoldReward.get_AssetPaths
+    IL_002F: stloc.0
+    IL_0030: br.s IL_0048
+    IL_0032: call MegaCrit.Sts2.Core.Rewards.CardRemovalReward.get_AssetPaths
+    IL_0037: stloc.0
+    IL_0038: br.s IL_0048
+    IL_003A: call MegaCrit.Sts2.Core.Rewards.SpecialCardReward.get_AssetPaths
+    IL_003F: stloc.0
+    IL_0040: br.s IL_0048
+    IL_0042: call System.Array.Empty<>
+    IL_0047: stloc.0
+    IL_0048: ldloc.0
+    IL_0049: ret

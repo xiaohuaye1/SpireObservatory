@@ -1,0 +1,546 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry : MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD <Used>k__BackingField : Boolean
+  PROP Used : Boolean
+  PROP IsStocked : Boolean
+  PROP BaseCost : Int32
+  PROP PriceIncrease : Int32
+  METHOD [06005144] Boolean get_Used()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry.<Used>k__BackingField
+    IL_0006: ret
+  METHOD [06005145] Void set_Used(Boolean)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry.<Used>k__BackingField
+    IL_0007: ret
+  METHOD [06005146] virtual Boolean get_IsStocked()
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry.get_Used
+    IL_0006: ldc.i4.0
+    IL_0007: ceq
+    IL_0009: ret
+  METHOD [06005147] static Int32 get_BaseCost()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: ldc.i4.6
+    IL_0001: ldc.i4.s 100
+    IL_0003: ldc.i4.s 75
+    IL_0005: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetValueIfAscension
+    IL_000A: ret
+  METHOD [06005148] static Int32 get_PriceIncrease()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: ldc.i4.6
+    IL_0001: ldc.i4.s 50
+    IL_0003: ldc.i4.s 25
+    IL_0005: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetValueIfAscension
+    IL_000A: ret
+  METHOD [06005149] Void .ctor(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry..ctor
+    IL_0007: ldarg.0
+    IL_0008: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.CalcCost
+    IL_000D: ret
+  METHOD [0600514A] virtual Void CalcCost()
+    locals: 
+    maxstack=8 codeSize=36
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry.get_BaseCost
+    IL_0006: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry.get_PriceIncrease
+    IL_000B: ldarg.0
+    IL_000C: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_0011: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_ExtraFields
+    IL_0016: callvirt MegaCrit.Sts2.Core.Entities.Players.ExtraPlayerFields.get_CardShopRemovalsUsed
+    IL_001B: mul
+    IL_001C: add
+    IL_001D: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._cost
+    IL_0022: ret
+  METHOD [0600514B] System.Threading.Tasks.Task`1<Boolean> OnTryPurchaseWrapper(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory, Boolean, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12
+    maxstack=2 codeSize=91
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.inventory
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.2
+    IL_001F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.ignoreCost
+    IL_0024: ldloca.s 0
+    IL_0026: ldarg.3
+    IL_0027: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.cancelable
+    IL_002C: ldloca.s 0
+    IL_002E: ldc.i4.m1
+    IL_002F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>1__state
+    IL_0034: ldloca.s 0
+    IL_0036: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>t__builder
+    IL_003B: ldloca.s 0
+    IL_003D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Start<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12>
+    IL_0042: ldloca.s 0
+    IL_0044: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>t__builder
+    IL_0049: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.get_Task
+    IL_004E: ret
+  METHOD [0600514C] virtual System.Threading.Tasks.Task`1<System.ValueTuple`2<Boolean, Int32>> OnTryPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13
+    maxstack=2 codeSize=83
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.inventory
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.2
+    IL_001F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.ignoreCost
+    IL_0024: ldloca.s 0
+    IL_0026: ldc.i4.m1
+    IL_0027: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>1__state
+    IL_002C: ldloca.s 0
+    IL_002E: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>t__builder
+    IL_0033: ldloca.s 0
+    IL_0035: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.Start<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13>
+    IL_003A: ldloca.s 0
+    IL_003C: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>t__builder
+    IL_0041: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.get_Task
+    IL_0046: ret
+  METHOD [0600514D] System.Threading.Tasks.Task`1<System.ValueTuple`2<Boolean, Int32>> OnTryPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory, Boolean, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14
+    maxstack=2 codeSize=83
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.2
+    IL_0017: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.ignoreCost
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.3
+    IL_001F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.cancelable
+    IL_0024: ldloca.s 0
+    IL_0026: ldc.i4.m1
+    IL_0027: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>1__state
+    IL_002C: ldloca.s 0
+    IL_002E: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>t__builder
+    IL_0033: ldloca.s 0
+    IL_0035: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.Start<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14>
+    IL_003A: ldloca.s 0
+    IL_003C: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>t__builder
+    IL_0041: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.get_Task
+    IL_0046: ret
+  METHOD [0600514E] virtual Void ClearAfterPurchase()
+    locals: 
+    maxstack=8 codeSize=2
+    IL_0000: ret
+  METHOD [0600514F] virtual Void RestockAfterPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory)
+    locals: 
+    maxstack=8 codeSize=2
+    IL_0000: ret
+  METHOD [06005150] Void SetUsed()
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.1
+    IL_0002: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry.set_Used
+    IL_0007: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry
+  FIELD inventory : MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory
+  FIELD ignoreCost : Boolean
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>
+  METHOD [0600B090] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry, 2:System.ValueTuple`2<Boolean, Int32>, 3:System.ValueTuple`2<Boolean, Int32>, 4:System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>, 5:System.Exception
+    maxstack=4 codeSize=200
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0055
+    IL_0011: ldloc.1
+    IL_0012: ldarg.0
+    IL_0013: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.inventory
+    IL_0018: ldarg.0
+    IL_0019: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.ignoreCost
+    IL_001E: ldc.i4.1
+    IL_001F: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry.OnTryPurchase
+    IL_0024: callvirt System.Threading.Tasks.Task`1<System.ValueTuple`2<Boolean, Int32>>.GetAwaiter
+    IL_0029: stloc.s 4
+    IL_002B: ldloca.s 4
+    IL_002D: call System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>.get_IsCompleted
+    IL_0032: brtrue.s IL_0072
+    IL_0034: ldarg.0
+    IL_0035: ldc.i4.0
+    IL_0036: dup
+    IL_0037: stloc.0
+    IL_0038: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>1__state
+    IL_003D: ldarg.0
+    IL_003E: ldloc.s 4
+    IL_0040: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>u__1
+    IL_0045: ldarg.0
+    IL_0046: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>t__builder
+    IL_004B: ldloca.s 4
+    IL_004D: ldarg.0
+    IL_004E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>, MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13>
+    IL_0053: leave.s IL_00AB
+    IL_0055: ldarg.0
+    IL_0056: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>u__1
+    IL_005B: stloc.s 4
+    IL_005D: ldarg.0
+    IL_005E: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>u__1
+    IL_0063: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>
+    IL_0069: ldarg.0
+    IL_006A: ldc.i4.m1
+    IL_006B: dup
+    IL_006C: stloc.0
+    IL_006D: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>1__state
+    IL_0072: ldloca.s 4
+    IL_0074: call System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>.GetResult
+    IL_0079: stloc.3
+    IL_007A: ldloc.3
+    IL_007B: stloc.2
+    IL_007C: leave.s IL_0097
+    IL_007E: stloc.s 5
+    IL_0080: ldarg.0
+    IL_0081: ldc.i4.s -2
+    IL_0083: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>1__state
+    IL_0088: ldarg.0
+    IL_0089: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>t__builder
+    IL_008E: ldloc.s 5
+    IL_0090: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetException
+    IL_0095: leave.s IL_00AB
+    IL_0097: ldarg.0
+    IL_0098: ldc.i4.s -2
+    IL_009A: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>1__state
+    IL_009F: ldarg.0
+    IL_00A0: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>t__builder
+    IL_00A5: ldloc.2
+    IL_00A6: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetResult
+    IL_00AB: ret
+  METHOD [0600B091] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__13.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry
+  FIELD ignoreCost : Boolean
+  FIELD cancelable : Boolean
+  FIELD <goldToSpend>5__2 : Int32
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<Boolean>
+  METHOD [0600B092] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry, 2:System.ValueTuple`2<Boolean, Int32>, 3:Boolean, 4:Boolean, 5:System.Runtime.CompilerServices.TaskAwaiter`1<Boolean>, 6:System.Exception
+    maxstack=3 codeSize=308
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_008C
+    IL_0011: ldloc.1
+    IL_0012: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry.get_Used
+    IL_0017: brfalse.s IL_0026
+    IL_0019: ldc.i4.0
+    IL_001A: ldc.i4.0
+    IL_001B: newobj System.ValueTuple`2<Boolean, Int32>..ctor
+    IL_0020: stloc.2
+    IL_0021: leave IL_0100
+    IL_0026: ldarg.0
+    IL_0027: ldarg.0
+    IL_0028: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.ignoreCost
+    IL_002D: brtrue.s IL_0037
+    IL_002F: ldloc.1
+    IL_0030: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_Cost
+    IL_0035: br.s IL_0038
+    IL_0037: ldc.i4.0
+    IL_0038: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<goldToSpend>5__2
+    IL_003D: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0042: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_OneOffSynchronizer
+    IL_0047: ldarg.0
+    IL_0048: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<goldToSpend>5__2
+    IL_004D: ldarg.0
+    IL_004E: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.cancelable
+    IL_0053: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.DoLocalMerchantCardRemoval
+    IL_0058: callvirt System.Threading.Tasks.Task`1<Boolean>.GetAwaiter
+    IL_005D: stloc.s 5
+    IL_005F: ldloca.s 5
+    IL_0061: call System.Runtime.CompilerServices.TaskAwaiter`1<Boolean>.get_IsCompleted
+    IL_0066: brtrue.s IL_00A9
+    IL_0068: ldarg.0
+    IL_0069: ldc.i4.0
+    IL_006A: dup
+    IL_006B: stloc.0
+    IL_006C: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>1__state
+    IL_0071: ldarg.0
+    IL_0072: ldloc.s 5
+    IL_0074: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>u__1
+    IL_0079: ldarg.0
+    IL_007A: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>t__builder
+    IL_007F: ldloca.s 5
+    IL_0081: ldarg.0
+    IL_0082: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<Boolean>, MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14>
+    IL_0087: leave IL_0114
+    IL_008C: ldarg.0
+    IL_008D: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>u__1
+    IL_0092: stloc.s 5
+    IL_0094: ldarg.0
+    IL_0095: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>u__1
+    IL_009A: initobj System.Runtime.CompilerServices.TaskAwaiter`1<Boolean>
+    IL_00A0: ldarg.0
+    IL_00A1: ldc.i4.m1
+    IL_00A2: dup
+    IL_00A3: stloc.0
+    IL_00A4: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>1__state
+    IL_00A9: ldloca.s 5
+    IL_00AB: call System.Runtime.CompilerServices.TaskAwaiter`1<Boolean>.GetResult
+    IL_00B0: stloc.s 4
+    IL_00B2: ldloc.s 4
+    IL_00B4: stloc.3
+    IL_00B5: ldloc.3
+    IL_00B6: brfalse.s IL_00D8
+    IL_00B8: call MegaCrit.Sts2.Core.Nodes.NRun.get_Instance
+    IL_00BD: dup
+    IL_00BE: brtrue.s IL_00C3
+    IL_00C0: pop
+    IL_00C1: br.s IL_00D8
+    IL_00C3: call MegaCrit.Sts2.Core.Nodes.NRun.get_MerchantRoom
+    IL_00C8: dup
+    IL_00C9: brtrue.s IL_00CE
+    IL_00CB: pop
+    IL_00CC: br.s IL_00D8
+    IL_00CE: call MegaCrit.Sts2.Core.Nodes.Rooms.NMerchantRoom.get_Inventory
+    IL_00D3: callvirt MegaCrit.Sts2.Core.Nodes.Screens.Shops.NMerchantInventory.OnCardRemovalUsed
+    IL_00D8: ldloc.3
+    IL_00D9: ldarg.0
+    IL_00DA: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<goldToSpend>5__2
+    IL_00DF: newobj System.ValueTuple`2<Boolean, Int32>..ctor
+    IL_00E4: stloc.2
+    IL_00E5: leave.s IL_0100
+    IL_00E7: stloc.s 6
+    IL_00E9: ldarg.0
+    IL_00EA: ldc.i4.s -2
+    IL_00EC: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>1__state
+    IL_00F1: ldarg.0
+    IL_00F2: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>t__builder
+    IL_00F7: ldloc.s 6
+    IL_00F9: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetException
+    IL_00FE: leave.s IL_0114
+    IL_0100: ldarg.0
+    IL_0101: ldc.i4.s -2
+    IL_0103: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>1__state
+    IL_0108: ldarg.0
+    IL_0109: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>t__builder
+    IL_010E: ldloc.2
+    IL_010F: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetResult
+    IL_0114: ret
+  METHOD [0600B093] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchase>d__14.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry
+  FIELD ignoreCost : Boolean
+  FIELD inventory : MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory
+  FIELD cancelable : Boolean
+  FIELD <success>5__2 : Boolean
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600B094] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry, 2:Boolean, 3:Int32, 4:System.ValueTuple`2<Boolean, Int32>, 5:System.ValueTuple`2<Boolean, Int32>, 6:System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>, 7:System.Runtime.CompilerServices.TaskAwaiter, 8:System.Exception
+    maxstack=4 codeSize=436
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse IL_0098
+    IL_0014: ldloc.0
+    IL_0015: ldc.i4.1
+    IL_0016: beq IL_0128
+    IL_001B: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0020: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_IsInProgress
+    IL_0025: brtrue.s IL_002E
+    IL_0027: ldc.i4.0
+    IL_0028: stloc.2
+    IL_0029: leave IL_0175
+    IL_002E: ldloc.1
+    IL_002F: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_EnoughGold
+    IL_0034: brtrue.s IL_004C
+    IL_0036: ldarg.0
+    IL_0037: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.ignoreCost
+    IL_003C: brtrue.s IL_004C
+    IL_003E: ldloc.1
+    IL_003F: ldc.i4.1
+    IL_0040: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.InvokePurchaseFailed
+    IL_0045: ldc.i4.0
+    IL_0046: stloc.2
+    IL_0047: leave IL_0175
+    IL_004C: ldloc.1
+    IL_004D: ldarg.0
+    IL_004E: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.inventory
+    IL_0053: ldarg.0
+    IL_0054: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.ignoreCost
+    IL_0059: ldarg.0
+    IL_005A: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.cancelable
+    IL_005F: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry.OnTryPurchase
+    IL_0064: callvirt System.Threading.Tasks.Task`1<System.ValueTuple`2<Boolean, Int32>>.GetAwaiter
+    IL_0069: stloc.s 6
+    IL_006B: ldloca.s 6
+    IL_006D: call System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>.get_IsCompleted
+    IL_0072: brtrue.s IL_00B5
+    IL_0074: ldarg.0
+    IL_0075: ldc.i4.0
+    IL_0076: dup
+    IL_0077: stloc.0
+    IL_0078: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>1__state
+    IL_007D: ldarg.0
+    IL_007E: ldloc.s 6
+    IL_0080: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>u__1
+    IL_0085: ldarg.0
+    IL_0086: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>t__builder
+    IL_008B: ldloca.s 6
+    IL_008D: ldarg.0
+    IL_008E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>, MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12>
+    IL_0093: leave IL_0189
+    IL_0098: ldarg.0
+    IL_0099: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>u__1
+    IL_009E: stloc.s 6
+    IL_00A0: ldarg.0
+    IL_00A1: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>u__1
+    IL_00A6: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>
+    IL_00AC: ldarg.0
+    IL_00AD: ldc.i4.m1
+    IL_00AE: dup
+    IL_00AF: stloc.0
+    IL_00B0: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>1__state
+    IL_00B5: ldloca.s 6
+    IL_00B7: call System.Runtime.CompilerServices.TaskAwaiter`1<System.ValueTuple`2<Boolean, Int32>>.GetResult
+    IL_00BC: stloc.s 4
+    IL_00BE: ldloc.s 4
+    IL_00C0: stloc.s 5
+    IL_00C2: ldarg.0
+    IL_00C3: ldloc.s 5
+    IL_00C5: ldfld System.ValueTuple`2<Boolean, Int32>.Item1
+    IL_00CA: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<success>5__2
+    IL_00CF: ldloc.s 5
+    IL_00D1: ldfld System.ValueTuple`2<Boolean, Int32>.Item2
+    IL_00D6: stloc.3
+    IL_00D7: ldarg.0
+    IL_00D8: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<success>5__2
+    IL_00DD: brfalse.s IL_0153
+    IL_00DF: ldloc.1
+    IL_00E0: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_00E5: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_00EA: ldloc.1
+    IL_00EB: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_00F0: ldloc.1
+    IL_00F1: ldloc.3
+    IL_00F2: call MegaCrit.Sts2.Core.Hooks.Hook.AfterItemPurchased
+    IL_00F7: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_00FC: stloc.s 7
+    IL_00FE: ldloca.s 7
+    IL_0100: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0105: brtrue.s IL_0145
+    IL_0107: ldarg.0
+    IL_0108: ldc.i4.1
+    IL_0109: dup
+    IL_010A: stloc.0
+    IL_010B: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>1__state
+    IL_0110: ldarg.0
+    IL_0111: ldloc.s 7
+    IL_0113: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>u__2
+    IL_0118: ldarg.0
+    IL_0119: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>t__builder
+    IL_011E: ldloca.s 7
+    IL_0120: ldarg.0
+    IL_0121: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12>
+    IL_0126: leave.s IL_0189
+    IL_0128: ldarg.0
+    IL_0129: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>u__2
+    IL_012E: stloc.s 7
+    IL_0130: ldarg.0
+    IL_0131: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>u__2
+    IL_0136: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_013C: ldarg.0
+    IL_013D: ldc.i4.m1
+    IL_013E: dup
+    IL_013F: stloc.0
+    IL_0140: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>1__state
+    IL_0145: ldloca.s 7
+    IL_0147: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_014C: ldloc.1
+    IL_014D: ldloc.1
+    IL_014E: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.InvokePurchaseCompleted
+    IL_0153: ldarg.0
+    IL_0154: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<success>5__2
+    IL_0159: stloc.2
+    IL_015A: leave.s IL_0175
+    IL_015C: stloc.s 8
+    IL_015E: ldarg.0
+    IL_015F: ldc.i4.s -2
+    IL_0161: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>1__state
+    IL_0166: ldarg.0
+    IL_0167: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>t__builder
+    IL_016C: ldloc.s 8
+    IL_016E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetException
+    IL_0173: leave.s IL_0189
+    IL_0175: ldarg.0
+    IL_0176: ldc.i4.s -2
+    IL_0178: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>1__state
+    IL_017D: ldarg.0
+    IL_017E: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>t__builder
+    IL_0183: ldloc.2
+    IL_0184: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetResult
+    IL_0189: ret
+  METHOD [0600B095] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry/<OnTryPurchaseWrapper>d__12.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetStateMachine
+    IL_000C: ret

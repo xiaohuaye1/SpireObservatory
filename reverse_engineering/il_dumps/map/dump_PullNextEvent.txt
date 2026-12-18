@@ -1,0 +1,18 @@
+﻿  METHOD [060017C1] MegaCrit.Sts2.Core.Models.EventModel PullNextEvent(MegaCrit.Sts2.Core.Runs.RunState)
+    locals: 0:MegaCrit.Sts2.Core.Models.EventModel
+    maxstack=2 codeSize=51
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.ActModel._rooms
+    IL_0006: ldarg.1
+    IL_0007: callvirt MegaCrit.Sts2.Core.Rooms.RoomSet.EnsureNextEventIsValid
+    IL_000C: ldarg.1
+    IL_000D: ldarg.0
+    IL_000E: ldfld MegaCrit.Sts2.Core.Models.ActModel._rooms
+    IL_0013: callvirt MegaCrit.Sts2.Core.Rooms.RoomSet.get_NextEvent
+    IL_0018: call MegaCrit.Sts2.Core.Hooks.Hook.ModifyNextEvent
+    IL_001D: stloc.0
+    IL_001E: ldarg.1
+    IL_001F: ldloc.0
+    IL_0020: callvirt MegaCrit.Sts2.Core.Runs.RunState.AddVisitedEvent
+    IL_0025: ldloc.0
+    IL_0026: ret

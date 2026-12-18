@@ -1,0 +1,428 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Runs.RunManager
+  FIELD actFloor : Int32
+  FIELD preFinishedRoom : MegaCrit.Sts2.Core.Rooms.AbstractRoom
+  FIELD saveGame : Boolean
+  FIELD pointType : MegaCrit.Sts2.Core.Map.MapPointType
+  FIELD <loadHandle>5__2 : MegaCrit.Sts2.Core.Multiplayer.Game.NetLoadingHandle
+  FIELD <combatRoom>5__3 : MegaCrit.Sts2.Core.Rooms.CombatRoom
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009782] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Runs.RunManager, 2:MegaCrit.Sts2.Core.Rooms.RoomType, 3:MegaCrit.Sts2.Core.Rooms.AbstractRoom, 4:System.Runtime.CompilerServices.TaskAwaiter, 5:System.Runtime.CompilerServices.TaskAwaiter, 6:System.Runtime.CompilerServices.TaskAwaiter, 7:System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Rooms.RoomType>, 8:MegaCrit.Sts2.Core.Rooms.EventRoom, 9:System.Runtime.CompilerServices.TaskAwaiter, 10:System.Runtime.CompilerServices.TaskAwaiter, 11:System.Runtime.CompilerServices.TaskAwaiter, 12:System.Exception
+    maxstack=4 codeSize=1224
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: ldc.i4.5
+    IL_0010: ble.un.s IL_0030
+    IL_0012: ldloc.1
+    IL_0013: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0018: brtrue.s IL_001F
+    IL_001A: leave IL_0464
+    IL_001F: ldarg.0
+    IL_0020: ldloc.1
+    IL_0021: call MegaCrit.Sts2.Core.Runs.RunManager.get_NetService
+    IL_0026: newobj MegaCrit.Sts2.Core.Multiplayer.Game.NetLoadingHandle..ctor
+    IL_002B: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<loadHandle>5__2
+    IL_0030: nop
+    IL_0031: ldloc.0
+    IL_0032: switch (IL_00B3, IL_0137, IL_01A3, IL_0317, IL_037C, IL_03DD)
+    IL_004F: ldloc.1
+    IL_0050: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0055: callvirt MegaCrit.Sts2.Core.Runs.RunState.get_MapPointHistory
+    IL_005A: callvirt System.Collections.Generic.IReadOnlyCollection`1<System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry>>.get_Count
+    IL_005F: ldc.i4.0
+    IL_0060: ble.s IL_0068
+    IL_0062: ldloc.1
+    IL_0063: call MegaCrit.Sts2.Core.Runs.RunManager.UpdatePlayerStatsInMapPointHistory
+    IL_0068: ldloc.1
+    IL_0069: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_006E: ldarg.0
+    IL_006F: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.actFloor
+    IL_0074: callvirt MegaCrit.Sts2.Core.Runs.RunState.set_ActFloor
+    IL_0079: ldloc.1
+    IL_007A: call MegaCrit.Sts2.Core.Runs.RunManager.ExitCurrentRooms
+    IL_007F: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0084: stloc.s 4
+    IL_0086: ldloca.s 4
+    IL_0088: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_008D: brtrue.s IL_00D0
+    IL_008F: ldarg.0
+    IL_0090: ldc.i4.0
+    IL_0091: dup
+    IL_0092: stloc.0
+    IL_0093: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_0098: ldarg.0
+    IL_0099: ldloc.s 4
+    IL_009B: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_00A0: ldarg.0
+    IL_00A1: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>t__builder
+    IL_00A6: ldloca.s 4
+    IL_00A8: ldarg.0
+    IL_00A9: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192>
+    IL_00AE: leave IL_0485
+    IL_00B3: ldarg.0
+    IL_00B4: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_00B9: stloc.s 4
+    IL_00BB: ldarg.0
+    IL_00BC: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_00C1: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_00C7: ldarg.0
+    IL_00C8: ldc.i4.m1
+    IL_00C9: dup
+    IL_00CA: stloc.0
+    IL_00CB: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_00D0: ldloca.s 4
+    IL_00D2: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00D7: ldarg.0
+    IL_00D8: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.preFinishedRoom
+    IL_00DD: brtrue.s IL_00EA
+    IL_00DF: ldloc.1
+    IL_00E0: call MegaCrit.Sts2.Core.Runs.RunManager.get_CombatStateSynchronizer
+    IL_00E5: callvirt MegaCrit.Sts2.Core.Multiplayer.CombatStateSynchronizer.StartSync
+    IL_00EA: ldloc.1
+    IL_00EB: call MegaCrit.Sts2.Core.Runs.RunManager.ClearScreens
+    IL_00F0: ldarg.0
+    IL_00F1: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.preFinishedRoom
+    IL_00F6: brtrue.s IL_015B
+    IL_00F8: ldloc.1
+    IL_00F9: call MegaCrit.Sts2.Core.Runs.RunManager.get_CombatStateSynchronizer
+    IL_00FE: callvirt MegaCrit.Sts2.Core.Multiplayer.CombatStateSynchronizer.WaitForSync
+    IL_0103: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0108: stloc.s 5
+    IL_010A: ldloca.s 5
+    IL_010C: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0111: brtrue.s IL_0154
+    IL_0113: ldarg.0
+    IL_0114: ldc.i4.1
+    IL_0115: dup
+    IL_0116: stloc.0
+    IL_0117: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_011C: ldarg.0
+    IL_011D: ldloc.s 5
+    IL_011F: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_0124: ldarg.0
+    IL_0125: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>t__builder
+    IL_012A: ldloca.s 5
+    IL_012C: ldarg.0
+    IL_012D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192>
+    IL_0132: leave IL_0485
+    IL_0137: ldarg.0
+    IL_0138: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_013D: stloc.s 5
+    IL_013F: ldarg.0
+    IL_0140: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_0145: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_014B: ldarg.0
+    IL_014C: ldc.i4.m1
+    IL_014D: dup
+    IL_014E: stloc.0
+    IL_014F: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_0154: ldloca.s 5
+    IL_0156: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_015B: ldarg.0
+    IL_015C: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.saveGame
+    IL_0161: brfalse.s IL_01C7
+    IL_0163: call MegaCrit.Sts2.Core.Saves.SaveManager.get_Instance
+    IL_0168: ldnull
+    IL_0169: ldc.i4.1
+    IL_016A: callvirt MegaCrit.Sts2.Core.Saves.SaveManager.SaveRun
+    IL_016F: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0174: stloc.s 6
+    IL_0176: ldloca.s 6
+    IL_0178: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_017D: brtrue.s IL_01C0
+    IL_017F: ldarg.0
+    IL_0180: ldc.i4.2
+    IL_0181: dup
+    IL_0182: stloc.0
+    IL_0183: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_0188: ldarg.0
+    IL_0189: ldloc.s 6
+    IL_018B: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_0190: ldarg.0
+    IL_0191: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>t__builder
+    IL_0196: ldloca.s 6
+    IL_0198: ldarg.0
+    IL_0199: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192>
+    IL_019E: leave IL_0485
+    IL_01A3: ldarg.0
+    IL_01A4: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_01A9: stloc.s 6
+    IL_01AB: ldarg.0
+    IL_01AC: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_01B1: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_01B7: ldarg.0
+    IL_01B8: ldc.i4.m1
+    IL_01B9: dup
+    IL_01BA: stloc.0
+    IL_01BB: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_01C0: ldloca.s 6
+    IL_01C2: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_01C7: ldloc.1
+    IL_01C8: call MegaCrit.Sts2.Core.Runs.RunManager.get_CombatReplayWriter
+    IL_01CD: callvirt MegaCrit.Sts2.Core.Multiplayer.Replay.CombatReplayWriter.get_IsEnabled
+    IL_01D2: brfalse.s IL_01E6
+    IL_01D4: ldloc.1
+    IL_01D5: call MegaCrit.Sts2.Core.Runs.RunManager.get_CombatReplayWriter
+    IL_01DA: ldloc.1
+    IL_01DB: ldnull
+    IL_01DC: call MegaCrit.Sts2.Core.Runs.RunManager.ToSave
+    IL_01E1: callvirt MegaCrit.Sts2.Core.Multiplayer.Replay.CombatReplayWriter.RecordInitialState
+    IL_01E6: ldarg.0
+    IL_01E7: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.pointType
+    IL_01EC: ldc.i4.1
+    IL_01ED: bne.un.s IL_01FB
+    IL_01EF: ldarg.0
+    IL_01F0: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.preFinishedRoom
+    IL_01F5: brfalse.s IL_01FB
+    IL_01F7: ldc.i4.1
+    IL_01F8: stloc.2
+    IL_01F9: br.s IL_023C
+    IL_01FB: ldloc.1
+    IL_01FC: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0201: callvirt MegaCrit.Sts2.Core.Runs.RunState.get_CurrentMapPointHistoryEntry
+    IL_0206: ldloc.1
+    IL_0207: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_020C: callvirt MegaCrit.Sts2.Core.Runs.RunState.get_CurrentMapPoint
+    IL_0211: dup
+    IL_0212: brtrue.s IL_0218
+    IL_0214: pop
+    IL_0215: ldnull
+    IL_0216: br.s IL_021D
+    IL_0218: call MegaCrit.Sts2.Core.Map.MapPoint.get_Children
+    IL_021D: dup
+    IL_021E: brtrue.s IL_0226
+    IL_0220: pop
+    IL_0221: newobj System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Map.MapPoint>..ctor
+    IL_0226: call MegaCrit.Sts2.Core.Runs.RunManager.BuildRoomTypeBlacklist
+    IL_022B: stloc.s 7
+    IL_022D: ldloc.1
+    IL_022E: ldarg.0
+    IL_022F: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.pointType
+    IL_0234: ldloc.s 7
+    IL_0236: call MegaCrit.Sts2.Core.Runs.RunManager.RollRoomTypeFor
+    IL_023B: stloc.2
+    IL_023C: ldarg.0
+    IL_023D: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.preFinishedRoom
+    IL_0242: brfalse.s IL_024D
+    IL_0244: ldarg.0
+    IL_0245: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.preFinishedRoom
+    IL_024A: stloc.3
+    IL_024B: br.s IL_025C
+    IL_024D: ldloc.1
+    IL_024E: ldloc.2
+    IL_024F: ldarg.0
+    IL_0250: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.pointType
+    IL_0255: ldnull
+    IL_0256: call MegaCrit.Sts2.Core.Runs.RunManager.CreateRoom
+    IL_025B: stloc.3
+    IL_025C: ldloc.1
+    IL_025D: call MegaCrit.Sts2.Core.Runs.RunManager.get_ActionExecutor
+    IL_0262: callvirt MegaCrit.Sts2.Core.GameActions.ActionExecutor.Pause
+    IL_0267: ldarg.0
+    IL_0268: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.preFinishedRoom
+    IL_026D: brtrue.s IL_028C
+    IL_026F: ldloc.1
+    IL_0270: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0275: ldarg.0
+    IL_0276: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.pointType
+    IL_027B: ldloc.3
+    IL_027C: callvirt MegaCrit.Sts2.Core.Rooms.AbstractRoom.get_RoomType
+    IL_0281: ldloc.3
+    IL_0282: callvirt MegaCrit.Sts2.Core.Rooms.AbstractRoom.get_ModelId
+    IL_0287: callvirt MegaCrit.Sts2.Core.Runs.RunState.AppendToMapPointHistory
+    IL_028C: ldarg.0
+    IL_028D: ldloc.3
+    IL_028E: isinst MegaCrit.Sts2.Core.Rooms.CombatRoom
+    IL_0293: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<combatRoom>5__3
+    IL_0298: ldarg.0
+    IL_0299: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<combatRoom>5__3
+    IL_029E: brfalse IL_03A2
+    IL_02A3: ldarg.0
+    IL_02A4: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<combatRoom>5__3
+    IL_02A9: callvirt MegaCrit.Sts2.Core.Rooms.AbstractRoom.get_IsPreFinished
+    IL_02AE: brfalse IL_03A2
+    IL_02B3: ldarg.0
+    IL_02B4: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<combatRoom>5__3
+    IL_02B9: callvirt MegaCrit.Sts2.Core.Rooms.CombatRoom.get_ParentEventId
+    IL_02BE: brfalse IL_03A2
+    IL_02C3: ldarg.0
+    IL_02C4: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<combatRoom>5__3
+    IL_02C9: callvirt MegaCrit.Sts2.Core.Rooms.CombatRoom.get_ParentEventId
+    IL_02CE: call MegaCrit.Sts2.Core.Models.ModelDb.GetById<MegaCrit.Sts2.Core.Models.EventModel>
+    IL_02D3: newobj MegaCrit.Sts2.Core.Rooms.EventRoom..ctor
+    IL_02D8: stloc.s 8
+    IL_02DA: ldloc.1
+    IL_02DB: ldloc.s 8
+    IL_02DD: ldc.i4.1
+    IL_02DE: call MegaCrit.Sts2.Core.Runs.RunManager.EnterRoomInternal
+    IL_02E3: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_02E8: stloc.s 9
+    IL_02EA: ldloca.s 9
+    IL_02EC: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_02F1: brtrue.s IL_0334
+    IL_02F3: ldarg.0
+    IL_02F4: ldc.i4.3
+    IL_02F5: dup
+    IL_02F6: stloc.0
+    IL_02F7: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_02FC: ldarg.0
+    IL_02FD: ldloc.s 9
+    IL_02FF: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_0304: ldarg.0
+    IL_0305: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>t__builder
+    IL_030A: ldloca.s 9
+    IL_030C: ldarg.0
+    IL_030D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192>
+    IL_0312: leave IL_0485
+    IL_0317: ldarg.0
+    IL_0318: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_031D: stloc.s 9
+    IL_031F: ldarg.0
+    IL_0320: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_0325: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_032B: ldarg.0
+    IL_032C: ldc.i4.m1
+    IL_032D: dup
+    IL_032E: stloc.0
+    IL_032F: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_0334: ldloca.s 9
+    IL_0336: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_033B: ldloc.1
+    IL_033C: ldarg.0
+    IL_033D: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<combatRoom>5__3
+    IL_0342: ldc.i4.0
+    IL_0343: call MegaCrit.Sts2.Core.Runs.RunManager.EnterRoomInternal
+    IL_0348: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_034D: stloc.s 10
+    IL_034F: ldloca.s 10
+    IL_0351: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0356: brtrue.s IL_0399
+    IL_0358: ldarg.0
+    IL_0359: ldc.i4.4
+    IL_035A: dup
+    IL_035B: stloc.0
+    IL_035C: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_0361: ldarg.0
+    IL_0362: ldloc.s 10
+    IL_0364: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_0369: ldarg.0
+    IL_036A: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>t__builder
+    IL_036F: ldloca.s 10
+    IL_0371: ldarg.0
+    IL_0372: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192>
+    IL_0377: leave IL_0485
+    IL_037C: ldarg.0
+    IL_037D: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_0382: stloc.s 10
+    IL_0384: ldarg.0
+    IL_0385: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_038A: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0390: ldarg.0
+    IL_0391: ldc.i4.m1
+    IL_0392: dup
+    IL_0393: stloc.0
+    IL_0394: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_0399: ldloca.s 10
+    IL_039B: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_03A0: br.s IL_0401
+    IL_03A2: ldloc.1
+    IL_03A3: ldloc.3
+    IL_03A4: call MegaCrit.Sts2.Core.Runs.RunManager.EnterRoom
+    IL_03A9: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_03AE: stloc.s 11
+    IL_03B0: ldloca.s 11
+    IL_03B2: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_03B7: brtrue.s IL_03FA
+    IL_03B9: ldarg.0
+    IL_03BA: ldc.i4.5
+    IL_03BB: dup
+    IL_03BC: stloc.0
+    IL_03BD: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_03C2: ldarg.0
+    IL_03C3: ldloc.s 11
+    IL_03C5: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_03CA: ldarg.0
+    IL_03CB: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>t__builder
+    IL_03D0: ldloca.s 11
+    IL_03D2: ldarg.0
+    IL_03D3: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192>
+    IL_03D8: leave IL_0485
+    IL_03DD: ldarg.0
+    IL_03DE: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_03E3: stloc.s 11
+    IL_03E5: ldarg.0
+    IL_03E6: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>u__1
+    IL_03EB: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_03F1: ldarg.0
+    IL_03F2: ldc.i4.m1
+    IL_03F3: dup
+    IL_03F4: stloc.0
+    IL_03F5: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_03FA: ldloca.s 11
+    IL_03FC: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0401: call MegaCrit.Sts2.Core.Nodes.NRun.get_Instance
+    IL_0406: brfalse.s IL_041D
+    IL_0408: call MegaCrit.Sts2.Core.Nodes.NRun.get_Instance
+    IL_040D: callvirt MegaCrit.Sts2.Core.Nodes.NRun.get_GlobalUi
+    IL_0412: callvirt MegaCrit.Sts2.Core.Nodes.CommonUi.NGlobalUi.get_MapScreen
+    IL_0417: ldc.i4.0
+    IL_0418: callvirt MegaCrit.Sts2.Core.Nodes.Screens.Map.NMapScreen.set_IsTraveling
+    IL_041D: ldloc.1
+    IL_041E: call MegaCrit.Sts2.Core.Runs.RunManager.AfterMapLocationChanged
+    IL_0423: leave.s IL_0464
+    IL_0425: ldloc.0
+    IL_0426: ldc.i4.0
+    IL_0427: bge.s IL_043C
+    IL_0429: ldarg.0
+    IL_042A: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<loadHandle>5__2
+    IL_042F: brfalse.s IL_043C
+    IL_0431: ldarg.0
+    IL_0432: ldfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<loadHandle>5__2
+    IL_0437: callvirt System.IDisposable.Dispose
+    IL_043C: endfinally
+    IL_043D: stloc.s 12
+    IL_043F: ldarg.0
+    IL_0440: ldc.i4.s -2
+    IL_0442: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_0447: ldarg.0
+    IL_0448: ldnull
+    IL_0449: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<loadHandle>5__2
+    IL_044E: ldarg.0
+    IL_044F: ldnull
+    IL_0450: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<combatRoom>5__3
+    IL_0455: ldarg.0
+    IL_0456: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>t__builder
+    IL_045B: ldloc.s 12
+    IL_045D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0462: leave.s IL_0485
+    IL_0464: ldarg.0
+    IL_0465: ldc.i4.s -2
+    IL_0467: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>1__state
+    IL_046C: ldarg.0
+    IL_046D: ldnull
+    IL_046E: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<loadHandle>5__2
+    IL_0473: ldarg.0
+    IL_0474: ldnull
+    IL_0475: stfld MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<combatRoom>5__3
+    IL_047A: ldarg.0
+    IL_047B: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>t__builder
+    IL_0480: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_0485: ret
+  METHOD [06009783] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Runs.RunManager/<EnterMapPointInternal>d__192.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

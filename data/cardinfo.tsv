@@ -1,0 +1,597 @@
+className	id	rarity	type	multiplayer	upgradable	max_upgrade_level	tags	keywords	gains_block	is_removable	tags_up	keywords_up	gains_block_up	is_removable_up
+Abrasive	CARD.ABRASIVE	Rare	Power	None	True	1		Sly	False	True		Sly	False	True
+Abundance	CARD.ABUNDANCE	Ancient	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Accelerant	CARD.ACCELERANT	Uncommon	Power	None	True	1			False	True			False	True
+Accuracy	CARD.ACCURACY	Uncommon	Power	None	True	1			False	True			False	True
+Acrobatics	CARD.ACROBATICS	Uncommon	Skill	None	True	1			False	True			False	True
+AdaptiveStrike	CARD.ADAPTIVE_STRIKE	Rare	Attack	None	True	1	Strike		False	True	Strike		False	True
+Adrenaline	CARD.ADRENALINE	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Afterimage	CARD.AFTERIMAGE	Rare	Power	None	True	1			False	True			False	True
+Afterlife	CARD.AFTERLIFE	Common	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Aggression	CARD.AGGRESSION	Rare	Power	None	True	1			False	True			False	True
+Alchemize	CARD.ALCHEMIZE	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Alignment	CARD.ALIGNMENT	Uncommon	Skill	None	True	1			False	True			False	True
+AllForOne	CARD.ALL_FOR_ONE	Rare	Attack	None	True	1			False	True			False	True
+Anger	CARD.ANGER	Common	Attack	None	True	1			False	True			False	True
+Anointed	CARD.ANOINTED	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Anticipate	CARD.ANTICIPATE	Common	Skill	None	True	1			False	True			False	True
+Apotheosis	CARD.APOTHEOSIS	Ancient	Skill	None	True	1		Exhaust|Innate	False	True		Exhaust|Innate	False	True
+Apparition	CARD.APPARITION	Ancient	Skill	None	True	1		Ethereal|Exhaust	False	True		Ethereal|Exhaust	False	True
+Armaments	CARD.ARMAMENTS	Common	Skill	None	True	1			True	True			True	True
+Arsenal	CARD.ARSENAL	Rare	Power	None	True	1			False	True			False	True
+AscendersBane	CARD.ASCENDERS_BANE	Curse	Curse	None	False	0		Eternal|Unplayable|Ethereal	False	False		Eternal|Unplayable|Ethereal	False	False
+AshenStrike	CARD.ASHEN_STRIKE	Uncommon	Attack	None	True	1	Strike		False	True	Strike		False	True
+Assassinate	CARD.ASSASSINATE	Rare	Attack	None	True	1		Innate|Exhaust	False	True		Innate|Exhaust	False	True
+AstralPulse	CARD.ASTRAL_PULSE	Common	Attack	None	True	1			False	True			False	True
+Automation	CARD.AUTOMATION	Uncommon	Power	None	True	1			False	True			False	True
+Backflip	CARD.BACKFLIP	Common	Skill	None	True	1			True	True			True	True
+Backstab	CARD.BACKSTAB	Uncommon	Attack	None	True	1		Exhaust|Innate	False	True		Exhaust|Innate	False	True
+BadLuck	CARD.BAD_LUCK	Curse	Curse	None	False	0		Eternal|Unplayable	False	False		Eternal|Unplayable	False	False
+BallLightning	CARD.BALL_LIGHTNING	Common	Attack	None	True	1			False	True			False	True
+BansheesCry	CARD.BANSHEES_CRY	Rare	Attack	None	True	1			False	True			False	True
+Barrage	CARD.BARRAGE	Common	Attack	None	True	1			False	True			False	True
+Barricade	CARD.BARRICADE	Rare	Power	None	True	1			False	True			False	True
+Bash	CARD.BASH	Basic	Attack	None	True	1			False	True			False	True
+BattleTrance	CARD.BATTLE_TRANCE	Uncommon	Skill	None	True	1			False	True			False	True
+BeaconOfHope	CARD.BEACON_OF_HOPE	Rare	Power	MultiplayerOnly	True	1			False	True			False	True
+BeamCell	CARD.BEAM_CELL	Common	Attack	None	True	1			False	True			False	True
+BeatDown	CARD.BEAT_DOWN	Rare	Skill	None	True	1			False	True			False	True
+BeatIntoShape	CARD.BEAT_INTO_SHAPE	Rare	Attack	None	True	1			False	True			False	True
+Beckon	CARD.BECKON	Status	Status	None	False	0			False	True			False	True
+Begone	CARD.BEGONE	Common	Skill	None	True	1			False	True			False	True
+BelieveInYou	CARD.BELIEVE_IN_YOU	Uncommon	Skill	MultiplayerOnly	True	1			False	True			False	True
+BiasedCognition	CARD.BIASED_COGNITION	Ancient	Power	None	True	1			False	True			False	True
+BigBang	CARD.BIG_BANG	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+BlackHole	CARD.BLACK_HOLE	Uncommon	Power	None	True	1			False	True			False	True
+BladeDance	CARD.BLADE_DANCE	Common	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+BladeOfInk	CARD.BLADE_OF_INK	Rare	Skill	None	True	1			False	True			False	True
+BladeSymphony	CARD.BLADE_SYMPHONY	Uncommon	Skill	MultiplayerOnly	True	1			False	True			False	True
+Blaze	CARD.BLAZE	Uncommon	Skill	MultiplayerOnly	True	1			False	True			False	True
+BlightStrike	CARD.BLIGHT_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+BloodWall	CARD.BLOOD_WALL	Common	Skill	None	True	1			True	True			True	True
+Bloodletting	CARD.BLOODLETTING	Uncommon	Skill	None	True	1			False	True			False	True
+Bludgeon	CARD.BLUDGEON	Uncommon	Attack	None	True	1			False	True			False	True
+Blur	CARD.BLUR	Uncommon	Skill	None	True	1			True	True			True	True
+BodySlam	CARD.BODY_SLAM	Common	Attack	None	True	1			False	True			False	True
+Bodyguard	CARD.BODYGUARD	Basic	Skill	None	True	1			False	True			False	True
+Bolas	CARD.BOLAS	Rare	Attack	None	True	1			False	True			False	True
+Bombardment	CARD.BOMBARDMENT	Rare	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+BoneShards	CARD.BONE_SHARDS	Uncommon	Attack	None	True	1	OstyAttack		True	True	OstyAttack		True	True
+BoostAway	CARD.BOOST_AWAY	Common	Skill	None	True	1			True	True			True	True
+BootSequence	CARD.BOOT_SEQUENCE	Uncommon	Skill	None	True	1		Innate|Exhaust	True	True		Innate|Exhaust	True	True
+BorrowedTime	CARD.BORROWED_TIME	Uncommon	Skill	None	True	1			False	True			False	True
+BouncingFlask	CARD.BOUNCING_FLASK	Uncommon	Skill	None	True	1			False	True			False	True
+Brand	CARD.BRAND	Rare	Skill	None	True	1			False	True			False	True
+Break	CARD.BREAK	Ancient	Attack	None	True	1			False	True			False	True
+Breakthrough	CARD.BREAKTHROUGH	Common	Attack	None	True	1			False	True			False	True
+BrightestFlame	CARD.BRIGHTEST_FLAME	Ancient	Skill	None	True	1			False	True			False	True
+BubbleBubble	CARD.BUBBLE_BUBBLE	Uncommon	Skill	None	True	1			False	True			False	True
+Buffer	CARD.BUFFER	Rare	Power	None	True	1			False	True			False	True
+BulkUp	CARD.BULK_UP	Uncommon	Power	None	True	1			False	True			False	True
+BulletTime	CARD.BULLET_TIME	Rare	Skill	None	True	1			False	True			False	True
+Bully	CARD.BULLY	Uncommon	Attack	None	True	1			False	True			False	True
+Bulwark	CARD.BULWARK	Uncommon	Skill	None	True	1			True	True			True	True
+BundleOfJoy	CARD.BUNDLE_OF_JOY	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Burn	CARD.BURN	Status	Status	None	False	0		Unplayable	False	True		Unplayable	False	True
+BurningPact	CARD.BURNING_PACT	Uncommon	Skill	None	True	1			False	True			False	True
+Burst	CARD.BURST	Rare	Skill	None	True	1			False	True			False	True
+Bury	CARD.BURY	Uncommon	Attack	None	True	1			False	True			False	True
+ByrdSwoop	CARD.BYRD_SWOOP	Event	Attack	None	True	1			False	True			False	True
+ByrdonisEgg	CARD.BYRDONIS_EGG	Quest	Quest	None	False	0		Unplayable	False	True		Unplayable	False	True
+Cacophony	CARD.CACOPHONY	Rare	Power	MultiplayerOnly	True	1			False	True			False	True
+Calamity	CARD.CALAMITY	Rare	Power	None	True	1			False	True			False	True
+Calcify	CARD.CALCIFY	Uncommon	Power	None	True	1			False	True			False	True
+CalculatedGamble	CARD.CALCULATED_GAMBLE	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+CallOfTheVoid	CARD.CALL_OF_THE_VOID	Rare	Power	None	True	1			False	True			False	True
+Caltrops	CARD.CALTROPS	Event	Power	None	True	1			False	True			False	True
+Capacitor	CARD.CAPACITOR	Uncommon	Power	None	True	1			False	True			False	True
+CaptureSpirit	CARD.CAPTURE_SPIRIT	Uncommon	Skill	None	True	1			False	True			False	True
+Cascade	CARD.CASCADE	Rare	Skill	None	True	1			False	True			False	True
+Catastrophe	CARD.CATASTROPHE	Uncommon	Skill	None	True	1			False	True			False	True
+CelestialMight	CARD.CELESTIAL_MIGHT	Common	Attack	None	True	1			False	True			False	True
+Chaos	CARD.CHAOS	Uncommon	Skill	None	True	1			False	True			False	True
+Charge	CARD.CHARGE	Uncommon	Skill	None	True	1			False	True			False	True
+ChargeBattery	CARD.CHARGE_BATTERY	Common	Skill	None	True	1			True	True			True	True
+ChildOfTheStars	CARD.CHILD_OF_THE_STARS	Uncommon	Power	None	True	1			False	True			False	True
+Chill	CARD.CHILL	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Cinder	CARD.CINDER	Common	Attack	None	True	1			False	True			False	True
+Clash	CARD.CLASH	Event	Attack	None	True	1			False	True			False	True
+Claw	CARD.CLAW	Common	Attack	None	True	1			False	True			False	True
+Cleanse	CARD.CLEANSE	Uncommon	Skill	None	True	1			False	True			False	True
+CloakAndDagger	CARD.CLOAK_AND_DAGGER	Common	Skill	None	True	1			True	True			True	True
+CloakOfStars	CARD.CLOAK_OF_STARS	Common	Skill	None	True	1			True	True			True	True
+Clumsy	CARD.CLUMSY	Curse	Curse	None	False	0		Unplayable|Ethereal	False	True		Unplayable|Ethereal	False	True
+ColdSnap	CARD.COLD_SNAP	Common	Attack	None	True	1			False	True			False	True
+CollisionCourse	CARD.COLLISION_COURSE	Common	Attack	None	True	1			False	True			False	True
+Colossus	CARD.COLOSSUS	Uncommon	Skill	None	True	1			True	True			True	True
+Comet	CARD.COMET	Rare	Attack	None	True	1			False	True			False	True
+Compact	CARD.COMPACT	Uncommon	Skill	None	True	1			True	True			True	True
+CompileDriver	CARD.COMPILE_DRIVER	Common	Attack	None	True	1			False	True			False	True
+Concoct	CARD.CONCOCT	Uncommon	Skill	MultiplayerOnly	True	1			False	True			False	True
+Conflagration	CARD.CONFLAGRATION	Rare	Attack	None	True	1			False	True			False	True
+Conqueror	CARD.CONQUEROR	Uncommon	Skill	None	True	1			False	True			False	True
+Constellation	CARD.CONSTELLATION	Uncommon	Skill	MultiplayerOnly	True	1			True	True			True	True
+ConsumingShadow	CARD.CONSUMING_SHADOW	Rare	Power	None	True	1			False	True			False	True
+Convergence	CARD.CONVERGENCE	Uncommon	Skill	None	True	1			False	True			False	True
+Coolant	CARD.COOLANT	Rare	Power	None	True	1			False	True			False	True
+Coolheaded	CARD.COOLHEADED	Common	Skill	None	True	1			False	True			False	True
+Coordinate	CARD.COORDINATE	Uncommon	Skill	MultiplayerOnly	True	1			False	True			False	True
+CorrosiveWave	CARD.CORROSIVE_WAVE	Rare	Skill	None	True	1			False	True			False	True
+Corruption	CARD.CORRUPTION	Ancient	Power	None	True	1			False	True			False	True
+CosmicIndifference	CARD.COSMIC_INDIFFERENCE	Common	Skill	None	True	1			True	True			True	True
+Countdown	CARD.COUNTDOWN	Uncommon	Power	None	True	1			False	True			False	True
+CrashLanding	CARD.CRASH_LANDING	Rare	Attack	None	True	1			False	True			False	True
+CreativeAi	CARD.CREATIVE_AI	Rare	Power	None	True	1			False	True			False	True
+CrescentSpear	CARD.CRESCENT_SPEAR	Common	Attack	None	True	1			False	True			False	True
+CrimsonMantle	CARD.CRIMSON_MANTLE	Rare	Power	None	True	1			False	True			False	True
+Cruelty	CARD.CRUELTY	Uncommon	Power	None	True	1			False	True			False	True
+CrushUnder	CARD.CRUSH_UNDER	Common	Attack	None	True	1			False	True			False	True
+CurseOfTheBell	CARD.CURSE_OF_THE_BELL	Curse	Curse	None	False	0		Eternal|Unplayable	False	False		Eternal|Unplayable	False	False
+DaggerSpray	CARD.DAGGER_SPRAY	Common	Attack	None	True	1			False	True			False	True
+DaggerThrow	CARD.DAGGER_THROW	Common	Attack	None	True	1			False	True			False	True
+DanseMacabre	CARD.DANSE_MACABRE	Uncommon	Power	None	True	1			False	True			False	True
+DarkEmbrace	CARD.DARK_EMBRACE	Rare	Power	None	True	1			False	True			False	True
+DarkShackles	CARD.DARK_SHACKLES	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Darkness	CARD.DARKNESS	Uncommon	Skill	None	True	1			False	True			False	True
+Dash	CARD.DASH	Uncommon	Attack	None	True	1			True	True			True	True
+Dazed	CARD.DAZED	Status	Status	None	False	0		Ethereal|Unplayable	False	True		Ethereal|Unplayable	False	True
+DeadlyPoison	CARD.DEADLY_POISON	Common	Skill	None	True	1			False	True			False	True
+DeathMarch	CARD.DEATH_MARCH	Uncommon	Attack	None	True	1			False	True			False	True
+Deathbringer	CARD.DEATHBRINGER	Uncommon	Skill	None	True	1			False	True			False	True
+DeathsDoor	CARD.DEATHS_DOOR	Uncommon	Skill	None	True	1			True	True			True	True
+Debilitate	CARD.DEBILITATE	Uncommon	Attack	None	True	1			False	True			False	True
+Debris	CARD.DEBRIS	Status	Status	None	False	0		Exhaust	False	True		Exhaust	False	True
+Debt	CARD.DEBT	Curse	Curse	None	False	0		Unplayable	False	True		Unplayable	False	True
+Decay	CARD.DECAY	Curse	Curse	None	False	0		Unplayable	False	True		Unplayable	False	True
+DecisionsDecisions	CARD.DECISIONS_DECISIONS	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+DefendDefect	CARD.DEFEND_DEFECT	Basic	Skill	None	True	1	Defend		True	True	Defend		True	True
+DefendIronclad	CARD.DEFEND_IRONCLAD	Basic	Skill	None	True	1	Defend		True	True	Defend		True	True
+DefendNecrobinder	CARD.DEFEND_NECROBINDER	Basic	Skill	None	True	1	Defend		True	True	Defend		True	True
+DefendRegent	CARD.DEFEND_REGENT	Basic	Skill	None	True	1	Defend		True	True	Defend		True	True
+DefendSilent	CARD.DEFEND_SILENT	Basic	Skill	None	True	1	Defend		True	True	Defend		True	True
+Defile	CARD.DEFILE	Common	Attack	None	True	1		Ethereal	False	True		Ethereal	False	True
+Deflect	CARD.DEFLECT	Common	Skill	None	True	1			True	True			True	True
+Defragment	CARD.DEFRAGMENT	Rare	Power	None	True	1			False	True			False	True
+Defy	CARD.DEFY	Common	Skill	None	True	1		Ethereal	True	True		Ethereal	True	True
+Delay	CARD.DELAY	Uncommon	Skill	None	True	1			True	True			True	True
+Demesne	CARD.DEMESNE	Rare	Power	None	True	1		Ethereal	False	True		Ethereal	False	True
+DemonForm	CARD.DEMON_FORM	Rare	Power	None	True	1			False	True			False	True
+DemonicShield	CARD.DEMONIC_SHIELD	Uncommon	Skill	MultiplayerOnly	True	1		Exhaust	True	True		Exhaust	True	True
+DeprecatedCard	CARD.DEPRECATED_CARD	Status	Status	None	False	0		Exhaust	False	True		Exhaust	False	True
+Devastate	CARD.DEVASTATE	Uncommon	Attack	None	True	1			False	True			False	True
+DevourLife	CARD.DEVOUR_LIFE	Rare	Power	None	True	1			False	True			False	True
+Dirge	CARD.DIRGE	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Discovery	CARD.DISCOVERY	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Disintegration	CARD.DISINTEGRATION	Status	Status	None	False	0			False	True			False	True
+Dismantle	CARD.DISMANTLE	Uncommon	Attack	None	True	1			False	True			False	True
+Distraction	CARD.DISTRACTION	Event	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+DodgeAndRoll	CARD.DODGE_AND_ROLL	Common	Skill	None	True	1			True	True			True	True
+Dominate	CARD.DOMINATE	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+DoubleEnergy	CARD.DOUBLE_ENERGY	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Doubt	CARD.DOUBT	Curse	Curse	None	False	0		Unplayable	False	True		Unplayable	False	True
+Dowsing	CARD.DOWSING	Quest	Quest	None	False	0		Unplayable	False	True		Unplayable	False	True
+DrainPower	CARD.DRAIN_POWER	Common	Attack	None	True	1			False	True			False	True
+DramaticEntrance	CARD.DRAMATIC_ENTRANCE	Uncommon	Attack	None	True	1		Exhaust|Innate	False	True		Exhaust|Innate	False	True
+Dredge	CARD.DREDGE	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+DrumOfBattle	CARD.DRUM_OF_BATTLE	Uncommon	Skill	None	True	1			False	True			False	True
+DualWield	CARD.DUAL_WIELD	Event	Skill	None	True	1			False	True			False	True
+Dualcast	CARD.DUALCAST	Basic	Skill	None	True	1			False	True			False	True
+DyingStar	CARD.DYING_STAR	Rare	Attack	None	True	1		Ethereal	False	True		Ethereal	False	True
+EchoForm	CARD.ECHO_FORM	Rare	Power	None	True	1		Ethereal	False	True		Ethereal	False	True
+EchoingSlash	CARD.ECHOING_SLASH	Uncommon	Attack	None	True	1			False	True			False	True
+Eidolon	CARD.EIDOLON	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+EndOfDays	CARD.END_OF_DAYS	Rare	Skill	None	True	1			False	True			False	True
+EnergySurge	CARD.ENERGY_SURGE	Uncommon	Skill	MultiplayerOnly	True	1		Exhaust	False	True		Exhaust	False	True
+EnfeeblingTouch	CARD.ENFEEBLING_TOUCH	Uncommon	Skill	None	True	1		Ethereal	False	True		Ethereal	False	True
+Enlightenment	CARD.ENLIGHTENMENT	Event	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Enthralled	CARD.ENTHRALLED	Curse	Curse	None	False	0		Eternal	False	False		Eternal	False	False
+Entrench	CARD.ENTRENCH	Event	Skill	None	True	1			True	True			True	True
+Entropy	CARD.ENTROPY	Rare	Power	None	True	1			False	True			False	True
+Envenom	CARD.ENVENOM	Rare	Power	None	True	1			False	True			False	True
+Equilibrium	CARD.EQUILIBRIUM	Uncommon	Skill	None	True	1			True	True			True	True
+Eradicate	CARD.ERADICATE	Rare	Attack	None	True	1		Retain	False	True		Retain	False	True
+EscapePlan	CARD.ESCAPE_PLAN	Uncommon	Skill	None	True	1			True	True			True	True
+EternalArmor	CARD.ETERNAL_ARMOR	Rare	Power	None	True	1			False	True			False	True
+EvilEye	CARD.EVIL_EYE	Uncommon	Skill	None	True	1			True	True			True	True
+ExpectAFight	CARD.EXPECT_A_FIGHT	Uncommon	Skill	None	True	1			True	True			True	True
+Expertise	CARD.EXPERTISE	Uncommon	Skill	None	True	1			False	True			False	True
+Expose	CARD.EXPOSE	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Exterminate	CARD.EXTERMINATE	Event	Attack	None	True	1			False	True			False	True
+Fade	CARD.FADE	Uncommon	Skill	MultiplayerOnly	True	1		Retain	False	True		Retain	False	True
+FallingStar	CARD.FALLING_STAR	Basic	Attack	None	True	1			False	True			False	True
+FanOfKnives	CARD.FAN_OF_KNIVES	Rare	Power	None	True	1			False	True			False	True
+Fasten	CARD.FASTEN	Uncommon	Power	None	True	1			False	True			False	True
+Fear	CARD.FEAR	Common	Attack	None	True	1		Ethereal	False	True		Ethereal	False	True
+Feed	CARD.FEED	Rare	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+FeedingFrenzy	CARD.FEEDING_FRENZY	Event	Skill	None	True	1			False	True			False	True
+FeelNoPain	CARD.FEEL_NO_PAIN	Uncommon	Power	None	True	1			False	True			False	True
+Feral	CARD.FERAL	Uncommon	Power	None	True	1			False	True			False	True
+Fetch	CARD.FETCH	Uncommon	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+FiendFire	CARD.FIEND_FIRE	Rare	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+FightMe	CARD.FIGHT_ME	Uncommon	Attack	None	True	1			False	True			False	True
+FightThrough	CARD.FIGHT_THROUGH	Uncommon	Skill	None	True	1			True	True			True	True
+Finesse	CARD.FINESSE	Uncommon	Skill	None	True	1			True	True			True	True
+Finisher	CARD.FINISHER	Uncommon	Attack	None	True	1			False	True			False	True
+Fisticuffs	CARD.FISTICUFFS	Uncommon	Attack	None	True	1			True	True			True	True
+FlakCannon	CARD.FLAK_CANNON	Rare	Attack	None	True	1			False	True			False	True
+FlameBarrier	CARD.FLAME_BARRIER	Uncommon	Skill	None	True	1			True	True			True	True
+Flanking	CARD.FLANKING	Rare	Skill	MultiplayerOnly	True	1			False	True			False	True
+FlashOfSteel	CARD.FLASH_OF_STEEL	Uncommon	Attack	None	True	1			False	True			False	True
+Flatten	CARD.FLATTEN	Common	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+Flechettes	CARD.FLECHETTES	Uncommon	Attack	None	True	1			False	True			False	True
+FlickFlack	CARD.FLICK_FLACK	Common	Attack	None	True	1		Sly	False	True		Sly	False	True
+FocusedStrike	CARD.FOCUSED_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+Folly	CARD.FOLLY	Curse	Curse	None	False	0		Unplayable|Eternal|Innate|Ethereal	False	False		Unplayable|Eternal|Innate|Ethereal	False	False
+Footwork	CARD.FOOTWORK	Uncommon	Power	None	True	1			False	True			False	True
+ForbiddenGrimoire	CARD.FORBIDDEN_GRIMOIRE	Ancient	Power	None	True	1		Eternal	False	False		Eternal	False	False
+ForegoneConclusion	CARD.FOREGONE_CONCLUSION	Rare	Skill	None	True	1			False	True			False	True
+ForgottenRitual	CARD.FORGOTTEN_RITUAL	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+FranticEscape	CARD.FRANTIC_ESCAPE	Status	Status	None	False	0			False	True			False	True
+Friendship	CARD.FRIENDSHIP	Uncommon	Power	None	True	1			False	True			False	True
+Ftl	CARD.FTL	Uncommon	Attack	None	True	1			False	True			False	True
+Fuel	CARD.FUEL	Token	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Furnace	CARD.FURNACE	Uncommon	Power	None	True	1			False	True			False	True
+Fusion	CARD.FUSION	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+GammaBlast	CARD.GAMMA_BLAST	Uncommon	Attack	None	True	1			False	True			False	True
+GangUp	CARD.GANG_UP	Uncommon	Attack	MultiplayerOnly	True	1			False	True			False	True
+GatherLight	CARD.GATHER_LIGHT	Common	Skill	None	True	1			True	True			True	True
+Genesis	CARD.GENESIS	Rare	Power	None	True	1			False	True			False	True
+GeneticAlgorithm	CARD.GENETIC_ALGORITHM	Rare	Skill	None	True	1		Exhaust	True	True		Exhaust	True	True
+GiantRock	CARD.GIANT_ROCK	Token	Attack	None	True	1			False	True			False	True
+Glacier	CARD.GLACIER	Uncommon	Skill	None	True	1			True	True			True	True
+Glasswork	CARD.GLASSWORK	Uncommon	Skill	None	True	1			True	True			True	True
+Glimmer	CARD.GLIMMER	Uncommon	Skill	None	True	1			False	True			False	True
+GlimpseBeyond	CARD.GLIMPSE_BEYOND	Rare	Skill	MultiplayerOnly	True	1		Exhaust	False	True		Exhaust	False	True
+Glitterstream	CARD.GLITTERSTREAM	Common	Skill	None	True	1			True	True			True	True
+Glow	CARD.GLOW	Common	Skill	None	True	1			False	True			False	True
+GoForTheEyes	CARD.GO_FOR_THE_EYES	Common	Attack	None	True	1			False	True			False	True
+GoldAxe	CARD.GOLD_AXE	Rare	Attack	None	True	1			False	True			False	True
+GrandFinale	CARD.GRAND_FINALE	Rare	Attack	None	True	1			False	True			False	True
+GraveWarden	CARD.GRAVE_WARDEN	Common	Skill	None	True	1			True	True			True	True
+Graveblast	CARD.GRAVEBLAST	Common	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+Greed	CARD.GREED	Curse	Curse	None	False	0		Eternal|Unplayable	False	False		Eternal|Unplayable	False	False
+Guards	CARD.GUARDS	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+GuidingStar	CARD.GUIDING_STAR	Common	Attack	None	True	1			False	True			False	True
+Guilty	CARD.GUILTY	Curse	Curse	None	False	0		Unplayable	False	True		Unplayable	False	True
+GunkUp	CARD.GUNK_UP	Common	Attack	None	True	1			False	True			False	True
+Hailstorm	CARD.HAILSTORM	Uncommon	Power	None	True	1			False	True			False	True
+HammerTime	CARD.HAMMER_TIME	Rare	Power	MultiplayerOnly	True	1			False	True			False	True
+HandOfGreed	CARD.HAND_OF_GREED	Rare	Attack	None	True	1			False	True			False	True
+HandTrick	CARD.HAND_TRICK	Uncommon	Skill	None	True	1			True	True			True	True
+Hang	CARD.HANG	Rare	Attack	None	True	1			False	True			False	True
+Haunt	CARD.HAUNT	Uncommon	Power	None	True	1			False	True			False	True
+Havoc	CARD.HAVOC	Common	Skill	None	True	1			False	True			False	True
+Haze	CARD.HAZE	Uncommon	Skill	None	True	1			False	True			False	True
+Headbutt	CARD.HEADBUTT	Common	Attack	None	True	1			False	True			False	True
+HeavenlyDrill	CARD.HEAVENLY_DRILL	Rare	Attack	None	True	1			False	True			False	True
+Hegemony	CARD.HEGEMONY	Uncommon	Attack	None	True	1			False	True			False	True
+HeirloomHammer	CARD.HEIRLOOM_HAMMER	Rare	Attack	None	True	1			False	True			False	True
+HelixDrill	CARD.HELIX_DRILL	Rare	Attack	None	True	1			False	True			False	True
+HelloWorld	CARD.HELLO_WORLD	Event	Power	None	True	1			False	True			False	True
+Hellraiser	CARD.HELLRAISER	Rare	Power	None	True	1			False	True			False	True
+Hemokinesis	CARD.HEMOKINESIS	Uncommon	Attack	None	True	1			False	True			False	True
+Hibernate	CARD.HIBERNATE	Uncommon	Skill	MultiplayerOnly	True	1			False	True			False	True
+HiddenCache	CARD.HIDDEN_CACHE	Common	Skill	None	True	1			False	True			False	True
+HiddenDaggers	CARD.HIDDEN_DAGGERS	Uncommon	Skill	None	True	1			False	True			False	True
+HiddenGem	CARD.HIDDEN_GEM	Rare	Skill	None	True	1			False	True			False	True
+HighFive	CARD.HIGH_FIVE	Uncommon	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+Hologram	CARD.HOLOGRAM	Common	Skill	None	True	1		Exhaust	True	True		Exhaust	True	True
+Hotfix	CARD.HOTFIX	Common	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+HowlFromBeyond	CARD.HOWL_FROM_BEYOND	Uncommon	Attack	None	True	1			False	True			False	True
+HuddleUp	CARD.HUDDLE_UP	Uncommon	Skill	MultiplayerOnly	True	1		Exhaust	False	True		Exhaust	False	True
+Hyperbeam	CARD.HYPERBEAM	Rare	Attack	None	True	1			False	True			False	True
+IAmInvincible	CARD.I_AM_INVINCIBLE	Rare	Skill	None	True	1			True	True			True	True
+IceLance	CARD.ICE_LANCE	Rare	Attack	None	True	1			False	True			False	True
+Ignition	CARD.IGNITION	Uncommon	Skill	MultiplayerOnly	True	1		Exhaust	False	True		Exhaust	False	True
+ImitationLearning	CARD.IMITATION_LEARNING	Rare	Skill	MultiplayerOnly	True	1		Exhaust	False	True		Exhaust	False	True
+Impatience	CARD.IMPATIENCE	Uncommon	Skill	None	True	1			False	True			False	True
+Impervious	CARD.IMPERVIOUS	Rare	Skill	None	True	1		Exhaust	True	True		Exhaust	True	True
+Infection	CARD.INFECTION	Status	Status	None	False	0		Unplayable	False	True		Unplayable	False	True
+InfernalBlade	CARD.INFERNAL_BLADE	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Inferno	CARD.INFERNO	Uncommon	Power	None	True	1			False	True			False	True
+InfiniteBlades	CARD.INFINITE_BLADES	Uncommon	Power	None	True	1			False	True			False	True
+Inflame	CARD.INFLAME	Uncommon	Power	None	True	1			False	True			False	True
+Injury	CARD.INJURY	Curse	Curse	None	False	0		Unplayable	False	True		Unplayable	False	True
+Intercept	CARD.INTERCEPT	Uncommon	Skill	MultiplayerOnly	True	1			True	True			True	True
+Invoke	CARD.INVOKE	Common	Skill	None	True	1			False	True			False	True
+IronWave	CARD.IRON_WAVE	Common	Attack	None	True	1			True	True			True	True
+Iteration	CARD.ITERATION	Uncommon	Power	None	True	1			False	True			False	True
+JackOfAllTrades	CARD.JACK_OF_ALL_TRADES	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Jackpot	CARD.JACKPOT	Rare	Attack	None	True	1			False	True			False	True
+Juggernaut	CARD.JUGGERNAUT	Rare	Power	None	True	1			False	True			False	True
+Juggling	CARD.JUGGLING	Uncommon	Power	None	True	1			False	True			False	True
+KinglyKick	CARD.KINGLY_KICK	Uncommon	Attack	None	True	1			False	True			False	True
+KinglyPunch	CARD.KINGLY_PUNCH	Uncommon	Attack	None	True	1			False	True			False	True
+KnifeTrap	CARD.KNIFE_TRAP	Rare	Skill	None	True	1			False	True			False	True
+Knockdown	CARD.KNOCKDOWN	Rare	Attack	MultiplayerOnly	True	1			False	True			False	True
+KnockoutBlow	CARD.KNOCKOUT_BLOW	Uncommon	Attack	None	True	1			False	True			False	True
+KnowThyPlace	CARD.KNOW_THY_PLACE	Common	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+LanternKey	CARD.LANTERN_KEY	Quest	Quest	None	False	0		Unplayable	False	True		Unplayable	False	True
+Largesse	CARD.LARGESSE	Uncommon	Skill	MultiplayerOnly	True	1			False	True			False	True
+LeadingStrike	CARD.LEADING_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+Leap	CARD.LEAP	Common	Skill	None	True	1			True	True			True	True
+LegSweep	CARD.LEG_SWEEP	Uncommon	Skill	None	True	1			True	True			True	True
+LegionOfBone	CARD.LEGION_OF_BONE	Uncommon	Skill	MultiplayerOnly	True	1			False	True			False	True
+Lethality	CARD.LETHALITY	Uncommon	Power	None	True	1		Ethereal	False	True		Ethereal	False	True
+Lift	CARD.LIFT	Uncommon	Skill	MultiplayerOnly	True	1			True	True			True	True
+LightningRod	CARD.LIGHTNING_ROD	Common	Skill	None	True	1			True	True			True	True
+Loop	CARD.LOOP	Uncommon	Power	None	True	1			False	True			False	True
+Luminesce	CARD.LUMINESCE	Token	Skill	None	True	1		Exhaust|Retain	False	True		Exhaust|Retain	False	True
+LunarBlast	CARD.LUNAR_BLAST	Uncommon	Attack	None	True	1			False	True			False	True
+MachineLearning	CARD.MACHINE_LEARNING	Rare	Power	None	True	1			False	True			False	True
+MadScience	CARD.MAD_SCIENCE	Event	None	None	True	1			False	True			False	True
+MakeItSo	CARD.MAKE_IT_SO	Rare	Attack	None	True	1			False	True			False	True
+Malaise	CARD.MALAISE	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Mangle	CARD.MANGLE	Rare	Attack	None	True	1			False	True			False	True
+ManifestAuthority	CARD.MANIFEST_AUTHORITY	Uncommon	Skill	None	True	1			True	True			True	True
+MasterOfStrategy	CARD.MASTER_OF_STRATEGY	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+MasterPlanner	CARD.MASTER_PLANNER	Rare	Power	None	True	1			False	True			False	True
+Maul	CARD.MAUL	Ancient	Attack	None	True	1			False	True			False	True
+Mayhem	CARD.MAYHEM	Rare	Power	None	True	1			False	True			False	True
+Melancholy	CARD.MELANCHOLY	Uncommon	Skill	None	True	1			True	True			True	True
+MementoMori	CARD.MEMENTO_MORI	Uncommon	Attack	None	True	1			False	True			False	True
+Metamorphosis	CARD.METAMORPHOSIS	Event	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+MeteorShower	CARD.METEOR_SHOWER	Ancient	Attack	None	True	1			False	True			False	True
+MeteorStrike	CARD.METEOR_STRIKE	Rare	Attack	None	True	1	Strike		False	True	Strike		False	True
+Midnight	CARD.MIDNIGHT	Rare	Attack	MultiplayerOnly	True	1			False	True			False	True
+Mimic	CARD.MIMIC	Rare	Skill	MultiplayerOnly	True	1		Exhaust	True	True		Exhaust	True	True
+MindBlast	CARD.MIND_BLAST	Uncommon	Attack	None	True	1		Innate	False	True		Innate	False	True
+MindRot	CARD.MIND_ROT	Status	Status	None	False	0			False	True			False	True
+MinionDiveBomb	CARD.MINION_DIVE_BOMB	Token	Attack	None	True	1	Minion	Exhaust	False	True	Minion	Exhaust	False	True
+MinionSacrifice	CARD.MINION_SACRIFICE	Token	Skill	None	True	1	Minion	Exhaust	True	True	Minion	Exhaust	True	True
+MinionStrike	CARD.MINION_STRIKE	Token	Attack	None	True	1	Strike|Minion	Exhaust	False	True	Strike|Minion	Exhaust	False	True
+Mirage	CARD.MIRAGE	Uncommon	Skill	None	True	1		Exhaust	True	True		Exhaust	True	True
+Misery	CARD.MISERY	Rare	Attack	None	True	1			False	True			False	True
+Modded	CARD.MODDED	Rare	Skill	None	True	1			False	True			False	True
+MoltenFist	CARD.MOLTEN_FIST	Common	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+MomentumStrike	CARD.MOMENTUM_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+MonarchsGaze	CARD.MONARCHS_GAZE	Rare	Power	None	True	1			False	True			False	True
+Monologue	CARD.MONOLOGUE	Uncommon	Skill	None	True	1			False	True			False	True
+MultiCast	CARD.MULTI_CAST	Rare	Skill	None	True	1			False	True			False	True
+Murder	CARD.MURDER	Rare	Attack	None	True	1			False	True			False	True
+NecroMastery	CARD.NECRO_MASTERY	Rare	Power	None	True	1			False	True			False	True
+NegativePulse	CARD.NEGATIVE_PULSE	Common	Skill	None	True	1			True	True			True	True
+NeowsFury	CARD.NEOWS_FURY	Ancient	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+Neurosurge	CARD.NEUROSURGE	Rare	Power	None	True	1			False	True			False	True
+Neutralize	CARD.NEUTRALIZE	Basic	Attack	None	True	1			False	True			False	True
+NeutronAegis	CARD.NEUTRON_AEGIS	Rare	Power	None	True	1			False	True			False	True
+Nightmare	CARD.NIGHTMARE	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+NoEscape	CARD.NO_ESCAPE	Uncommon	Skill	None	True	1			False	True			False	True
+Normality	CARD.NORMALITY	Curse	Curse	None	False	0		Unplayable	False	True		Unplayable	False	True
+Nostalgia	CARD.NOSTALGIA	Rare	Power	None	True	1			False	True			False	True
+NotYet	CARD.NOT_YET	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+NoxiousFumes	CARD.NOXIOUS_FUMES	Uncommon	Power	None	True	1			False	True			False	True
+Null	CARD.NULL	Uncommon	Attack	None	True	1			False	True			False	True
+Oblivion	CARD.OBLIVION	Rare	Skill	None	True	1			False	True			False	True
+Offering	CARD.OFFERING	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Omnislice	CARD.OMNISLICE	Uncommon	Attack	None	True	1			False	True			False	True
+OneForAll	CARD.ONE_FOR_ALL	Rare	Power	MultiplayerOnly	True	1			False	True			False	True
+OneTwoPunch	CARD.ONE_TWO_PUNCH	Rare	Skill	None	True	1			False	True			False	True
+Orbit	CARD.ORBIT	Uncommon	Power	None	True	1			False	True			False	True
+Outbreak	CARD.OUTBREAK	Rare	Skill	None	True	1			False	True			False	True
+Outmaneuver	CARD.OUTMANEUVER	Event	Skill	None	True	1			False	True			False	True
+Outrage	CARD.OUTRAGE	Uncommon	Attack	MultiplayerOnly	True	1			False	True			False	True
+Overclock	CARD.OVERCLOCK	Uncommon	Skill	None	True	1			False	True			False	True
+PactsEnd	CARD.PACTS_END	Rare	Attack	None	True	1			False	True			False	True
+Pagestorm	CARD.PAGESTORM	Uncommon	Power	None	True	1			False	True			False	True
+PaleBlueDot	CARD.PALE_BLUE_DOT	Uncommon	Power	None	True	1			False	True			False	True
+Panache	CARD.PANACHE	Uncommon	Power	None	True	1			False	True			False	True
+PanicButton	CARD.PANIC_BUTTON	Uncommon	Skill	None	True	1		Exhaust	True	True		Exhaust	True	True
+Parry	CARD.PARRY	Uncommon	Power	None	True	1			False	True			False	True
+Parse	CARD.PARSE	Uncommon	Skill	None	True	1		Ethereal	False	True		Ethereal	False	True
+ParticleWall	CARD.PARTICLE_WALL	Uncommon	Skill	None	True	1			True	True			True	True
+Patter	CARD.PATTER	Common	Skill	None	True	1			True	True			True	True
+Peck	CARD.PECK	Event	Attack	None	True	1			False	True			False	True
+PerfectedStrike	CARD.PERFECTED_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+PhantomBlades	CARD.PHANTOM_BLADES	Uncommon	Power	None	True	1			False	True			False	True
+PhotonCut	CARD.PHOTON_CUT	Common	Attack	None	True	1			False	True			False	True
+PiercingWail	CARD.PIERCING_WAIL	Common	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Pillage	CARD.PILLAGE	Uncommon	Attack	None	True	1			False	True			False	True
+PillarOfCreation	CARD.PILLAR_OF_CREATION	Uncommon	Power	None	True	1			False	True			False	True
+Pinpoint	CARD.PINPOINT	Uncommon	Attack	None	True	1			False	True			False	True
+Plot	CARD.PLOT	Uncommon	Skill	MultiplayerOnly	True	1			False	True			False	True
+PoisonedStab	CARD.POISONED_STAB	Common	Attack	None	True	1			False	True			False	True
+Poke	CARD.POKE	Common	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+PommelStrike	CARD.POMMEL_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+PoorSleep	CARD.POOR_SLEEP	Curse	Curse	None	False	0		Unplayable|Retain	False	True		Unplayable|Retain	False	True
+Pounce	CARD.POUNCE	Uncommon	Attack	None	True	1			False	True			False	True
+PreciseCut	CARD.PRECISE_CUT	Uncommon	Attack	None	True	1			False	True			False	True
+Predator	CARD.PREDATOR	Common	Attack	None	True	1			False	True			False	True
+PrepTime	CARD.PREP_TIME	Uncommon	Power	None	True	1			False	True			False	True
+Prepared	CARD.PREPARED	Common	Skill	None	True	1			False	True			False	True
+PrimalForce	CARD.PRIMAL_FORCE	Rare	Skill	None	True	1			False	True			False	True
+Production	CARD.PRODUCTION	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Prolong	CARD.PROLONG	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Prophesize	CARD.PROPHESIZE	Uncommon	Skill	None	True	1			False	True			False	True
+Protector	CARD.PROTECTOR	Ancient	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+Prowess	CARD.PROWESS	Uncommon	Power	None	True	1			False	True			False	True
+PullAggro	CARD.PULL_AGGRO	Common	Skill	None	True	1			True	True			True	True
+PullFromBelow	CARD.PULL_FROM_BELOW	Uncommon	Attack	None	True	1			False	True			False	True
+Purity	CARD.PURITY	Uncommon	Skill	None	True	1		Retain|Exhaust	False	True		Retain|Exhaust	False	True
+Putrefy	CARD.PUTREFY	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Pyre	CARD.PYRE	Rare	Power	None	True	1			False	True			False	True
+Quadcast	CARD.QUADCAST	Ancient	Skill	None	True	1			False	True			False	True
+Quasar	CARD.QUASAR	Uncommon	Skill	None	True	1			False	True			False	True
+Radiate	CARD.RADIATE	Uncommon	Attack	None	True	1			False	True			False	True
+Rage	CARD.RAGE	Uncommon	Skill	None	True	1			False	True			False	True
+Rainbow	CARD.RAINBOW	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Rally	CARD.RALLY	Rare	Skill	MultiplayerOnly	True	1			True	True			True	True
+Rampage	CARD.RAMPAGE	Uncommon	Attack	None	True	1			False	True			False	True
+Rattle	CARD.RATTLE	Uncommon	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+Reanimate	CARD.REANIMATE	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Reap	CARD.REAP	Common	Attack	None	True	1		Retain	False	True		Retain	False	True
+ReaperForm	CARD.REAPER_FORM	Rare	Power	None	True	1			False	True			False	True
+Reave	CARD.REAVE	Common	Attack	None	True	1			False	True			False	True
+Reboot	CARD.REBOOT	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Rebound	CARD.REBOUND	Event	Attack	None	True	1			False	True			False	True
+RefineBlade	CARD.REFINE_BLADE	Common	Skill	None	True	1			False	True			False	True
+Reflect	CARD.REFLECT	Uncommon	Skill	None	True	1			True	True			True	True
+Reflex	CARD.REFLEX	Uncommon	Skill	None	True	1		Sly	False	True		Sly	False	True
+Refract	CARD.REFRACT	Uncommon	Attack	None	True	1			False	True			False	True
+Regret	CARD.REGRET	Curse	Curse	None	False	0		Unplayable	False	True		Unplayable	False	True
+Relax	CARD.RELAX	Ancient	Skill	None	True	1		Exhaust	True	True		Exhaust	True	True
+Rend	CARD.REND	Rare	Attack	None	True	1			False	True			False	True
+Resonance	CARD.RESONANCE	Uncommon	Skill	None	True	1			False	True			False	True
+Restlessness	CARD.RESTLESSNESS	Uncommon	Skill	None	True	1		Retain	False	True		Retain	False	True
+Ricochet	CARD.RICOCHET	Common	Attack	None	True	1		Sly	False	True		Sly	False	True
+RightHandHand	CARD.RIGHT_HAND_HAND	Uncommon	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+RipAndTear	CARD.RIP_AND_TEAR	Event	Attack	None	True	1			False	True			False	True
+RocketPunch	CARD.ROCKET_PUNCH	Uncommon	Attack	None	True	1			False	True			False	True
+RollingBoulder	CARD.ROLLING_BOULDER	Rare	Power	None	True	1			False	True			False	True
+RoyalGamble	CARD.ROYAL_GAMBLE	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Royalties	CARD.ROYALTIES	Rare	Power	None	True	1			False	True			False	True
+Rupture	CARD.RUPTURE	Uncommon	Power	None	True	1			False	True			False	True
+Sacrifice	CARD.SACRIFICE	Rare	Skill	None	True	1		Retain	True	True		Retain	True	True
+Salvo	CARD.SALVO	Uncommon	Attack	None	True	1			False	True			False	True
+Scavenge	CARD.SCAVENGE	Uncommon	Skill	None	True	1			False	True			False	True
+Scourge	CARD.SCOURGE	Common	Skill	None	True	1			False	True			False	True
+Scrape	CARD.SCRAPE	Uncommon	Attack	None	True	1			False	True			False	True
+Scrawl	CARD.SCRAWL	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+SculptingStrike	CARD.SCULPTING_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+Seance	CARD.SEANCE	Rare	Skill	None	True	1		Ethereal	False	True		Ethereal	False	True
+SecondWind	CARD.SECOND_WIND	Uncommon	Skill	None	True	1			True	True			True	True
+SecretTechnique	CARD.SECRET_TECHNIQUE	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+SecretWeapon	CARD.SECRET_WEAPON	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+SeekerStrike	CARD.SEEKER_STRIKE	Uncommon	Attack	None	True	1	Strike		False	True	Strike		False	True
+SeekingEdge	CARD.SEEKING_EDGE	Rare	Power	None	True	1			False	True			False	True
+SentryMode	CARD.SENTRY_MODE	Rare	Power	None	True	1			False	True			False	True
+SerpentForm	CARD.SERPENT_FORM	Rare	Power	None	True	1			False	True			False	True
+SetupStrike	CARD.SETUP_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+SevenStars	CARD.SEVEN_STARS	Rare	Attack	None	True	1			False	True			False	True
+Severance	CARD.SEVERANCE	Uncommon	Attack	None	True	1			False	True			False	True
+ShadowShield	CARD.SHADOW_SHIELD	Uncommon	Skill	None	True	1			True	True			True	True
+ShadowStep	CARD.SHADOW_STEP	Rare	Skill	None	True	1			False	True			False	True
+Shadowmeld	CARD.SHADOWMELD	Rare	Skill	None	True	1			False	True			False	True
+Shame	CARD.SHAME	Curse	Curse	None	False	0		Unplayable	False	True		Unplayable	False	True
+SharedFate	CARD.SHARED_FATE	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Shatter	CARD.SHATTER	Rare	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+ShiningStrike	CARD.SHINING_STRIKE	Uncommon	Attack	None	True	1	Strike		False	True	Strike		False	True
+Shiv	CARD.SHIV	Token	Attack	None	True	1	Shiv	Exhaust	False	True	Shiv	Exhaust	False	True
+Shockwave	CARD.SHOCKWAVE	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Shroud	CARD.SHROUD	Uncommon	Power	None	True	1			False	True			False	True
+ShrugItOff	CARD.SHRUG_IT_OFF	Common	Skill	None	True	1			True	True			True	True
+SicEm	CARD.SIC_EM	Uncommon	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+Sidestep	CARD.SIDESTEP	Uncommon	Skill	None	True	1			False	True			False	True
+SignalBoost	CARD.SIGNAL_BOOST	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Skewer	CARD.SKEWER	Uncommon	Attack	None	True	1			False	True			False	True
+Skim	CARD.SKIM	Uncommon	Skill	None	True	1			False	True			False	True
+SleightOfFlesh	CARD.SLEIGHT_OF_FLESH	Uncommon	Power	None	True	1			False	True			False	True
+Slice	CARD.SLICE	Common	Attack	None	True	1			False	True			False	True
+Slimed	CARD.SLIMED	Status	Status	None	False	0		Exhaust	False	True		Exhaust	False	True
+Sloth	CARD.SLOTH	Status	Status	None	False	0			False	True			False	True
+Smokestack	CARD.SMOKESTACK	Uncommon	Power	None	True	1			False	True			False	True
+Snakebite	CARD.SNAKEBITE	Common	Skill	None	True	1		Retain	False	True		Retain	False	True
+Snap	CARD.SNAP	Common	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+Sneaky	CARD.SNEAKY	Rare	Power	MultiplayerOnly	True	1		Sly	False	True		Sly	False	True
+SolarStrike	CARD.SOLAR_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+Soot	CARD.SOOT	Status	Status	None	False	0		Unplayable	False	True		Unplayable	False	True
+Soul	CARD.SOUL	Token	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+SoulStorm	CARD.SOUL_STORM	Rare	Attack	None	True	1			False	True			False	True
+Soulbound	CARD.SOULBOUND	Uncommon	Power	MultiplayerOnly	True	1			False	True			False	True
+SovereignBlade	CARD.SOVEREIGN_BLADE	Token	Attack	None	True	1		Retain	False	True		Retain	False	True
+Sow	CARD.SOW	Common	Attack	None	True	1		Retain	False	True		Retain	False	True
+SpectrumShift	CARD.SPECTRUM_SHIFT	Uncommon	Power	None	True	1			False	True			False	True
+Speedster	CARD.SPEEDSTER	Uncommon	Power	None	True	1			False	True			False	True
+Spinner	CARD.SPINNER	Rare	Power	None	True	1			False	True			False	True
+SpiritOfAsh	CARD.SPIRIT_OF_ASH	Rare	Power	None	True	1			False	True			False	True
+Spite	CARD.SPITE	Uncommon	Attack	None	True	1			False	True			False	True
+Splash	CARD.SPLASH	Rare	Skill	None	True	1			False	True			False	True
+SpoilsMap	CARD.SPOILS_MAP	Quest	Quest	None	False	0		Unplayable	False	True		Unplayable	False	True
+SpoilsOfBattle	CARD.SPOILS_OF_BATTLE	Common	Skill	None	True	1			False	True			False	True
+SporeMind	CARD.SPORE_MIND	Curse	Curse	None	False	0		Exhaust	False	True		Exhaust	False	True
+Spur	CARD.SPUR	Uncommon	Skill	None	True	1		Retain	False	True		Retain	False	True
+Squash	CARD.SQUASH	Event	Attack	None	True	1			False	True			False	True
+Squeeze	CARD.SQUEEZE	Rare	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+Stack	CARD.STACK	Event	Skill	None	True	1			True	True			True	True
+Stampede	CARD.STAMPEDE	Uncommon	Power	None	True	1			False	True			False	True
+Stardust	CARD.STARDUST	Uncommon	Attack	None	True	1			False	True			False	True
+Stoke	CARD.STOKE	Rare	Skill	None	True	1			False	True			False	True
+Stomp	CARD.STOMP	Uncommon	Attack	None	True	1			False	True			False	True
+StoneArmor	CARD.STONE_ARMOR	Uncommon	Power	None	True	1			False	True			False	True
+Storm	CARD.STORM	Uncommon	Power	None	True	1			False	True			False	True
+StormOfSteel	CARD.STORM_OF_STEEL	Rare	Skill	None	True	1			False	True			False	True
+Strangle	CARD.STRANGLE	Uncommon	Attack	None	True	1			False	True			False	True
+Stratagem	CARD.STRATAGEM	Uncommon	Power	None	True	1			False	True			False	True
+StrikeDefect	CARD.STRIKE_DEFECT	Basic	Attack	None	True	1	Strike		False	True	Strike		False	True
+StrikeIronclad	CARD.STRIKE_IRONCLAD	Basic	Attack	None	True	1	Strike		False	True	Strike		False	True
+StrikeNecrobinder	CARD.STRIKE_NECROBINDER	Basic	Attack	None	True	1	Strike		False	True	Strike		False	True
+StrikeRegent	CARD.STRIKE_REGENT	Basic	Attack	None	True	1	Strike		False	True	Strike		False	True
+StrikeSilent	CARD.STRIKE_SILENT	Basic	Attack	None	True	1	Strike		False	True	Strike		False	True
+Subroutine	CARD.SUBROUTINE	Uncommon	Power	None	True	1			False	True			False	True
+SuckerPunch	CARD.SUCKER_PUNCH	Common	Attack	None	True	1			False	True			False	True
+SummonForth	CARD.SUMMON_FORTH	Uncommon	Skill	None	True	1			False	True			False	True
+Sunder	CARD.SUNDER	Uncommon	Attack	None	True	1			False	True			False	True
+Supercritical	CARD.SUPERCRITICAL	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Supermassive	CARD.SUPERMASSIVE	Uncommon	Attack	None	True	1			False	True			False	True
+Suppress	CARD.SUPPRESS	Ancient	Attack	None	True	1		Innate	False	True		Innate	False	True
+Survivor	CARD.SURVIVOR	Basic	Skill	None	True	1			True	True			True	True
+SweepingBeam	CARD.SWEEPING_BEAM	Common	Attack	None	True	1			False	True			False	True
+SweepingGaze	CARD.SWEEPING_GAZE	Token	Attack	None	True	1	OstyAttack	Ethereal|Exhaust	False	True	OstyAttack	Ethereal|Exhaust	False	True
+SwordBoomerang	CARD.SWORD_BOOMERANG	Common	Attack	None	True	1			False	True			False	True
+SwordSage	CARD.SWORD_SAGE	Rare	Power	None	True	1			False	True			False	True
+Synchronize	CARD.SYNCHRONIZE	Uncommon	Skill	None	True	1			False	True			False	True
+Synthesis	CARD.SYNTHESIS	Uncommon	Attack	None	True	1			False	True			False	True
+Tactician	CARD.TACTICIAN	Uncommon	Skill	None	True	1		Sly	False	True		Sly	False	True
+TagTeam	CARD.TAG_TEAM	Uncommon	Attack	MultiplayerOnly	True	1			False	True			False	True
+Tank	CARD.TANK	Rare	Power	MultiplayerOnly	True	1			False	True			False	True
+Taunt	CARD.TAUNT	Common	Skill	None	True	1			True	True			True	True
+TearAsunder	CARD.TEAR_ASUNDER	Rare	Attack	None	True	1			False	True			False	True
+Tempest	CARD.TEMPEST	Uncommon	Skill	None	True	1			False	True			False	True
+Terraforming	CARD.TERRAFORMING	Uncommon	Skill	None	True	1			False	True			False	True
+TeslaCoil	CARD.TESLA_COIL	Uncommon	Attack	None	True	1			False	True			False	True
+TheBall	CARD.THE_BALL	Uncommon	Attack	MultiplayerOnly	True	1			False	True			False	True
+TheBomb	CARD.THE_BOMB	Uncommon	Skill	None	True	1			False	True			False	True
+TheGambit	CARD.THE_GAMBIT	Rare	Skill	None	True	1			True	True			True	True
+TheHunt	CARD.THE_HUNT	Rare	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+TheScythe	CARD.THE_SCYTHE	Rare	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+TheSealedThrone	CARD.THE_SEALED_THRONE	Ancient	Power	None	True	1			False	True			False	True
+TheSmith	CARD.THE_SMITH	Rare	Skill	None	True	1			False	True			False	True
+ThinkingAhead	CARD.THINKING_AHEAD	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Thrash	CARD.THRASH	Rare	Attack	None	True	1			False	True			False	True
+ThrummingHatchet	CARD.THRUMMING_HATCHET	Uncommon	Attack	None	True	1			False	True			False	True
+Thunder	CARD.THUNDER	Uncommon	Power	None	True	1			False	True			False	True
+Thunderclap	CARD.THUNDERCLAP	Common	Attack	None	True	1			False	True			False	True
+TimesUp	CARD.TIMES_UP	Rare	Attack	None	True	1			False	True			False	True
+ToolsOfTheTrade	CARD.TOOLS_OF_THE_TRADE	Rare	Power	None	True	1			False	True			False	True
+ToricToughness	CARD.TORIC_TOUGHNESS	Event	Skill	None	True	1			True	True			True	True
+Toxic	CARD.TOXIC	Status	Status	None	False	0		Exhaust	False	True		Exhaust	False	True
+Tracking	CARD.TRACKING	Rare	Power	None	True	1			False	True			False	True
+Transfigure	CARD.TRANSFIGURE	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+TrashToTreasure	CARD.TRASH_TO_TREASURE	Rare	Power	None	True	1			False	True			False	True
+Tremble	CARD.TREMBLE	Common	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+TrueGrit	CARD.TRUE_GRIT	Common	Skill	None	True	1			True	True			True	True
+Turbo	CARD.TURBO	Common	Skill	None	True	1			False	True			False	True
+Tutor	CARD.TUTOR	Rare	Skill	MultiplayerOnly	True	1			False	True			False	True
+TwinStrike	CARD.TWIN_STRIKE	Common	Attack	None	True	1	Strike		False	True	Strike		False	True
+Tyranny	CARD.TYRANNY	Rare	Power	None	True	1			False	True			False	True
+UltimateDefend	CARD.ULTIMATE_DEFEND	Uncommon	Skill	None	True	1	Defend		True	True	Defend		True	True
+UltimateStrike	CARD.ULTIMATE_STRIKE	Uncommon	Attack	None	True	1	Strike		False	True	Strike		False	True
+Undeath	CARD.UNDEATH	Rare	Skill	None	True	1			True	True			True	True
+Underworld	CARD.UNDERWORLD	Uncommon	Skill	MultiplayerOnly	True	1		Exhaust	False	True		Exhaust	False	True
+Unleash	CARD.UNLEASH	Basic	Attack	None	True	1	OstyAttack		False	True	OstyAttack		False	True
+Unmovable	CARD.UNMOVABLE	Rare	Power	None	True	1			False	True			False	True
+Unrelenting	CARD.UNRELENTING	Uncommon	Attack	None	True	1			False	True			False	True
+Untouchable	CARD.UNTOUCHABLE	Common	Skill	None	True	1		Sly	True	True		Sly	True	True
+UpMySleeve	CARD.UP_MY_SLEEVE	Uncommon	Skill	None	True	1			False	True			False	True
+Uppercut	CARD.UPPERCUT	Uncommon	Attack	None	True	1			False	True			False	True
+Uproar	CARD.UPROAR	Common	Attack	None	True	1			False	True			False	True
+Veilpiercer	CARD.VEILPIERCER	Uncommon	Attack	None	True	1			False	True			False	True
+Venerate	CARD.VENERATE	Basic	Skill	None	True	1			False	True			False	True
+Vicious	CARD.VICIOUS	Uncommon	Power	None	True	1			False	True			False	True
+Void	CARD.VOID	Status	Status	None	False	0		Unplayable|Ethereal	False	True		Unplayable|Ethereal	False	True
+VoidForm	CARD.VOID_FORM	Rare	Power	None	True	1		Ethereal	False	True		Ethereal	False	True
+Volley	CARD.VOLLEY	Uncommon	Attack	None	True	1			False	True			False	True
+Voltaic	CARD.VOLTAIC	Rare	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+WasteAway	CARD.WASTE_AWAY	Status	Status	None	False	0			False	True			False	True
+WellLaidPlans	CARD.WELL_LAID_PLANS	Rare	Power	None	True	1			False	True			False	True
+Whirlwind	CARD.WHIRLWIND	Uncommon	Attack	None	True	1			False	True			False	True
+Whistle	CARD.WHISTLE	Ancient	Attack	None	True	1		Exhaust	False	True		Exhaust	False	True
+WhiteNoise	CARD.WHITE_NOISE	Uncommon	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Wish	CARD.WISH	Ancient	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Wisp	CARD.WISP	Common	Skill	None	True	1		Exhaust	False	True		Exhaust	False	True
+Wither	CARD.WITHER	Status	Status	None	False	0		Unplayable	False	True		Unplayable	False	True
+Wound	CARD.WOUND	Status	Status	None	False	0		Unplayable	False	True		Unplayable	False	True
+WraithForm	CARD.WRAITH_FORM	Ancient	Power	None	True	1			False	True			False	True
+Writhe	CARD.WRITHE	Curse	Curse	None	False	0		Innate|Unplayable	False	True		Innate|Unplayable	False	True
+WroughtInWar	CARD.WROUGHT_IN_WAR	Common	Attack	None	True	1			False	True			False	True
+Zap	CARD.ZAP	Basic	Skill	None	True	1			False	True			False	True

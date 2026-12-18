@@ -1,0 +1,39 @@
+  METHOD [06000303] static System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel> get_Cards()
+    locals: 0:Int32, 1:System.Span`1<MegaCrit.Sts2.Core.Models.CardModel>, 2:Int32
+    maxstack=3 codeSize=87
+    IL_0000: ldc.i4.3
+    IL_0001: stloc.0
+    IL_0002: ldloc.0
+    IL_0003: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>..ctor
+    IL_0008: dup
+    IL_0009: ldloc.0
+    IL_000A: call System.Runtime.InteropServices.CollectionsMarshal.SetCount<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_000F: dup
+    IL_0010: call System.Runtime.InteropServices.CollectionsMarshal.AsSpan<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0015: stloc.1
+    IL_0016: ldc.i4.0
+    IL_0017: stloc.2
+    IL_0018: ldloca.s 1
+    IL_001A: ldloc.2
+    IL_001B: call System.Span`1<MegaCrit.Sts2.Core.Models.CardModel>.get_Item
+    IL_0020: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Afterlife>
+    IL_0025: stind.ref
+    IL_0026: ldloc.2
+    IL_0027: ldc.i4.1
+    IL_0028: add
+    IL_0029: stloc.2
+    IL_002A: ldloca.s 1
+    IL_002C: ldloc.2
+    IL_002D: call System.Span`1<MegaCrit.Sts2.Core.Models.CardModel>.get_Item
+    IL_0032: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Sacrifice>
+    IL_0037: stind.ref
+    IL_0038: ldloc.2
+    IL_0039: ldc.i4.1
+    IL_003A: add
+    IL_003B: stloc.2
+    IL_003C: ldloca.s 1
+    IL_003E: ldloc.2
+    IL_003F: call System.Span`1<MegaCrit.Sts2.Core.Models.CardModel>.get_Item
+    IL_0044: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Calcify>
+    IL_0049: stind.ref
+    IL_004A: ret

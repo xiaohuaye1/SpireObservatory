@@ -1,0 +1,89 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Encounters.ExoskeletonsWeak : MegaCrit.Sts2.Core.Models.EncounterModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  PROP IsWeak : Boolean
+  PROP Tags : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag>
+  PROP Slots : System.Collections.Generic.IReadOnlyList`1<String>
+  PROP HasScene : Boolean
+  PROP RoomType : MegaCrit.Sts2.Core.Rooms.RoomType
+  PROP AllPossibleMonsters : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel>
+  METHOD [060037F3] virtual Boolean get_IsWeak()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [060037F4] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag> get_Tags()
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldc.i4.s 14
+    IL_0002: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag>..ctor
+    IL_0007: ret
+  METHOD [060037F5] virtual System.Collections.Generic.IReadOnlyList`1<String> get_Slots()
+    locals: 
+    maxstack=8 codeSize=37
+    IL_0000: ldc.i4.3
+    IL_0001: newarr System.String
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldstr "first"
+    IL_000D: stelem.ref
+    IL_000E: dup
+    IL_000F: ldc.i4.1
+    IL_0010: ldstr "second"
+    IL_0015: stelem.ref
+    IL_0016: dup
+    IL_0017: ldc.i4.2
+    IL_0018: ldstr "third"
+    IL_001D: stelem.ref
+    IL_001E: newobj <>z__ReadOnlyArray`1<String>..ctor
+    IL_0023: ret
+  METHOD [060037F6] virtual Boolean get_HasScene()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [060037F7] virtual MegaCrit.Sts2.Core.Rooms.RoomType get_RoomType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [060037F8] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel> get_AllPossibleMonsters()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.Exoskeleton>
+    IL_0005: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Models.MonsterModel>..ctor
+    IL_000A: ret
+  METHOD [060037F9] virtual System.Collections.Generic.IReadOnlyList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>> GenerateMonsters()
+    locals: 
+    maxstack=5 codeSize=105
+    IL_0000: ldc.i4.3
+    IL_0001: newarr System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.Exoskeleton>
+    IL_000D: callvirt MegaCrit.Sts2.Core.Models.MonsterModel.ToMutable
+    IL_0012: ldstr "first"
+    IL_0017: newobj System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>..ctor
+    IL_001C: stelem System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>
+    IL_0021: dup
+    IL_0022: ldc.i4.1
+    IL_0023: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.Exoskeleton>
+    IL_0028: callvirt MegaCrit.Sts2.Core.Models.MonsterModel.ToMutable
+    IL_002D: ldstr "second"
+    IL_0032: newobj System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>..ctor
+    IL_0037: stelem System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>
+    IL_003C: dup
+    IL_003D: ldc.i4.2
+    IL_003E: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.Exoskeleton>
+    IL_0043: callvirt MegaCrit.Sts2.Core.Models.MonsterModel.ToMutable
+    IL_0048: ldstr "third"
+    IL_004D: newobj System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>..ctor
+    IL_0052: stelem System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>
+    IL_0057: newobj <>z__ReadOnlyArray`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>..ctor
+    IL_005C: ret
+  METHOD [060037FA] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EncounterModel..ctor
+    IL_0006: ret

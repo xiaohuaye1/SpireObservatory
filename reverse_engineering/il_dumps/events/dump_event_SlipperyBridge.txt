@@ -1,0 +1,652 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SlipperyBridge : MegaCrit.Sts2.Core.Models.EventModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD _randomCardKey : String = "RandomCard"
+  FIELD _hpLossKey : String = "HpLoss"
+  FIELD _overcomeLocKey : String = "SLIPPERY_BRIDGE.pages.INITIAL.options.OVERCOME"
+  FIELD _initialHpLoss : Int32 = 3
+  FIELD _numberOfHoldOns : Int32
+  FIELD _randomCardToLose : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD _skippedRemovals : System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.CardModel>
+  PROP NumberOfHoldOns : Int32
+  PROP RandomCardToLose : MegaCrit.Sts2.Core.Models.CardModel
+  PROP SkippedRemovals : System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.CardModel>
+  PROP CurrentHpLoss : Int32
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  METHOD [06003645] Int32 get_NumberOfHoldOns()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge._numberOfHoldOns
+    IL_0006: ret
+  METHOD [06003646] Void set_NumberOfHoldOns(Int32)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge._numberOfHoldOns
+    IL_000D: ret
+  METHOD [06003647] MegaCrit.Sts2.Core.Models.CardModel get_RandomCardToLose()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge._randomCardToLose
+    IL_0006: ret
+  METHOD [06003648] Void set_RandomCardToLose(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge._randomCardToLose
+    IL_000D: ret
+  METHOD [06003649] System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.CardModel> get_SkippedRemovals()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge._skippedRemovals
+    IL_0006: ret
+  METHOD [0600364A] Void set_SkippedRemovals(System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.CardModel>)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge._skippedRemovals
+    IL_000D: ret
+  METHOD [0600364B] Int32 get_CurrentHpLoss()
+    locals: 
+    maxstack=8 codeSize=10
+    IL_0000: ldc.i4.3
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_NumberOfHoldOns
+    IL_0007: add
+    IL_0008: ret
+  METHOD [0600364C] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+    locals: 
+    maxstack=8 codeSize=55
+    IL_0000: ldc.i4.2
+    IL_0001: newarr MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldstr "RandomCard"
+    IL_000D: ldstr ""
+    IL_0012: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar..ctor
+    IL_0017: stelem.ref
+    IL_0018: dup
+    IL_0019: ldc.i4.1
+    IL_001A: ldstr "HpLoss"
+    IL_001F: ldarg.0
+    IL_0020: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_CurrentHpLoss
+    IL_0025: call System.Decimal.op_Implicit
+    IL_002A: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar..ctor
+    IL_002F: stelem.ref
+    IL_0030: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>..ctor
+    IL_0035: ret
+  METHOD [0600364D] virtual Boolean IsAllowed(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 
+    maxstack=8 codeSize=55
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_TotalFloor
+    IL_0006: ldc.i4.6
+    IL_0007: ble.s IL_0034
+    IL_0009: ldarg.1
+    IL_000A: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.get_Players
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9__20_0
+    IL_0014: dup
+    IL_0015: brtrue.s IL_002E
+    IL_0017: pop
+    IL_0018: ldsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9
+    IL_001D: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<IsAllowed>b__20_0
+    IL_0023: newobj System.Func`2<MegaCrit.Sts2.Core.Entities.Players.Player, Boolean>..ctor
+    IL_0028: dup
+    IL_0029: stsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9__20_0
+    IL_002E: call System.Linq.Enumerable.All<MegaCrit.Sts2.Core.Entities.Players.Player>
+    IL_0033: ret
+    IL_0034: ldc.i4.0
+    IL_0035: ret
+  METHOD [0600364E] virtual System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> GenerateInitialOptions()
+    locals: 
+    maxstack=11 codeSize=124
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.GetNewRandomCard
+    IL_0006: ldc.i4.2
+    IL_0007: newarr MegaCrit.Sts2.Core.Events.EventOption
+    IL_000C: dup
+    IL_000D: ldc.i4.0
+    IL_000E: ldarg.0
+    IL_000F: ldarg.0
+    IL_0010: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.Overcome
+    IL_0016: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_001B: ldstr "SLIPPERY_BRIDGE.pages.INITIAL.options.OVERCOME"
+    IL_0020: ldc.i4.1
+    IL_0021: newarr MegaCrit.Sts2.Core.HoverTips.IHoverTip
+    IL_0026: dup
+    IL_0027: ldc.i4.0
+    IL_0028: ldarg.0
+    IL_0029: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_RandomCardToLose
+    IL_002E: ldc.i4.0
+    IL_002F: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromCard
+    IL_0034: stelem.ref
+    IL_0035: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_003A: stelem.ref
+    IL_003B: dup
+    IL_003C: ldc.i4.1
+    IL_003D: ldarg.0
+    IL_003E: ldarg.0
+    IL_003F: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.HoldOn
+    IL_0045: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_004A: ldstr "SLIPPERY_BRIDGE.pages.INITIAL.options.HOLD_ON_0"
+    IL_004F: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_0054: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0059: ldarg.0
+    IL_005A: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_CurrentHpLoss
+    IL_005F: call System.Decimal.op_Implicit
+    IL_0064: call MegaCrit.Sts2.Core.Events.EventOption.ThatDoesDamage
+    IL_0069: stelem.ref
+    IL_006A: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_006F: ret
+  METHOD [0600364F] virtual Void OnRoomEnter()
+    locals: 
+    maxstack=8 codeSize=32
+    IL_0000: call MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom.get_Instance
+    IL_0005: dup
+    IL_0006: brtrue.s IL_000A
+    IL_0008: pop
+    IL_0009: ret
+    IL_000A: call MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom.get_VfxContainer
+    IL_000F: dup
+    IL_0010: brtrue.s IL_0014
+    IL_0012: pop
+    IL_0013: ret
+    IL_0014: call MegaCrit.Sts2.Core.Nodes.Vfx.NRainVfx.Create
+    IL_0019: call MegaCrit.Sts2.Core.Helpers.GodotTreeExtensions.AddChildSafely
+    IL_001E: ret
+  METHOD [06003650] Void GetNewRandomCard()
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>, 1:MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar, 2:System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.CardModel>
+    maxstack=3 codeSize=301
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_RandomCardToLose
+    IL_0006: brtrue.s IL_0044
+    IL_0008: ldarg.0
+    IL_0009: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_000E: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Deck
+    IL_0013: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPile.get_Cards
+    IL_0018: ldsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9__23_0
+    IL_001D: dup
+    IL_001E: brtrue.s IL_0037
+    IL_0020: pop
+    IL_0021: ldsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9
+    IL_0026: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<GetNewRandomCard>b__23_0
+    IL_002C: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_0031: dup
+    IL_0032: stsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9__23_0
+    IL_0037: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_003C: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0041: stloc.0
+    IL_0042: br.s IL_0092
+    IL_0044: ldarg.0
+    IL_0045: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_SkippedRemovals
+    IL_004A: brtrue.s IL_0059
+    IL_004C: ldarg.0
+    IL_004D: newobj System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.CardModel>..ctor
+    IL_0052: dup
+    IL_0053: stloc.2
+    IL_0054: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.set_SkippedRemovals
+    IL_0059: ldarg.0
+    IL_005A: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_SkippedRemovals
+    IL_005F: ldarg.0
+    IL_0060: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_RandomCardToLose
+    IL_0065: callvirt System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.CardModel>.Add
+    IL_006A: pop
+    IL_006B: ldarg.0
+    IL_006C: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0071: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Deck
+    IL_0076: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPile.get_Cards
+    IL_007B: ldarg.0
+    IL_007C: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.<GetNewRandomCard>b__23_1
+    IL_0082: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_0087: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_008C: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0091: stloc.0
+    IL_0092: ldloc.0
+    IL_0093: ldarg.0
+    IL_0094: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.<GetNewRandomCard>b__23_2
+    IL_009A: newobj System.Predicate`1<MegaCrit.Sts2.Core.Models.CardModel>..ctor
+    IL_009F: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>.RemoveAll
+    IL_00A4: pop
+    IL_00A5: ldloc.0
+    IL_00A6: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>.get_Count
+    IL_00AB: brtrue.s IL_00E7
+    IL_00AD: ldarg.0
+    IL_00AE: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_00B3: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Deck
+    IL_00B8: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPile.get_Cards
+    IL_00BD: ldsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9__23_3
+    IL_00C2: dup
+    IL_00C3: brtrue.s IL_00DC
+    IL_00C5: pop
+    IL_00C6: ldsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9
+    IL_00CB: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<GetNewRandomCard>b__23_3
+    IL_00D1: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_00D6: dup
+    IL_00D7: stsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9__23_3
+    IL_00DC: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_00E1: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_00E6: stloc.0
+    IL_00E7: ldarg.0
+    IL_00E8: ldarg.0
+    IL_00E9: call MegaCrit.Sts2.Core.Models.EventModel.get_Rng
+    IL_00EE: ldloc.0
+    IL_00EF: callvirt MegaCrit.Sts2.Core.Random.Rng.NextItem<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_00F4: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.set_RandomCardToLose
+    IL_00F9: ldarg.0
+    IL_00FA: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_00FF: ldstr "RandomCard"
+    IL_0104: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Item
+    IL_0109: castclass MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar
+    IL_010E: stloc.1
+    IL_010F: ldloc.1
+    IL_0110: ldarg.0
+    IL_0111: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_RandomCardToLose
+    IL_0116: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Title
+    IL_011B: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar.set_StringValue
+    IL_0120: ret
+  METHOD [06003651] System.Threading.Tasks.Task Overcome()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [06003652] System.Threading.Tasks.Task HoldOn()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [06003653] String GetHoldOnSuffix(Int32)
+    locals: 
+    maxstack=8 codeSize=19
+    IL_0000: ldarg.1
+    IL_0001: ldc.i4.7
+    IL_0002: blt.s IL_000A
+    IL_0004: ldstr "LOOP"
+    IL_0009: ret
+    IL_000A: ldarga.s 1
+    IL_000C: call System.Int32.ToString
+    IL_0011: ret
+  METHOD [06003654] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel..ctor
+    IL_0006: ret
+  METHOD [06003655] Boolean <GetNewRandomCard>b__23_1(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=24
+    IL_0000: ldarg.1
+    IL_0001: callvirt System.Object.GetType
+    IL_0006: ldarg.0
+    IL_0007: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_RandomCardToLose
+    IL_000C: callvirt System.Object.GetType
+    IL_0011: call System.Type.op_Inequality
+    IL_0016: ret
+  METHOD [06003656] Boolean <GetNewRandomCard>b__23_2(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=30
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_IsRemovable
+    IL_0006: brfalse.s IL_001B
+    IL_0008: ldarg.0
+    IL_0009: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_SkippedRemovals
+    IL_000E: dup
+    IL_000F: brtrue.s IL_0014
+    IL_0011: pop
+    IL_0012: ldc.i4.0
+    IL_0013: ret
+    IL_0014: ldarg.1
+    IL_0015: call System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.CardModel>.Contains
+    IL_001A: ret
+    IL_001B: ldc.i4.1
+    IL_001C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c
+  FIELD <>9__20_1 : System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>
+  FIELD <>9__20_0 : System.Func`2<MegaCrit.Sts2.Core.Entities.Players.Player, Boolean>
+  FIELD <>9__23_0 : System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>
+  FIELD <>9__23_3 : System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>
+  METHOD [0600A681] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9
+    IL_000A: ret
+  METHOD [0600A682] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600A683] Boolean <IsAllowed>b__20_0(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=49
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Deck
+    IL_0006: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPile.get_Cards
+    IL_000B: ldsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9__20_1
+    IL_0010: dup
+    IL_0011: brtrue.s IL_002A
+    IL_0013: pop
+    IL_0014: ldsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9
+    IL_0019: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<IsAllowed>b__20_1
+    IL_001F: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_0024: dup
+    IL_0025: stsfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<>c.<>9__20_1
+    IL_002A: call System.Linq.Enumerable.Any<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_002F: ret
+  METHOD [0600A684] Boolean <IsAllowed>b__20_1(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_IsRemovable
+    IL_0006: ret
+  METHOD [0600A685] Boolean <GetNewRandomCard>b__23_0(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Rarity
+    IL_0006: ldc.i4.1
+    IL_0007: ceq
+    IL_0009: ldc.i4.0
+    IL_000A: ceq
+    IL_000C: ret
+  METHOD [0600A686] Boolean <GetNewRandomCard>b__23_3(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_IsRemovable
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.SlipperyBridge
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>
+  METHOD [0600A687] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.SlipperyBridge, 2:String, 3:String, 4:String, 5:System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>, 6:Int32, 7:System.Exception
+    maxstack=13 codeSize=464
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0068
+    IL_0011: newobj MegaCrit.Sts2.Core.GameActions.Multiplayer.ThrowingPlayerChoiceContext..ctor
+    IL_0016: ldloc.1
+    IL_0017: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_001C: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Creature
+    IL_0021: ldloc.1
+    IL_0022: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_CurrentHpLoss
+    IL_0027: call System.Decimal.op_Implicit
+    IL_002C: ldc.i4.6
+    IL_002D: ldnull
+    IL_002E: ldnull
+    IL_002F: call MegaCrit.Sts2.Core.Commands.CreatureCmd.Damage
+    IL_0034: callvirt System.Threading.Tasks.Task`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>.GetAwaiter
+    IL_0039: stloc.s 5
+    IL_003B: ldloca.s 5
+    IL_003D: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>.get_IsCompleted
+    IL_0042: brtrue.s IL_0085
+    IL_0044: ldarg.0
+    IL_0045: ldc.i4.0
+    IL_0046: dup
+    IL_0047: stloc.0
+    IL_0048: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>1__state
+    IL_004D: ldarg.0
+    IL_004E: ldloc.s 5
+    IL_0050: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>u__1
+    IL_0055: ldarg.0
+    IL_0056: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>t__builder
+    IL_005B: ldloca.s 5
+    IL_005D: ldarg.0
+    IL_005E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>, MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25>
+    IL_0063: leave IL_01A4
+    IL_0068: ldarg.0
+    IL_0069: ldfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>u__1
+    IL_006E: stloc.s 5
+    IL_0070: ldarg.0
+    IL_0071: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>u__1
+    IL_0076: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>
+    IL_007C: ldarg.0
+    IL_007D: ldc.i4.m1
+    IL_007E: dup
+    IL_007F: stloc.0
+    IL_0080: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>1__state
+    IL_0085: ldloca.s 5
+    IL_0087: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>.GetResult
+    IL_008C: pop
+    IL_008D: ldloc.1
+    IL_008E: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_NumberOfHoldOns
+    IL_0093: stloc.s 6
+    IL_0095: ldloc.1
+    IL_0096: ldloc.s 6
+    IL_0098: ldc.i4.1
+    IL_0099: add
+    IL_009A: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.set_NumberOfHoldOns
+    IL_009F: ldloc.1
+    IL_00A0: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_00A5: ldstr "HpLoss"
+    IL_00AA: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Item
+    IL_00AF: ldloc.1
+    IL_00B0: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_CurrentHpLoss
+    IL_00B5: call System.Decimal.op_Implicit
+    IL_00BA: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.set_BaseValue
+    IL_00BF: ldloc.1
+    IL_00C0: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.GetNewRandomCard
+    IL_00C5: ldloc.1
+    IL_00C6: ldloc.1
+    IL_00C7: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_NumberOfHoldOns
+    IL_00CC: ldc.i4.1
+    IL_00CD: sub
+    IL_00CE: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.GetHoldOnSuffix
+    IL_00D3: stloc.2
+    IL_00D4: ldloc.1
+    IL_00D5: ldloc.1
+    IL_00D6: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_NumberOfHoldOns
+    IL_00DB: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.GetHoldOnSuffix
+    IL_00E0: stloc.3
+    IL_00E1: ldstr "SLIPPERY_BRIDGE.pages.HOLD_ON_"
+    IL_00E6: ldloc.2
+    IL_00E7: ldstr ".options.HOLD_ON_"
+    IL_00EC: ldloc.3
+    IL_00ED: call System.String.Concat
+    IL_00F2: stloc.s 4
+    IL_00F4: ldloc.1
+    IL_00F5: ldloc.1
+    IL_00F6: ldstr "SLIPPERY_BRIDGE.pages.HOLD_ON_"
+    IL_00FB: ldloc.2
+    IL_00FC: ldstr ".description"
+    IL_0101: call System.String.Concat
+    IL_0106: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_010B: ldc.i4.2
+    IL_010C: newarr MegaCrit.Sts2.Core.Events.EventOption
+    IL_0111: dup
+    IL_0112: ldc.i4.0
+    IL_0113: ldloc.1
+    IL_0114: ldloc.1
+    IL_0115: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.Overcome
+    IL_011B: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_0120: ldstr "SLIPPERY_BRIDGE.pages.INITIAL.options.OVERCOME"
+    IL_0125: ldc.i4.1
+    IL_0126: newarr MegaCrit.Sts2.Core.HoverTips.IHoverTip
+    IL_012B: dup
+    IL_012C: ldc.i4.0
+    IL_012D: ldloc.1
+    IL_012E: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_RandomCardToLose
+    IL_0133: ldc.i4.0
+    IL_0134: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromCard
+    IL_0139: stelem.ref
+    IL_013A: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_013F: stelem.ref
+    IL_0140: dup
+    IL_0141: ldc.i4.1
+    IL_0142: ldloc.1
+    IL_0143: ldloc.1
+    IL_0144: ldftn MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.HoldOn
+    IL_014A: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_014F: ldloc.s 4
+    IL_0151: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_0156: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_015B: ldloc.1
+    IL_015C: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_CurrentHpLoss
+    IL_0161: call System.Decimal.op_Implicit
+    IL_0166: call MegaCrit.Sts2.Core.Events.EventOption.ThatDoesDamage
+    IL_016B: stelem.ref
+    IL_016C: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_0171: callvirt MegaCrit.Sts2.Core.Models.EventModel.SetEventState
+    IL_0176: leave.s IL_0191
+    IL_0178: stloc.s 7
+    IL_017A: ldarg.0
+    IL_017B: ldc.i4.s -2
+    IL_017D: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>1__state
+    IL_0182: ldarg.0
+    IL_0183: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>t__builder
+    IL_0188: ldloc.s 7
+    IL_018A: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_018F: leave.s IL_01A4
+    IL_0191: ldarg.0
+    IL_0192: ldc.i4.s -2
+    IL_0194: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>1__state
+    IL_0199: ldarg.0
+    IL_019A: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>t__builder
+    IL_019F: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_01A4: ret
+  METHOD [0600A688] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<HoldOn>d__25.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.SlipperyBridge
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A689] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.SlipperyBridge, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Exception
+    maxstack=3 codeSize=204
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_004C
+    IL_0011: ldloc.1
+    IL_0012: call MegaCrit.Sts2.Core.Models.Events.SlipperyBridge.get_RandomCardToLose
+    IL_0017: ldc.i4.1
+    IL_0018: call MegaCrit.Sts2.Core.Commands.CardPileCmd.RemoveFromDeck
+    IL_001D: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0022: stloc.2
+    IL_0023: ldloca.s 2
+    IL_0025: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_002A: brtrue.s IL_0068
+    IL_002C: ldarg.0
+    IL_002D: ldc.i4.0
+    IL_002E: dup
+    IL_002F: stloc.0
+    IL_0030: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>1__state
+    IL_0035: ldarg.0
+    IL_0036: ldloc.2
+    IL_0037: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>u__1
+    IL_003C: ldarg.0
+    IL_003D: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>t__builder
+    IL_0042: ldloca.s 2
+    IL_0044: ldarg.0
+    IL_0045: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24>
+    IL_004A: leave.s IL_00AC
+    IL_004C: ldarg.0
+    IL_004D: ldfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>u__1
+    IL_0052: stloc.2
+    IL_0053: ldarg.0
+    IL_0054: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>u__1
+    IL_0059: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_005F: ldarg.0
+    IL_0060: ldc.i4.m1
+    IL_0061: dup
+    IL_0062: stloc.0
+    IL_0063: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>1__state
+    IL_0068: ldloca.s 2
+    IL_006A: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_006F: ldloc.1
+    IL_0070: ldloc.1
+    IL_0071: ldstr "SLIPPERY_BRIDGE.pages.OVERCOME.description"
+    IL_0076: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_007B: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_0080: leave.s IL_0099
+    IL_0082: stloc.3
+    IL_0083: ldarg.0
+    IL_0084: ldc.i4.s -2
+    IL_0086: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>1__state
+    IL_008B: ldarg.0
+    IL_008C: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>t__builder
+    IL_0091: ldloc.3
+    IL_0092: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0097: leave.s IL_00AC
+    IL_0099: ldarg.0
+    IL_009A: ldc.i4.s -2
+    IL_009C: stfld MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>1__state
+    IL_00A1: ldarg.0
+    IL_00A2: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>t__builder
+    IL_00A7: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_00AC: ret
+  METHOD [0600A68A] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.SlipperyBridge/<Overcome>d__24.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

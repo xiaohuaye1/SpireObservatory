@@ -1,0 +1,629 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Random.Rng : System.Object ====
+attrs: Public, BeforeFieldInit
+  FIELD <Chaotic>k__BackingField : MegaCrit.Sts2.Core.Random.Rng
+  FIELD _counter : Int32
+  FIELD _random : MegaCrit.Sts2.Core.Random.MegaRandom
+  PROP Chaotic : MegaCrit.Sts2.Core.Random.Rng
+  METHOD [06000FE3] static MegaCrit.Sts2.Core.Random.Rng get_Chaotic()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: ldsfld MegaCrit.Sts2.Core.Random.Rng.<Chaotic>k__BackingField
+    IL_0005: ret
+  METHOD [06000FE4] Void .ctor(UInt64)
+    locals: 
+    maxstack=8 codeSize=20
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: newobj MegaCrit.Sts2.Core.Random.MegaRandom..ctor
+    IL_000D: stfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0012: ret
+  METHOD [06000FE5] Void .ctor(MegaCrit.Sts2.Core.Saves.SerializableRng)
+    locals: 
+    maxstack=8 codeSize=32
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: ldfld MegaCrit.Sts2.Core.Saves.SerializableRng.counter
+    IL_000D: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0012: ldarg.0
+    IL_0013: ldarg.1
+    IL_0014: newobj MegaCrit.Sts2.Core.Random.MegaRandom..ctor
+    IL_0019: stfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_001E: ret
+  METHOD [06000FE6] Void .ctor(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Models.ModelId, UInt64)
+    locals: 
+    maxstack=8 codeSize=52
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0007: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_Rng
+    IL_000C: callvirt MegaCrit.Sts2.Core.Runs.RunRngSet.get_Seed
+    IL_0011: ldarg.1
+    IL_0012: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0017: ldarg.1
+    IL_0018: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.GetPlayerSlotIndex
+    IL_001D: conv.i8
+    IL_001E: add
+    IL_001F: ldarg.2
+    IL_0020: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0025: call MegaCrit.Sts2.Core.Helpers.StringHelper.GetDeterministicHashCode
+    IL_002A: add
+    IL_002B: ldarg.3
+    IL_002C: add
+    IL_002D: call MegaCrit.Sts2.Core.Random.Rng..ctor
+    IL_0032: ret
+  METHOD [06000FE7] Void .ctor(UInt64, String)
+    locals: 
+    maxstack=8 codeSize=16
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: ldarg.2
+    IL_0003: call MegaCrit.Sts2.Core.Helpers.StringHelper.GetDeterministicHashCode
+    IL_0008: add
+    IL_0009: call MegaCrit.Sts2.Core.Random.Rng..ctor
+    IL_000E: ret
+  METHOD [06000FE8] Void LoadFromSerializable(MegaCrit.Sts2.Core.Saves.SerializableRng)
+    locals: 
+    maxstack=8 codeSize=26
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: ldfld MegaCrit.Sts2.Core.Saves.SerializableRng.counter
+    IL_0007: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_000C: ldarg.0
+    IL_000D: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0012: ldarg.1
+    IL_0013: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.Reinitialise
+    IL_0018: ret
+  METHOD [06000FE9] Boolean NextBool()
+    locals: 
+    maxstack=8 codeSize=31
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0007: ldc.i4.1
+    IL_0008: add
+    IL_0009: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_000E: ldarg.0
+    IL_000F: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0014: ldc.i4.2
+    IL_0015: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.Next
+    IL_001A: ldc.i4.0
+    IL_001B: ceq
+    IL_001D: ret
+  METHOD [06000FEA] Int32 NextInt(Int32)
+    locals: 
+    maxstack=8 codeSize=28
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0007: ldc.i4.1
+    IL_0008: add
+    IL_0009: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_000E: ldarg.0
+    IL_000F: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0014: ldarg.1
+    IL_0015: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.Next
+    IL_001A: ret
+  METHOD [06000FEB] Int32 NextInt(Int32, Int32)
+    locals: 
+    maxstack=8 codeSize=49
+    IL_0000: ldarg.1
+    IL_0001: ldarg.2
+    IL_0002: blt.s IL_0014
+    IL_0004: ldstr "minInclusive"
+    IL_0009: ldstr "Minimum must be lower than maximum."
+    IL_000E: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0013: throw
+    IL_0014: ldarg.0
+    IL_0015: ldarg.0
+    IL_0016: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_001B: ldc.i4.1
+    IL_001C: add
+    IL_001D: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0022: ldarg.0
+    IL_0023: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0028: ldarg.1
+    IL_0029: ldarg.2
+    IL_002A: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.Next
+    IL_002F: ret
+  METHOD [06000FEC] UInt32 NextUnsignedInt(UInt32)
+    locals: 
+    maxstack=8 codeSize=10
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.0
+    IL_0002: ldarg.1
+    IL_0003: call MegaCrit.Sts2.Core.Random.Rng.NextUnsignedInt
+    IL_0008: ret
+  METHOD [06000FED] UInt32 NextUnsignedInt(UInt32, UInt32)
+    locals: 0:Double, 1:Double, 2:UInt32
+    maxstack=3 codeSize=73
+    IL_0000: ldarg.1
+    IL_0001: ldarg.2
+    IL_0002: blt.un.s IL_0014
+    IL_0004: ldstr "minInclusive"
+    IL_0009: ldstr "Minimum must be lower than maximum."
+    IL_000E: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0013: throw
+    IL_0014: ldarg.0
+    IL_0015: ldarg.0
+    IL_0016: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_001B: ldc.i4.1
+    IL_001C: add
+    IL_001D: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0022: ldarg.0
+    IL_0023: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0028: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.NextDouble
+    IL_002D: stloc.0
+    IL_002E: ldarg.2
+    IL_002F: ldarg.1
+    IL_0030: sub
+    IL_0031: conv.r.un
+    IL_0032: conv.r8
+    IL_0033: stloc.1
+    IL_0034: ldloc.0
+    IL_0035: ldloc.1
+    IL_0036: mul
+    IL_0037: conv.u4
+    IL_0038: stloc.2
+    IL_0039: ldarg.1
+    IL_003A: ldloc.2
+    IL_003B: add
+    IL_003C: ret
+  METHOD [06000FEE] UInt64 NextUnsignedLong()
+    locals: 
+    maxstack=8 codeSize=27
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0007: ldc.i4.1
+    IL_0008: add
+    IL_0009: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_000E: ldarg.0
+    IL_000F: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0014: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.NextULong
+    IL_0019: ret
+  METHOD [06000FEF] UInt64 NextUnsignedLong(UInt64)
+    locals: 
+    maxstack=8 codeSize=23
+    IL_0000: ldarg.1
+    IL_0001: ldc.i4.m1
+    IL_0002: conv.i8
+    IL_0003: bne.un.s IL_000C
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Random.Rng.NextUnsignedLong
+    IL_000B: ret
+    IL_000C: ldarg.0
+    IL_000D: ldc.i4.0
+    IL_000E: conv.i8
+    IL_000F: ldarg.1
+    IL_0010: call MegaCrit.Sts2.Core.Random.Rng.NextUnsignedLong
+    IL_0015: ret
+  METHOD [06000FF0] UInt64 NextUnsignedLong(UInt64, UInt64)
+    locals: 0:Double, 1:Double, 2:UInt64
+    maxstack=3 codeSize=73
+    IL_0000: ldarg.1
+    IL_0001: ldarg.2
+    IL_0002: blt.un.s IL_0014
+    IL_0004: ldstr "minInclusive"
+    IL_0009: ldstr "Minimum must be lower than maximum."
+    IL_000E: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0013: throw
+    IL_0014: ldarg.0
+    IL_0015: ldarg.0
+    IL_0016: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_001B: ldc.i4.1
+    IL_001C: add
+    IL_001D: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0022: ldarg.0
+    IL_0023: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0028: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.NextDouble
+    IL_002D: stloc.0
+    IL_002E: ldarg.2
+    IL_002F: ldarg.1
+    IL_0030: sub
+    IL_0031: conv.r.un
+    IL_0032: conv.r8
+    IL_0033: stloc.1
+    IL_0034: ldloc.0
+    IL_0035: ldloc.1
+    IL_0036: mul
+    IL_0037: conv.u8
+    IL_0038: stloc.2
+    IL_0039: ldarg.1
+    IL_003A: ldloc.2
+    IL_003B: add
+    IL_003C: ret
+  METHOD [06000FF1] Single NextFloat(Single)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldc.r4 0
+    IL_0006: ldarg.1
+    IL_0007: call MegaCrit.Sts2.Core.Random.Rng.NextFloat
+    IL_000C: ret
+  METHOD [06000FF2] Single NextFloat(Single, Single)
+    locals: 
+    maxstack=8 codeSize=56
+    IL_0000: ldarg.1
+    IL_0001: ldarg.2
+    IL_0002: ble.un.s IL_0014
+    IL_0004: ldstr "min"
+    IL_0009: ldstr "Minimum must not be higher than maximum."
+    IL_000E: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0013: throw
+    IL_0014: ldarg.0
+    IL_0015: ldarg.0
+    IL_0016: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_001B: ldc.i4.1
+    IL_001C: add
+    IL_001D: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0022: ldarg.0
+    IL_0023: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0028: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.NextDouble
+    IL_002D: ldarg.2
+    IL_002E: ldarg.1
+    IL_002F: sub
+    IL_0030: conv.r8
+    IL_0031: mul
+    IL_0032: ldarg.1
+    IL_0033: conv.r8
+    IL_0034: add
+    IL_0035: conv.r4
+    IL_0036: ret
+  METHOD [06000FF3] Double NextDouble()
+    locals: 
+    maxstack=8 codeSize=27
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0007: ldc.i4.1
+    IL_0008: add
+    IL_0009: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_000E: ldarg.0
+    IL_000F: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0014: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.NextDouble
+    IL_0019: ret
+  METHOD [06000FF4] Double NextDouble(Double, Double)
+    locals: 
+    maxstack=8 codeSize=53
+    IL_0000: ldarg.1
+    IL_0001: ldarg.2
+    IL_0002: ble.un.s IL_0014
+    IL_0004: ldstr "min"
+    IL_0009: ldstr "Minimum must not be higher than maximum."
+    IL_000E: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0013: throw
+    IL_0014: ldarg.0
+    IL_0015: ldarg.0
+    IL_0016: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_001B: ldc.i4.1
+    IL_001C: add
+    IL_001D: stfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_0022: ldarg.0
+    IL_0023: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0028: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.NextDouble
+    IL_002D: ldarg.2
+    IL_002E: ldarg.1
+    IL_002F: sub
+    IL_0030: mul
+    IL_0031: ldarg.1
+    IL_0032: add
+    IL_0033: ret
+  METHOD [06000FF5] Single NextGaussianFloat(Single, Single, Single, Single)
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: conv.r8
+    IL_0003: ldarg.2
+    IL_0004: conv.r8
+    IL_0005: ldarg.3
+    IL_0006: conv.r8
+    IL_0007: ldarg.s 4
+    IL_0009: conv.r8
+    IL_000A: call MegaCrit.Sts2.Core.Random.Rng.NextGaussianDouble
+    IL_000F: conv.r4
+    IL_0010: ret
+  METHOD [06000FF6] Double NextGaussianDouble(Double, Double, Double, Double)
+    locals: 0:Double, 1:Boolean, 2:Double, 3:Double, 4:Double, 5:Double, 6:Double
+    maxstack=3 codeSize=219
+    IL_0000: ldarg.3
+    IL_0001: ldarg.s 4
+    IL_0003: ble.un.s IL_0015
+    IL_0005: ldstr "min"
+    IL_000A: ldstr "Minimum must not be higher than maximum."
+    IL_000F: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0014: throw
+    IL_0015: ldarg.1
+    IL_0016: ldc.r8 0
+    IL_001F: blt.s IL_002D
+    IL_0021: ldarg.1
+    IL_0022: ldc.r8 1
+    IL_002B: ble.un.s IL_0031
+    IL_002D: ldc.i4.1
+    IL_002E: stloc.1
+    IL_002F: br.s IL_0033
+    IL_0031: ldc.i4.0
+    IL_0032: stloc.1
+    IL_0033: ldloc.1
+    IL_0034: brfalse.s IL_004C
+    IL_0036: ldstr "mean"
+    IL_003B: ldarg.1
+    IL_003C: box System.Double
+    IL_0041: ldstr "Mean must be within [0, 1]."
+    IL_0046: newobj System.ArgumentOutOfRangeException..ctor
+    IL_004B: throw
+    IL_004C: ldc.r8 1
+    IL_0055: ldarg.0
+    IL_0056: call MegaCrit.Sts2.Core.Random.Rng.NextDouble
+    IL_005B: sub
+    IL_005C: stloc.2
+    IL_005D: ldc.r8 1
+    IL_0066: ldarg.0
+    IL_0067: call MegaCrit.Sts2.Core.Random.Rng.NextDouble
+    IL_006C: sub
+    IL_006D: stloc.3
+    IL_006E: ldc.r8 -2
+    IL_0077: ldloc.2
+    IL_0078: call System.Math.Log
+    IL_007D: mul
+    IL_007E: call System.Math.Sqrt
+    IL_0083: stloc.s 4
+    IL_0085: ldc.r8 6.283185307179586
+    IL_008E: ldloc.3
+    IL_008F: mul
+    IL_0090: stloc.s 5
+    IL_0092: ldloc.s 4
+    IL_0094: ldloc.s 5
+    IL_0096: call System.Math.Cos
+    IL_009B: mul
+    IL_009C: stloc.s 6
+    IL_009E: ldarg.1
+    IL_009F: ldloc.s 6
+    IL_00A1: ldarg.2
+    IL_00A2: mul
+    IL_00A3: add
+    IL_00A4: stloc.0
+    IL_00A5: ldloc.0
+    IL_00A6: ldc.r8 0
+    IL_00AF: blt.s IL_00BD
+    IL_00B1: ldloc.0
+    IL_00B2: ldc.r8 1
+    IL_00BB: ble.un.s IL_00C1
+    IL_00BD: ldc.i4.1
+    IL_00BE: stloc.1
+    IL_00BF: br.s IL_00C3
+    IL_00C1: ldc.i4.0
+    IL_00C2: stloc.1
+    IL_00C3: ldloc.1
+    IL_00C4: brtrue.s IL_004C
+    IL_00C6: ldloc.0
+    IL_00C7: ldarg.s 4
+    IL_00C9: ldarg.3
+    IL_00CA: sub
+    IL_00CB: mul
+    IL_00CC: ldarg.3
+    IL_00CD: add
+    IL_00CE: ret
+  METHOD [06000FF7] Int32 NextGaussianInt(Int32, Int32, Int32, Int32)
+    locals: 0:Int32, 1:Double, 2:Double, 3:Double, 4:Double
+    maxstack=3 codeSize=166
+    IL_0000: ldarg.3
+    IL_0001: ldarg.s 4
+    IL_0003: ble.s IL_0015
+    IL_0005: ldstr "min"
+    IL_000A: ldstr "Minimum must not be higher than maximum."
+    IL_000F: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0014: throw
+    IL_0015: ldarg.1
+    IL_0016: ldarg.3
+    IL_0017: blt.s IL_001E
+    IL_0019: ldarg.1
+    IL_001A: ldarg.s 4
+    IL_001C: ble.s IL_0034
+    IL_001E: ldstr "mean"
+    IL_0023: ldarg.1
+    IL_0024: box System.Int32
+    IL_0029: ldstr "Mean must be within [min, max]."
+    IL_002E: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0033: throw
+    IL_0034: ldc.r8 1
+    IL_003D: ldarg.0
+    IL_003E: call MegaCrit.Sts2.Core.Random.Rng.NextDouble
+    IL_0043: sub
+    IL_0044: stloc.1
+    IL_0045: ldc.r8 1
+    IL_004E: ldarg.0
+    IL_004F: call MegaCrit.Sts2.Core.Random.Rng.NextDouble
+    IL_0054: sub
+    IL_0055: stloc.2
+    IL_0056: ldc.r8 -2
+    IL_005F: ldloc.1
+    IL_0060: call System.Math.Log
+    IL_0065: mul
+    IL_0066: call System.Math.Sqrt
+    IL_006B: ldc.r8 6.283185307179586
+    IL_0074: ldloc.2
+    IL_0075: mul
+    IL_0076: call System.Math.Sin
+    IL_007B: mul
+    IL_007C: stloc.3
+    IL_007D: ldarg.1
+    IL_007E: conv.r8
+    IL_007F: ldarg.2
+    IL_0080: conv.r8
+    IL_0081: ldloc.3
+    IL_0082: mul
+    IL_0083: add
+    IL_0084: stloc.s 4
+    IL_0086: ldloc.s 4
+    IL_0088: call System.Math.Round
+    IL_008D: conv.i4
+    IL_008E: stloc.0
+    IL_008F: ldloc.0
+    IL_0090: ldarg.3
+    IL_0091: blt.s IL_0034
+    IL_0093: ldloc.0
+    IL_0094: ldarg.s 4
+    IL_0096: bgt.s IL_0034
+    IL_0098: ldloc.0
+    IL_0099: ret
+  METHOD [06000FF8] !!0 NextItem(System.Collections.Generic.IEnumerable`1<!!0>)
+    locals: 0:System.Collections.Generic.IEnumerable`1<!!0>, 1:Int32, 2:Int32, 3:!!0
+    maxstack=3 codeSize=66
+    IL_0000: ldarg.1
+    IL_0001: isinst !!0[]
+    IL_0006: dup
+    IL_0007: brtrue.s IL_0010
+    IL_0009: pop
+    IL_000A: ldarg.1
+    IL_000B: call System.Linq.Enumerable.ToArray<>
+    IL_0010: stloc.0
+    IL_0011: ldloc.0
+    IL_0012: call System.Linq.Enumerable.Count<>
+    IL_0017: stloc.1
+    IL_0018: ldloc.1
+    IL_0019: brtrue.s IL_0025
+    IL_001B: ldloca.s 3
+    IL_001D: initobj !!0
+    IL_0023: ldloc.3
+    IL_0024: ret
+    IL_0025: ldarg.0
+    IL_0026: ldc.i4.0
+    IL_0027: ldloc.1
+    IL_0028: call MegaCrit.Sts2.Core.Random.Rng.NextInt
+    IL_002D: stloc.2
+    IL_002E: ldloc.0
+    IL_002F: ldloc.2
+    IL_0030: call System.Linq.Enumerable.ElementAt<>
+    IL_0035: ret
+  METHOD [06000FF9] !!0 WeightedNextItem(System.Collections.Generic.IEnumerable`1<!!0>, System.Func`2<!!0, Single>)
+    locals: 0:!!0
+    maxstack=4 codeSize=40
+    IL_0000: ldarg.0
+    IL_0001: ldc.r4 1
+    IL_0006: call MegaCrit.Sts2.Core.Random.Rng.NextFloat
+    IL_000B: ldarg.1
+    IL_000C: ldarg.2
+    IL_000D: ldloca.s 0
+    IL_000F: initobj !!0
+    IL_0015: ldloc.0
+    IL_0016: call MegaCrit.Sts2.Core.Random.Rng.WeightedNextItem<>
+    IL_001B: ret
+  METHOD [06000FFA] static !!0 WeightedNextItem(Single, System.Collections.Generic.IEnumerable`1<!!0>, System.Func`2<!!0, Single>, !!0)
+    locals: 0:Single, 1:Single, 2:System.Collections.Generic.IEnumerator`1<!!0>, 3:!!0, 4:!!0
+    maxstack=3 codeSize=104
+    IL_0000: ldarg.1
+    IL_0001: ldarg.2
+    IL_0002: call System.Linq.Enumerable.Sum<>
+    IL_0007: stloc.0
+    IL_0008: ldarg.0
+    IL_0009: ldloc.0
+    IL_000A: mul
+    IL_000B: stloc.1
+    IL_000C: ldarg.1
+    IL_000D: callvirt System.Collections.Generic.IEnumerable`1<!!0>.GetEnumerator
+    IL_0012: stloc.2
+    IL_0013: br.s IL_0033
+    IL_0015: ldloc.2
+    IL_0016: callvirt System.Collections.Generic.IEnumerator`1<!!0>.get_Current
+    IL_001B: stloc.3
+    IL_001C: ldloc.1
+    IL_001D: ldarg.2
+    IL_001E: ldloc.3
+    IL_001F: callvirt System.Func`2<!!0, Single>.Invoke
+    IL_0024: sub
+    IL_0025: stloc.1
+    IL_0026: ldloc.1
+    IL_0027: ldc.r4 0
+    IL_002C: bgt.un.s IL_0033
+    IL_002E: ldloc.3
+    IL_002F: stloc.s 4
+    IL_0031: leave.s IL_0049
+    IL_0033: ldloc.2
+    IL_0034: callvirt System.Collections.IEnumerator.MoveNext
+    IL_0039: brtrue.s IL_0015
+    IL_003B: leave.s IL_0047
+    IL_003D: ldloc.2
+    IL_003E: brfalse.s IL_0046
+    IL_0040: ldloc.2
+    IL_0041: callvirt System.IDisposable.Dispose
+    IL_0046: endfinally
+    IL_0047: ldarg.3
+    IL_0048: ret
+    IL_0049: ldloc.s 4
+    IL_004B: ret
+  METHOD [06000FFB] Void Shuffle(System.Collections.Generic.IList`1<!!0>)
+    locals: 0:Int32, 1:Int32, 2:System.Collections.Generic.IList`1<!!0>, 3:Int32, 4:Int32, 5:!!0, 6:!!0
+    maxstack=4 codeSize=86
+    IL_0000: ldarg.1
+    IL_0001: callvirt System.Collections.Generic.ICollection`1<!!0>.get_Count
+    IL_0006: ldc.i4.1
+    IL_0007: sub
+    IL_0008: stloc.0
+    IL_0009: br.s IL_0045
+    IL_000B: ldarg.0
+    IL_000C: ldloc.0
+    IL_000D: ldc.i4.1
+    IL_000E: add
+    IL_000F: call MegaCrit.Sts2.Core.Random.Rng.NextInt
+    IL_0014: stloc.1
+    IL_0015: ldarg.1
+    IL_0016: stloc.2
+    IL_0017: ldloc.0
+    IL_0018: stloc.3
+    IL_0019: ldarg.1
+    IL_001A: ldloc.1
+    IL_001B: stloc.s 4
+    IL_001D: ldarg.1
+    IL_001E: ldloc.1
+    IL_001F: callvirt System.Collections.Generic.IList`1<!!0>.get_Item
+    IL_0024: stloc.s 5
+    IL_0026: ldarg.1
+    IL_0027: ldloc.0
+    IL_0028: callvirt System.Collections.Generic.IList`1<!!0>.get_Item
+    IL_002D: stloc.s 6
+    IL_002F: ldloc.2
+    IL_0030: ldloc.3
+    IL_0031: ldloc.s 5
+    IL_0033: callvirt System.Collections.Generic.IList`1<!!0>.set_Item
+    IL_0038: ldloc.s 4
+    IL_003A: ldloc.s 6
+    IL_003C: callvirt System.Collections.Generic.IList`1<!!0>.set_Item
+    IL_0041: ldloc.0
+    IL_0042: ldc.i4.1
+    IL_0043: sub
+    IL_0044: stloc.0
+    IL_0045: ldloc.0
+    IL_0046: ldc.i4.0
+    IL_0047: bgt.s IL_000B
+    IL_0049: ret
+  METHOD [06000FFC] MegaCrit.Sts2.Core.Saves.SerializableRng ToSerializable()
+    locals: 0:MegaCrit.Sts2.Core.Saves.SerializableRng
+    maxstack=3 codeSize=44
+    IL_0000: newobj MegaCrit.Sts2.Core.Saves.SerializableRng..ctor
+    IL_0005: dup
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Random.Rng._counter
+    IL_000C: stfld MegaCrit.Sts2.Core.Saves.SerializableRng.counter
+    IL_0011: stloc.0
+    IL_0012: ldarg.0
+    IL_0013: ldfld MegaCrit.Sts2.Core.Random.Rng._random
+    IL_0018: ldloc.0
+    IL_0019: callvirt MegaCrit.Sts2.Core.Random.MegaRandom.FillSerializableState
+    IL_001E: ldloc.0
+    IL_001F: ret
+  METHOD [06000FFD] static Void .cctor()
+    locals: 0:System.DateTimeOffset
+    maxstack=1 codeSize=36
+    IL_0000: call System.DateTimeOffset.get_Now
+    IL_0005: stloc.0
+    IL_0006: ldloca.s 0
+    IL_0008: call System.DateTimeOffset.ToUnixTimeSeconds
+    IL_000D: newobj MegaCrit.Sts2.Core.Random.Rng..ctor
+    IL_0012: stsfld MegaCrit.Sts2.Core.Random.Rng.<Chaotic>k__BackingField
+    IL_0017: ret

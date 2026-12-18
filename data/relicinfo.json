@@ -1,0 +1,6949 @@
+{
+ "relics": [
+  {
+   "id": "RELIC.AKABEKO",
+   "class_name": "Akabeko",
+   "entry": "AKABEKO",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "赤牛",
+   "description": "在每场战斗开始时，获得[blue]{VigorPower}[/blue]点[gold]活力[/gold]。",
+   "overrides": [
+    "AfterSideTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ALCHEMICAL_COFFER",
+   "class_name": "AlchemicalCoffer",
+   "entry": "ALCHEMICAL_COFFER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "炼金箱",
+   "description": "拾起时，获得[blue]{PotionSlots}[/blue]个放有随机[gold]药水[/gold]的药水栏位。",
+   "overrides": [
+    "AfterObtained",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.AMETHYST_AUBERGINE",
+   "class_name": "AmethystAubergine",
+   "entry": "AMETHYST_AUBERGINE",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "紫水晶茄子",
+   "description": "敌人额外掉落[blue]{Gold}[/blue][gold]金币[/gold]。",
+   "overrides": [
+    "AfterModifyingRewards",
+    "GoldVar",
+    "IsAllowed",
+    "TryModifyRewards"
+   ],
+   "property_overrides": [
+    "IsAllowedInShops",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "false",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ANCHOR",
+   "class_name": "Anchor",
+   "entry": "ANCHOR",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "锚",
+   "description": "每场战斗开始时获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "BeforeCombatStart",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ARCANE_SCROLL",
+   "class_name": "ArcaneScroll",
+   "entry": "ARCANE_SCROLL",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "奥术卷轴",
+   "description": "拾起时，将一张随机[gold]稀有牌[/gold]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ARCHAIC_TOOTH",
+   "class_name": "ArchaicTooth",
+   "entry": "ARCHAIC_TOOTH",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "古老牙齿",
+   "description": "拾起时，将{StarterCard.StringValue:cond:[gold]{StarterCard}[/gold][gold]变化[/gold]为[gold]{AncientCard}[/gold]|一张初始卡牌[gold]变化[/gold]为先古版本}。",
+   "overrides": [
+    "AfterCloned",
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "ExtraHoverTips",
+    "Rarity"
+   ],
+   "saved_properties": [
+    "AncientCard",
+    "StarterCard"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ART_OF_WAR",
+   "class_name": "ArtOfWar",
+   "entry": "ART_OF_WAR",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "孙子兵法",
+   "description": "如果你在本回合中没有打出过攻击牌，则在下一回合额外获得1点{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "AfterEnergyReset",
+    "AfterSideTurnEnd",
+    "EnergyVar",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ASTROLABE",
+   "class_name": "Astrolabe",
+   "entry": "ASTROLABE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "星盘",
+   "description": "拾起时，选择[blue]{Cards}[/blue]张牌进行[gold]变化[/gold]，然后将这些牌[gold]升级[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BAG_OF_MARBLES",
+   "class_name": "BagOfMarbles",
+   "entry": "BAG_OF_MARBLES",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "弹珠袋",
+   "description": "在每场战斗开始时，给予所有敌人[blue]{VulnerablePower}[/blue]层[gold]易伤[/gold]。",
+   "overrides": [
+    "BeforeSideTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BAG_OF_PREPARATION",
+   "class_name": "BagOfPreparation",
+   "entry": "BAG_OF_PREPARATION",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "准备背包",
+   "description": "在每场战斗开始时，额外抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "CardsVar",
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BEATING_REMNANT",
+   "class_name": "BeatingRemnant",
+   "entry": "BEATING_REMNANT",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "律动残余",
+   "description": "你在一回合内失去的生命值不会超过[blue]20[/blue]点。",
+   "overrides": [
+    "AfterDamageReceived",
+    "AfterModifyingHpLostAfterOsty",
+    "BeforeSideTurnStart",
+    "DynamicVar",
+    "ModifyHpLostAfterOsty"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BEAUTIFUL_BRACELET",
+   "class_name": "BeautifulBracelet",
+   "entry": "BEAUTIFUL_BRACELET",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "华美手镯",
+   "description": "拾起时，为你[gold]牌组[/gold]中的随机[blue]{Cards}[/blue]张牌[gold]附魔[/gold]：[purple]迅捷[/purple][blue]2[/blue]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BELLOWS",
+   "class_name": "Bellows",
+   "entry": "BELLOWS",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "风箱",
+   "description": "你在每场战斗开始时的[gold]手牌[/gold]，将被[gold]升级[/gold]。",
+   "overrides": [
+    "AfterPlayerTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BELT_BUCKLE",
+   "class_name": "BeltBuckle",
+   "entry": "BELT_BUCKLE",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "腰带扣",
+   "description": "当你没有[gold]药水[/gold]时，你额外拥有[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterCombatVictory",
+    "AfterObtained",
+    "AfterPotionDiscarded",
+    "AfterPotionProcured",
+    "AfterPotionUsed",
+    "BeforeCombatStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BIG_HAT",
+   "class_name": "BigHat",
+   "entry": "BIG_HAT",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "大帽子",
+   "description": "在每场战斗开始时，将[blue]{Cards}[/blue]张随机[gold]虚无[/gold]牌加入你的[gold]手牌[/gold]。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "CardsVar",
+    "FromKeyword"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BIG_MUSHROOM",
+   "class_name": "BigMushroom",
+   "entry": "BIG_MUSHROOM",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "大蘑菇",
+   "description": "拾起时，将你的最大生命值提升[blue]{MaxHp}[/blue]。在每场战斗开始时，少抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterObtained",
+    "AfterRoomEntered",
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BIIIG_HUG",
+   "class_name": "BiiigHug",
+   "entry": "BIIIG_HUG",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "大～抱抱",
+   "description": "拾起时，从你的[gold]牌组[/gold]中移除[blue]{Cards}[/blue]张牌。每当你的[gold]抽牌堆[/gold]打乱洗牌时，将一张[gold]煤灰[/gold]加入你的[gold]抽牌堆[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "AfterShuffle",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BING_BONG",
+   "class_name": "BingBong",
+   "entry": "BING_BONG",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "宾邦",
+   "description": "每当你往[gold]牌组[/gold]中增添卡牌时，都将额外添加一张相同的牌。",
+   "overrides": [
+    "AfterCardChangedPiles"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BLACK_BLOOD",
+   "class_name": "BlackBlood",
+   "entry": "BLACK_BLOOD",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "黑暗之血",
+   "description": "在战斗结束时，回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterCombatVictory",
+    "HealVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BLACK_STAR",
+   "class_name": "BlackStar",
+   "entry": "BLACK_STAR",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "黑星",
+   "description": "[gold]精英[/gold]敌人在被打败时多掉落一件遗物。",
+   "overrides": [
+    "TryModifyRewards"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BLESSED_ANTLER",
+   "class_name": "BlessedAntler",
+   "entry": "BLESSED_ANTLER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "赐福鹿角",
+   "description": "在每回合开始时获得{Energy:energyIcons()}。在战斗开始时，将[blue]{Cards}[/blue]张[gold]晕眩[/gold]放入你的[gold]抽牌堆[/gold]。",
+   "overrides": [
+    "BeforeHandDraw",
+    "ModifyMaxEnergy"
+   ],
+   "property_overrides": [
+    "ExtraHoverTips",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BLOOD_SOAKED_ROSE",
+   "class_name": "BloodSoakedRose",
+   "entry": "BLOOD_SOAKED_ROSE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "血染玫瑰",
+   "description": "拾起时，将[blue]1[/blue]张[red]执迷[/red]加入你的[gold]牌组[/gold]。在回合开始时获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterObtained",
+    "EnergyVar",
+    "ModifyMaxEnergy"
+   ],
+   "property_overrides": [
+    "ExtraHoverTips",
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BLOOD_VIAL",
+   "class_name": "BloodVial",
+   "entry": "BLOOD_VIAL",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "小血瓶",
+   "description": "在每场战斗开始时，回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterPlayerTurnStartLate",
+    "HealVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BONE_FLUTE",
+   "class_name": "BoneFlute",
+   "entry": "BONE_FLUTE",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "骨笛",
+   "description": "每当[gold]奥斯提[/gold]攻击时，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterAttack",
+    "BlockVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BONE_TEA",
+   "class_name": "BoneTea",
+   "entry": "BONE_TEA",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "骨茶",
+   "description": "在你接下来的[blue]{Combats}[/blue]场战斗开始时，[gold]升级[/gold]你的初始手牌。",
+   "overrides": [
+    "AfterPlayerTurnStart",
+    "DynamicVar",
+    "Max"
+   ],
+   "property_overrides": [
+    "IsUsedUp",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "CombatsLeft"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BOOKMARK",
+   "class_name": "Bookmark",
+   "entry": "BOOKMARK",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "书签",
+   "description": "每回合结束时，随机一张被[gold]保留[/gold]的牌在被打出前的耗能减少[blue]1[/blue]。",
+   "overrides": [
+    "AfterFlush",
+    "FromKeyword"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BOOK_OF_FIVE_RINGS",
+   "class_name": "BookOfFiveRings",
+   "entry": "BOOK_OF_FIVE_RINGS",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "五轮书",
+   "description": "你每将[blue]{Cards}[/blue]张牌加入你的[gold]牌组[/gold]时，回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterCardChangedPiles",
+    "IsAllowed"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "CardsAdded"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BOOK_REPAIR_KNIFE",
+   "class_name": "BookRepairKnife",
+   "entry": "BOOK_REPAIR_KNIFE",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "修书小刀",
+   "description": "每当有一名不是“爪牙”的敌人死于[gold]灾厄[/gold]时，回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterDiedToDoom",
+    "HealVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BOOMING_CONCH",
+   "class_name": "BoomingConch",
+   "entry": "BOOMING_CONCH",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "轰鸣海螺",
+   "description": "在[gold]精英[/gold]战的战斗开始时，额外抽[blue]{Cards}[/blue]张牌并获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "ForEnergy",
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BOUND_PHYLACTERY",
+   "class_name": "BoundPhylactery",
+   "entry": "BOUND_PHYLACTERY",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "缚魂命匣",
+   "description": "在你的回合开始时，[gold]召唤[/gold][blue]{Summon}[/blue]",
+   "overrides": [
+    "AfterEnergyResetLate",
+    "BeforeCombatStart",
+    "Static",
+    "SummonVar"
+   ],
+   "property_overrides": [
+    "Rarity",
+    "SpawnsPets"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "true"
+  },
+  {
+   "id": "RELIC.BOWLER_HAT",
+   "class_name": "BowlerHat",
+   "entry": "BOWLER_HAT",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "圆顶礼帽",
+   "description": "额外获得[blue]{GoldIncrease:percentMore()}%[/blue]的[gold]金币[/gold]。",
+   "overrides": [
+    "AfterModifyingGoldGained",
+    "DynamicVar",
+    "IsAllowed",
+    "ModifyGoldGained"
+   ],
+   "property_overrides": [
+    "IsAllowedInShops",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "false",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BREAD",
+   "class_name": "Bread",
+   "entry": "BREAD",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "面包",
+   "description": "在你的第一个回合开始时，失去{LoseEnergy:energyIcons()}。在其余的回合开始时，获得{GainEnergy:energyIcons()}。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "ForEnergy",
+    "ModifyMaxEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BRILLIANT_SCARF",
+   "class_name": "BrilliantScarf",
+   "entry": "BRILLIANT_SCARF",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "艳丽围巾",
+   "description": "你每回合从你的手牌打出的第[blue]5[/blue]张牌可以被免费打出。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "BeforeSideTurnStart",
+    "CardsVar",
+    "TryModifyEnergyCostInCombatLate",
+    "TryModifyStarCost"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BRIMSTONE",
+   "class_name": "Brimstone",
+   "entry": "BRIMSTONE",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "硫磺",
+   "description": "在你的每个回合开始时，你获得[blue]{SelfStrength}[/blue]点[gold]力量[/gold]，所有敌人获得[blue]{EnemyStrength}[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterSideTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BRONZE_SCALES",
+   "class_name": "BronzeScales",
+   "entry": "BRONZE_SCALES",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "铜质鳞片",
+   "description": "在每场战斗开始时，获得[blue]{ThornsPower}[/blue]点[gold]荆棘[/gold]。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BURNING_BLOOD",
+   "class_name": "BurningBlood",
+   "entry": "BURNING_BLOOD",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "燃烧之血",
+   "description": "在战斗结束时，回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterCombatVictory",
+    "HealVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BURNING_STICKS",
+   "class_name": "BurningSticks",
+   "entry": "BURNING_STICKS",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "燃烧木棍",
+   "description": "每场战斗中你第一次[gold]消耗[/gold]技能牌时，将那张牌的复制品加入你的[gold]手牌[/gold]",
+   "overrides": [
+    "AfterCardExhausted",
+    "AfterCombatEnd",
+    "AfterRoomEntered",
+    "FromKeyword"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.BYRDPIP",
+   "class_name": "Byrdpip",
+   "entry": "BYRDPIP",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "异鸟宝宝",
+   "description": "拾起时，获得一张[gold]异鸟扑击[/gold]。一只[gold]幼年异鸟[/gold]会在战斗中陪伴你。",
+   "overrides": [
+    "AfterObtained",
+    "BeforeCombatStart"
+   ],
+   "property_overrides": [
+    "AddsPet",
+    "HasUponPickupEffect",
+    "Rarity",
+    "SpawnsPets"
+   ],
+   "saved_properties": [
+    "Skin"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "true",
+   "spawns_pets": "true"
+  },
+  {
+   "id": "RELIC.CALLING_BELL",
+   "class_name": "CallingBell",
+   "entry": "CALLING_BELL",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "召唤铃铛",
+   "description": "拾起时，获得一个独特的[red]诅咒[/red]和[blue]{Relics}[/blue]件[gold]遗物[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CANDELABRA",
+   "class_name": "Candelabra",
+   "entry": "CANDELABRA",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "烛台",
+   "description": "在你的[blue]第2[/blue]回合开始时，获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "EnergyVar",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CAPTAINS_WHEEL",
+   "class_name": "CaptainsWheel",
+   "entry": "CAPTAINS_WHEEL",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "舵盘",
+   "description": "在你的[blue]第三[/blue]回合开始时，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterBlockCleared",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CAULDRON",
+   "class_name": "Cauldron",
+   "entry": "CAULDRON",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "大锅",
+   "description": "拾起时，制作[blue]{Potions}[/blue]瓶随机[gold]药水[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CENTENNIAL_PUZZLE",
+   "class_name": "CentennialPuzzle",
+   "entry": "CENTENNIAL_PUZZLE",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "百年积木",
+   "description": "你在每场战斗中第一次损失生命值时，抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterDamageReceived",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "FlashSfx",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CHANDELIER",
+   "class_name": "Chandelier",
+   "entry": "CHANDELIER",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "吊灯",
+   "description": "在你的[blue]第三[/blue]回合开始时，获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "EnergyVar",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CHARONS_ASHES",
+   "class_name": "CharonsAshes",
+   "entry": "CHARONS_ASHES",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "卡戎之灰",
+   "description": "每当你[gold]消耗[/gold]一张牌，对所有敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterCardExhausted",
+    "DamageVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CHEMICAL_X",
+   "class_name": "ChemicalX",
+   "entry": "CHEMICAL_X",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "化学物X",
+   "description": "耗能为[blue]X[/blue]的牌的效果数值增加[blue]{Increase}[/blue]点。",
+   "overrides": [
+    "BeforeCardPlayed",
+    "DynamicVar",
+    "ModifyXValue"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CHOICES_PARADOX",
+   "class_name": "ChoicesParadox",
+   "entry": "CHOICES_PARADOX",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "选择悖论",
+   "description": "在每场战斗开始时，从[blue]{Cards}[/blue]张随机牌中选择[blue]1[/blue]张放入你的[gold]手牌[/gold]。被选中的牌获得[gold]保留[/gold]。",
+   "overrides": [
+    "AfterPlayerTurnStart",
+    "CardsVar",
+    "FromKeyword"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CHOSEN_CHEESE",
+   "class_name": "ChosenCheese",
+   "entry": "CHOSEN_CHEESE",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "天选芝士",
+   "description": "在战斗结束时，获得[blue]{MaxHp}[/blue]点最大生命值。",
+   "overrides": [
+    "AfterCombatEnd",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CIRCLET",
+   "class_name": "Circlet",
+   "entry": "CIRCLET",
+   "rarity": "None",
+   "merchant_cost": 1,
+   "title": "头环",
+   "description": "这是一个头环。",
+   "overrides": [],
+   "property_overrides": [
+    "IsStackable",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "true",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CLAWS",
+   "class_name": "Claws",
+   "entry": "CLAWS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "利爪",
+   "description": "拾起时，将至多[blue]{Cards}[/blue]张牌[gold]变化[/gold]为[gold]撕咬[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CLOAK_CLASP",
+   "class_name": "CloakClasp",
+   "entry": "CLOAK_CLASP",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "斗篷扣",
+   "description": "在你的回合结束时，每有一张[gold]手牌[/gold]，就获得[blue]{Block}[/blue]点[gold]格挡[/gold]",
+   "overrides": [
+    "BeforeSideTurnEnd",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CRACKED_CORE",
+   "class_name": "CrackedCore",
+   "entry": "CRACKED_CORE",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "破损核心",
+   "description": "在每场战斗开始时，[gold]生成[/gold][blue]{Lightning}[/blue]个[gold]闪电[/gold]充能球。",
+   "overrides": [
+    "BeforeSideTurnStart",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CROSSBOW",
+   "class_name": "Crossbow",
+   "entry": "CROSSBOW",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "十字弓",
+   "description": "在你的回合开始时，将一张随机[gold]攻击牌[/gold]加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。",
+   "overrides": [
+    "AfterSideTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.CURSED_PEARL",
+   "class_name": "CursedPearl",
+   "entry": "CURSED_PEARL",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "诅咒珍珠",
+   "description": "拾起时，获得一张[red]贪婪[/red]，获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "GoldVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DARKSTONE_PERIAPT",
+   "class_name": "DarkstonePeriapt",
+   "entry": "DARKSTONE_PERIAPT",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "黑石护符",
+   "description": "每当你获得一张[red]诅咒[/red]，就将你的最大生命值提升[blue]{MaxHp}[/blue]。",
+   "overrides": [
+    "AfterCardChangedPiles",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DATA_DISK",
+   "class_name": "DataDisk",
+   "entry": "DATA_DISK",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "数据磁盘",
+   "description": "在每场战斗开始时，获得[blue]{FocusPower}[/blue]点[gold]集中[/gold]。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DAUGHTER_OF_THE_WIND",
+   "class_name": "DaughterOfTheWind",
+   "entry": "DAUGHTER_OF_THE_WIND",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "风的女儿",
+   "description": "每当你打出一张攻击牌时，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterCardPlayed",
+    "BlockVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DELICATE_FROND",
+   "class_name": "DelicateFrond",
+   "entry": "DELICATE_FROND",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "娇嫩蕨草",
+   "description": "在每场战斗开始时，用随机[gold]药水[/gold]将你的空药水栏位填满。",
+   "overrides": [
+    "BeforeCombatStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DEMON_TONGUE",
+   "class_name": "DemonTongue",
+   "entry": "DEMON_TONGUE",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "恶魔之舌",
+   "description": "每回合第一次在回合内失去生命值时，回复等量的生命值。",
+   "overrides": [
+    "AfterDamageReceived",
+    "BeforeSideTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DEPRECATED_RELIC",
+   "class_name": "DeprecatedRelic",
+   "entry": "DEPRECATED_RELIC",
+   "rarity": "None",
+   "merchant_cost": 1,
+   "title": "弃用遗物",
+   "description": "这件遗物已经从游戏中被移除。它在这里仅做纪念意义。",
+   "overrides": [],
+   "property_overrides": [
+    "IsStackable",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "true",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DIAMOND_DIADEM",
+   "class_name": "DiamondDiadem",
+   "entry": "DIAMOND_DIADEM",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "钻石头冠",
+   "description": "战斗开始时获得[blue]{Block}[/blue]点[gold]格挡[/gold]。你的[gold]格挡[/gold]不会在你的[blue]第2[/blue]回合开始前被移除。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DINGY_RUG",
+   "class_name": "DingyRug",
+   "entry": "DINGY_RUG",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "肮脏地毯",
+   "description": "卡牌奖励现在会包括无色牌。",
+   "overrides": [
+    "ModifyCardRewardCreationOptions"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DISTINGUISHED_CAPE",
+   "class_name": "DistinguishedCape",
+   "entry": "DISTINGUISHED_CAPE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "卓越斗篷",
+   "description": "拾起时，将[blue]{Curses}[/blue]张随机[red]诅咒[/red]牌和[blue]{Cards}[/blue]张[gold]灵体[/gold]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DIVINE_DESTINY",
+   "class_name": "DivineDestiny",
+   "entry": "DIVINE_DESTINY",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "天命所归",
+   "description": "在每场战斗开始时，获得{Stars:starIcons()}。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "StarsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DIVINE_RIGHT",
+   "class_name": "DivineRight",
+   "entry": "DIVINE_RIGHT",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "天赋君权",
+   "description": "在每场战斗开始时，获得{Stars:starIcons()}。",
+   "overrides": [
+    "AfterRoomEntered",
+    "StarsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DOLLYS_MIRROR",
+   "class_name": "DollysMirror",
+   "entry": "DOLLYS_MIRROR",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "多利之镜",
+   "description": "拾起时，从你的[gold]牌组[/gold]中选择一张牌进行复制。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DOWSING_ROD",
+   "class_name": "DowsingRod",
+   "entry": "DOWSING_ROD",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "寻龙尺",
+   "description": "拾起时，将[blue]1[/blue]张[gold]探寻[/gold]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DRAGON_FRUIT",
+   "class_name": "DragonFruit",
+   "entry": "DRAGON_FRUIT",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "火龙果",
+   "description": "每当你获得[gold]金币[/gold]时，提升[blue]{MaxHp}[/blue]点你的最大生命值。",
+   "overrides": [
+    "AfterGoldGained",
+    "IsAllowed",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DREAM_CATCHER",
+   "class_name": "DreamCatcher",
+   "entry": "DREAM_CATCHER",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "捕梦网",
+   "description": "每当你[gold]休息[/gold]时，可以添加一张牌到你的[gold]牌组[/gold]。",
+   "overrides": [
+    "ModifyExtraRestSiteHealText",
+    "TryModifyRestSiteHealRewards"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DRIFTWOOD",
+   "class_name": "Driftwood",
+   "entry": "DRIFTWOOD",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "浮木",
+   "description": "你可以在每一个卡牌奖励中重掷一次。",
+   "overrides": [
+    "TryModifyRewardsLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.DUSTY_TOME",
+   "class_name": "DustyTome",
+   "entry": "DUSTY_TOME",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "尘封魔典",
+   "description": "拾起时，获得一张{AncientCard.StringValue:cond:[gold]{}+[/gold]|[gold]先古牌[/gold]}。",
+   "overrides": [
+    "AfterObtained",
+    "StringVar"
+   ],
+   "property_overrides": [
+    "ExtraHoverTips",
+    "Rarity"
+   ],
+   "saved_properties": [
+    "AncientCard"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ECTOPLASM",
+   "class_name": "Ectoplasm",
+   "entry": "ECTOPLASM",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "灵体外质",
+   "description": "你不能再获得任何[gold]金币[/gold]。在回合开始时获得{Energy:energyIcons()}",
+   "overrides": [
+    "AfterModifyingGoldGained",
+    "EnergyVar",
+    "ForEnergy",
+    "ModifyGoldGained",
+    "ModifyMaxEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ELECTRIC_SHRYMP",
+   "class_name": "ElectricShrymp",
+   "entry": "ELECTRIC_SHRYMP",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "放电异虾",
+   "description": "拾起时，选择一张技能牌为它[gold]附魔[/gold]：[purple]注能[/purple]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.EMBER_TEA",
+   "class_name": "EmberTea",
+   "entry": "EMBER_TEA",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "余烬茶",
+   "description": "在接下来的[blue]{Combats}[/blue]场战斗开始时，获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterRoomEntered",
+    "Max"
+   ],
+   "property_overrides": [
+    "IsUsedUp",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "CombatsLeft"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.EMOTION_CHIP",
+   "class_name": "EmotionChip",
+   "entry": "EMOTION_CHIP",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "情感芯片",
+   "description": "在每回合开始时，如果你在之前回合受到过伤害，则触发所有充能球的被动效果。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterDamageReceived",
+    "AfterPlayerTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.EMPTY_CAGE",
+   "class_name": "EmptyCage",
+   "entry": "EMPTY_CAGE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "空鸟笼",
+   "description": "拾起时，选择移除[gold]牌组[/gold]中的[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ETERNAL_FEATHER",
+   "class_name": "EternalFeather",
+   "entry": "ETERNAL_FEATHER",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "永恒羽毛",
+   "description": "你的[gold]牌组[/gold]中每有[blue]{Cards}[/blue]张牌，当你进入[gold]休息处[/gold]时就会回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_ANCHOR",
+   "class_name": "FakeAnchor",
+   "entry": "FAKE_ANCHOR",
+   "rarity": "Event",
+   "merchant_cost": 50,
+   "title": "锚？？？",
+   "description": "在每场战斗开始时，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "BeforeCombatStart",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "MerchantCost",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_BLOOD_VIAL",
+   "class_name": "FakeBloodVial",
+   "entry": "FAKE_BLOOD_VIAL",
+   "rarity": "Event",
+   "merchant_cost": 50,
+   "title": "小血瓶？？？",
+   "description": "在每场战斗开始时，回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterPlayerTurnStartLate",
+    "HealVar"
+   ],
+   "property_overrides": [
+    "MerchantCost",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_HAPPY_FLOWER",
+   "class_name": "FakeHappyFlower",
+   "entry": "FAKE_HAPPY_FLOWER",
+   "rarity": "Event",
+   "merchant_cost": 50,
+   "title": "开心小花？？？",
+   "description": "每[blue]{Turns}[/blue]个回合，获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterSideTurnStart",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "MerchantCost",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "TurnsSeen"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_LEES_WAFFLE",
+   "class_name": "FakeLeesWaffle",
+   "entry": "FAKE_LEES_WAFFLE",
+   "rarity": "Event",
+   "merchant_cost": 50,
+   "title": "李家华夫饼？？？",
+   "description": "拾起时，回复你[green]{Heal}%[/green]的生命值。",
+   "overrides": [
+    "AfterObtained",
+    "HealVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "MerchantCost",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_MANGO",
+   "class_name": "FakeMango",
+   "entry": "FAKE_MANGO",
+   "rarity": "Event",
+   "merchant_cost": 50,
+   "title": "芒果？？？",
+   "description": "拾起时，将你的最大生命值提升[blue]{MaxHp}[/blue]。",
+   "overrides": [
+    "AfterObtained",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "MerchantCost",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_MERCHANTS_RUG",
+   "class_name": "FakeMerchantsRug",
+   "entry": "FAKE_MERCHANTS_RUG",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "商人的地毯？？？",
+   "description": "低劣的仿制品。没有任何作用。",
+   "overrides": [],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_ORICHALCUM",
+   "class_name": "FakeOrichalcum",
+   "entry": "FAKE_ORICHALCUM",
+   "rarity": "Event",
+   "merchant_cost": 50,
+   "title": "奥利哈钢？？？",
+   "description": "如果你在回合结束时没有任何[gold]格挡[/gold]，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "BeforeSideTurnEnd",
+    "BeforeSideTurnEndVeryEarly",
+    "BeforeSideTurnStart",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "MerchantCost",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_SNECKO_EYE",
+   "class_name": "FakeSneckoEye",
+   "entry": "FAKE_SNECKO_EYE",
+   "rarity": "Event",
+   "merchant_cost": 50,
+   "title": "异蛇之眼？？？",
+   "description": "每场战斗开始时获得[red]混乱[/red]效果。",
+   "overrides": [
+    "AfterObtained",
+    "BeforeCombatStart"
+   ],
+   "property_overrides": [
+    "MerchantCost",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_STRIKE_DUMMY",
+   "class_name": "FakeStrikeDummy",
+   "entry": "FAKE_STRIKE_DUMMY",
+   "rarity": "Event",
+   "merchant_cost": 50,
+   "title": "打击木偶？？？",
+   "description": "名字中有“打击”的卡牌造成[blue]{ExtraDamage}[/blue]点额外伤害。",
+   "overrides": [
+    "DynamicVar",
+    "ModifyDamageAdditive"
+   ],
+   "property_overrides": [
+    "MerchantCost",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FAKE_VENERABLE_TEA_SET",
+   "class_name": "FakeVenerableTeaSet",
+   "entry": "FAKE_VENERABLE_TEA_SET",
+   "rarity": "Event",
+   "merchant_cost": 50,
+   "title": "古茶具套装？？？",
+   "description": "到达[gold]休息处[/gold]后的下一场战斗开始时额外获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterEnergyReset",
+    "AfterRoomEntered",
+    "EnergyVar",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "MerchantCost",
+    "Rarity"
+   ],
+   "saved_properties": [
+    "GainEnergyInNextCombat"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FENCING_MANUAL",
+   "class_name": "FencingManual",
+   "entry": "FENCING_MANUAL",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "击剑指南",
+   "description": "在每场战斗开始时，[gold]铸造[/gold][blue]{Forge}[/blue]。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "ForgeVar",
+    "FromForge"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FESTIVE_POPPER",
+   "class_name": "FestivePopper",
+   "entry": "FESTIVE_POPPER",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "节日拉炮",
+   "description": "在每场战斗开始时，对所有敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterPlayerTurnStart",
+    "DamageVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FIDDLE",
+   "class_name": "Fiddle",
+   "entry": "FIDDLE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "小提琴",
+   "description": "在每个回合开始时，额外抽[blue]{Cards}[/blue]张牌。你在回合进行中不再能抽任何牌。",
+   "overrides": [
+    "AfterPreventingDraw",
+    "CardsVar",
+    "ModifyHandDraw",
+    "ShouldDraw"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FISHING_ROD",
+   "class_name": "FishingRod",
+   "entry": "FISHING_ROD",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "钓鱼竿",
+   "description": "每[blue]{Combats}[/blue]场普通战斗，随机[gold]升级[/gold]你[gold]牌组[/gold]中的一张牌。",
+   "overrides": [
+    "AfterCombatEnd",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "CombatsSeen"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FORGOTTEN_SOUL",
+   "class_name": "ForgottenSoul",
+   "entry": "FORGOTTEN_SOUL",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "遗忘之魂",
+   "description": "每当你[gold]消耗[/gold]一张牌，随机对一名敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterCardExhausted",
+    "DamageVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FRAGRANT_MUSHROOM",
+   "class_name": "FragrantMushroom",
+   "entry": "FRAGRANT_MUSHROOM",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "芳香蘑菇",
+   "description": "拾起时，失去[blue]{HpLoss}[/blue]点生命，然后随机[gold]升级[/gold][blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FRESNEL_LENS",
+   "class_name": "FresnelLens",
+   "entry": "FRESNEL_LENS",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "菲涅耳透镜",
+   "description": "每当你将一张带有[gold]格挡[/gold]的牌加入你的[gold]牌组[/gold]时，为那张牌[gold]附魔[/gold]：[purple]灵巧[/purple][blue]{NimbleAmount}[/blue]",
+   "overrides": [
+    "DynamicVar",
+    "ModifyMerchantCardCreationResults",
+    "TryModifyCardBeingAddedToDeck",
+    "TryModifyCardRewardOptionsLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FROZEN_EGG",
+   "class_name": "FrozenEgg",
+   "entry": "FROZEN_EGG",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "冻结之蛋",
+   "description": "每当你获得能力牌时，将其[gold]升级[/gold]。",
+   "overrides": [
+    "IsAllowed",
+    "ModifyMerchantCardCreationResults",
+    "TryModifyCardBeingAddedToDeck",
+    "TryModifyCardRewardOptionsLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FUNERARY_MASK",
+   "class_name": "FuneraryMask",
+   "entry": "FUNERARY_MASK",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "葬礼面具",
+   "description": "在每场战斗开始时，将[blue]{Cards}[/blue]张[gold]灵魂[/gold]加入你的[gold]抽牌堆[/gold]。",
+   "overrides": [
+    "BeforeHandDraw",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.FUR_COAT",
+   "class_name": "FurCoat",
+   "entry": "FUR_COAT",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "皮草大衣",
+   "description": "拾起时，随机标记[blue]{Combats}[/blue]处战斗。这些战斗中的敌人将只有[blue]1[/blue]点生命。",
+   "overrides": [
+    "AfterCreatureAddedToCombat",
+    "AfterObtained",
+    "BeforeCombatStart",
+    "DynamicVar",
+    "ModifyGeneratedMapLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [
+    "FurCoatActIndex",
+    "FurCoatCoordCols",
+    "FurCoatCoordRows",
+    "FurCoatCoordsSet"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GALACTIC_DUST",
+   "class_name": "GalacticDust",
+   "entry": "GALACTIC_DUST",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "星系尘埃",
+   "description": "每消耗[blue]{Stars}[/blue]点{singleStarIcon}，就获得[blue]{Block}[/blue][gold]格挡[/gold]。",
+   "overrides": [
+    "AfterStarsSpent",
+    "Static"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "StarsSpent"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GAMBLING_CHIP",
+   "class_name": "GamblingChip",
+   "entry": "GAMBLING_CHIP",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "赌博筹码",
+   "description": "在每场战斗开始时，丢弃任意张牌，然后抽相同数量张牌。",
+   "overrides": [
+    "AfterPlayerTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GAME_PIECE",
+   "class_name": "GamePiece",
+   "entry": "GAME_PIECE",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "棋子",
+   "description": "每当你打出能力牌时，抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterCardPlayed",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "FlashSfx",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GHOST_SEED",
+   "class_name": "GhostSeed",
+   "entry": "GHOST_SEED",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "幽灵种子",
+   "description": "[gold]打击[/gold]和[gold]防御[/gold]获得[gold]虚无[/gold]。",
+   "overrides": [
+    "AfterCardEnteredCombat",
+    "AfterRoomEntered",
+    "FromKeyword"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GIRYA",
+   "class_name": "Girya",
+   "entry": "GIRYA",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "壶铃",
+   "description": "你现在能在[gold]休息处[/gold]获得[gold]力量[/gold]。（最多[blue]3[/blue]次）",
+   "overrides": [
+    "AfterRoomEntered",
+    "IsAllowed",
+    "TryModifyRestSiteOptions"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "TimesLifted"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GLASS_EYE",
+   "class_name": "GlassEye",
+   "entry": "GLASS_EYE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "玻璃眼珠",
+   "description": "拾起时，获得[blue]2[/blue]组[gold]普通[/gold]、[blue]2[/blue]组[gold]罕见[/gold]、和[blue]1[/blue]组[gold]稀有[/gold]卡牌奖励。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GLITTER",
+   "class_name": "Glitter",
+   "entry": "GLITTER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "亮片",
+   "description": "为之后的所有卡牌奖励[gold]附魔[/gold]：[purple]华彩[/purple]。",
+   "overrides": [
+    "TryModifyCardRewardOptionsLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GNARLED_HAMMER",
+   "class_name": "GnarledHammer",
+   "entry": "GNARLED_HAMMER",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "扭曲锤子",
+   "description": "拾起时，从你的[gold]牌组[/gold]中选择至多[blue]{Cards}[/blue]张攻击牌，[gold]附魔[/gold]：[purple]锋利[/purple][blue]{SharpAmount:diff()}[/blue]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GOLDEN_COMPASS",
+   "class_name": "GoldenCompass",
+   "entry": "GOLDEN_COMPASS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "黄金罗盘",
+   "description": "拾起时，将第[blue]2[/blue][gold]阶段[/gold]的地图替换为一条特殊的直道。",
+   "overrides": [
+    "AfterObtained",
+    "ModifyGeneratedMap",
+    "ModifyUnknownMapPointRoomTypes"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [
+    "GoldenPathAct"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GOLDEN_PEARL",
+   "class_name": "GoldenPearl",
+   "entry": "GOLDEN_PEARL",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "金色珍珠",
+   "description": "拾起时，获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "GoldVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GOLD_PLATED_CABLES",
+   "class_name": "GoldPlatedCables",
+   "entry": "GOLD_PLATED_CABLES",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "镀金缆线",
+   "description": "你最右侧的充能球会额外触发一次被动效果。",
+   "overrides": [
+    "AfterModifyingOrbPassiveTriggerCount",
+    "ModifyOrbPassiveTriggerCounts"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GORGET",
+   "class_name": "Gorget",
+   "entry": "GORGET",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "护喉甲",
+   "description": "在每场战斗开始时，获得[blue]{PlatingPower}[/blue]层[gold]覆甲[/gold]。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.GREMLIN_HORN",
+   "class_name": "GremlinHorn",
+   "entry": "GREMLIN_HORN",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "地精之角",
+   "description": "每当有一名敌人死亡时，获得{Energy:energyIcons()}并抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterDeath",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.HAND_DRILL",
+   "class_name": "HandDrill",
+   "entry": "HAND_DRILL",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "手钻",
+   "description": "每当你突破敌人的[gold]格挡[/gold]时，给予其[blue]{VulnerablePower}[/blue]层[gold]易伤[/gold]。",
+   "overrides": [
+    "AfterBlockBroken"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.HAPPY_FLOWER",
+   "class_name": "HappyFlower",
+   "entry": "HAPPY_FLOWER",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "开心小花",
+   "description": "每[blue]{Turns}[/blue]个回合，获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterSideTurnStart",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "TurnsSeen"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.HEFTY_TABLET",
+   "class_name": "HeftyTablet",
+   "entry": "HEFTY_TABLET",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "沉重石板",
+   "description": "拾起时，从[blue]{Cards}[/blue]张稀有牌中选择[blue]1[/blue]张加入你的[gold]牌组[/gold]，同时将[blue]1[/blue]张[red]受伤[/red]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.HELICAL_DART",
+   "class_name": "HelicalDart",
+   "entry": "HELICAL_DART",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "螺线飞镖",
+   "description": "你每打出一张[gold]小刀[/gold]，就在本回合获得[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。",
+   "overrides": [
+    "AfterCardPlayed",
+    "Concat"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.HISTORY_COURSE",
+   "class_name": "HistoryCourse",
+   "entry": "HISTORY_COURSE",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "历史课",
+   "description": "在你的回合开始时，打出一张你上一回合最后打出的攻击牌的复制品。",
+   "overrides": [
+    "AfterAutoPrePlayPhaseEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.HORN_CLEAT",
+   "class_name": "HornCleat",
+   "entry": "HORN_CLEAT",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "船夹板",
+   "description": "在你的[blue]第二[/blue]回合开始时，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterBlockCleared",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ICE_CREAM",
+   "class_name": "IceCream",
+   "entry": "ICE_CREAM",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "冰淇淋",
+   "description": "多余的能量可以留到下一回合。",
+   "overrides": [
+    "ShouldPlayerResetEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.INFUSED_CORE",
+   "class_name": "InfusedCore",
+   "entry": "INFUSED_CORE",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "注能核心",
+   "description": "在每场战斗开始时，[gold]生成[/gold][blue]{Lightning}[/blue]个[gold]闪电[/gold]充能球。[gold]闪电[/gold]充能球额外造成[blue]{ExtraDamage}[/blue]点伤害。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "ModifyOrbValue"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.INTIMIDATING_HELMET",
+   "class_name": "IntimidatingHelmet",
+   "entry": "INTIMIDATING_HELMET",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "骇人头盔",
+   "description": "每当你打出一张耗能大于等于{Energy:energyIcons()}的牌，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "BeforeCardPlayed",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.IRON_CLUB",
+   "class_name": "IronClub",
+   "entry": "IRON_CLUB",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "铁棒",
+   "description": "你每打出[blue]{Cards}[/blue]张牌，就抽[blue]1[/blue]张牌。",
+   "overrides": [
+    "AfterCardPlayed",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "FlashSfx",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "CardsPlayed"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.IVORY_TILE",
+   "class_name": "IvoryTile",
+   "entry": "IVORY_TILE",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "象牙麻将牌",
+   "description": "每当你打出一张耗能大于等于{EnergyThreshold:energyIcons()}的牌时，获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterCardPlayed",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.JEWELED_MASK",
+   "class_name": "JeweledMask",
+   "entry": "JEWELED_MASK",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "宝石面具",
+   "description": "在每场战斗开始时，将一张随机能力牌从你的[gold]抽牌堆[/gold]放入你的[gold]手牌[/gold]，这张牌在本场战斗可以免费打出。",
+   "overrides": [
+    "BeforeHandDraw"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.JEWELRY_BOX",
+   "class_name": "JewelryBox",
+   "entry": "JEWELRY_BOX",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "珠宝盒",
+   "description": "拾起时，将[blue]1[/blue]张[gold]神化[/gold]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.JOSS_PAPER",
+   "class_name": "JossPaper",
+   "entry": "JOSS_PAPER",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "金纸",
+   "description": "你每[gold]消耗[/gold][blue]{ExhaustAmount}[/blue]张牌，就抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterCardExhausted",
+    "AfterCombatEnd",
+    "AfterSideTurnEnd",
+    "FromKeyword"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "FlashSfx",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.JUZU_BRACELET",
+   "class_name": "JuzuBracelet",
+   "entry": "JUZU_BRACELET",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "佛珠手链",
+   "description": "你在[gold]?[/gold]房间中不会再遭遇常规战斗。",
+   "overrides": [
+    "IsAllowed",
+    "ModifyUnknownMapPointRoomTypes"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.KALEIDOSCOPE",
+   "class_name": "Kaleidoscope",
+   "entry": "KALEIDOSCOPE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "万花筒",
+   "description": "拾起时，获得[blue]{Cards}[/blue]次来自其他角色的卡牌奖励。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar",
+    "IsAllowedAtNeow"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.KIFUDA",
+   "class_name": "Kifuda",
+   "entry": "KIFUDA",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "木札",
+   "description": "拾起时，从你的[gold]牌组[/gold]中选择至多[blue]{Cards}[/blue]张牌，[gold]附魔[/gold]：[purple]伶俐[/purple]。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.KUNAI",
+   "class_name": "Kunai",
+   "entry": "KUNAI",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "苦无",
+   "description": "你每在同一回合内打出[blue]{Cards}[/blue]张攻击牌，就获得[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "BeforeSideTurnStart"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.KUSARIGAMA",
+   "class_name": "Kusarigama",
+   "entry": "KUSARIGAMA",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "锁镰",
+   "description": "你每在同一回合内打出[blue]{Cards}[/blue]张攻击牌，就随机对一名敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "AfterSideTurnEnd",
+    "BeforeCombatStart"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LANTERN",
+   "class_name": "Lantern",
+   "entry": "LANTERN",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "灯笼",
+   "description": "在每场战斗的第一回合获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "EnergyVar",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LARGE_CAPSULE",
+   "class_name": "LargeCapsule",
+   "entry": "LARGE_CAPSULE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "巨大扭蛋",
+   "description": "拾起时，获得[blue]{Relics}[/blue]件随机[gold]遗物[/gold]。额外将一对[gold]打击[/gold]和[gold]防御[/gold]，加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "IntVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LASTING_CANDY",
+   "class_name": "LastingCandy",
+   "entry": "LASTING_CANDY",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "吃不完的糖",
+   "description": "每两场战斗，你的卡牌奖励就会额外包含一张能力牌。",
+   "overrides": [
+    "BeforeCombatRewardOffered",
+    "IsAllowed",
+    "TryModifyCardRewardOptions"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "CombatRewardsSeen"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LAVA_LAMP",
+   "class_name": "LavaLamp",
+   "entry": "LAVA_LAMP",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "熔岩灯",
+   "description": "在战斗结束时，如果你没有受到伤害，则[gold]升级[/gold]你的所有卡牌奖励。",
+   "overrides": [
+    "AfterDamageReceived",
+    "AfterRoomEntered",
+    "TryModifyCardRewardOptionsLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [
+    "TookDamageThisCombat"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LAVA_ROCK",
+   "class_name": "LavaRock",
+   "entry": "LAVA_ROCK",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "熔岩石",
+   "description": "第一阶段的Boss敌人额外掉落[blue]{Relics}[/blue]件[gold]遗物[/gold]。",
+   "overrides": [
+    "DynamicVar",
+    "TryModifyRewards"
+   ],
+   "property_overrides": [
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "HasTriggered"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LEAD_PAPERWEIGHT",
+   "class_name": "LeadPaperweight",
+   "entry": "LEAD_PAPERWEIGHT",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "铅制镇纸",
+   "description": "拾起时，从[blue]2[/blue]张无色牌中选择[blue]1张[/blue]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LEAFY_POULTICE",
+   "class_name": "LeafyPoultice",
+   "entry": "LEAFY_POULTICE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "树叶药膏",
+   "description": "拾起时，[gold]变化[/gold]你的[blue]1[/blue]张[gold]打击[/gold]和[blue]1[/blue]张[gold]防御[/gold]，然后失去[blue]{MaxHp}[/blue]点最大生命。",
+   "overrides": [
+    "AfterObtained",
+    "MaxHpVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LEES_WAFFLE",
+   "class_name": "LeesWaffle",
+   "entry": "LEES_WAFFLE",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "李家华夫饼",
+   "description": "拾起时，将你的最大生命值提升[blue]{MaxHp}[/blue]点，并回复所有生命。",
+   "overrides": [
+    "AfterObtained",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LETTER_OPENER",
+   "class_name": "LetterOpener",
+   "entry": "LETTER_OPENER",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "开信刀",
+   "description": "你每在同一回合内打出[blue]{Cards}[/blue]张技能牌，就对所有敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "AfterSideTurnStart",
+    "BeforeCombatStart"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LIZARD_TAIL",
+   "class_name": "LizardTail",
+   "entry": "LIZARD_TAIL",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "蜥蜴尾巴",
+   "description": "当你的生命值将要降低至[blue]0[/blue]或以下时，回复到最大生命值的[green]{Heal}%[/green]（仅能起效一次）。",
+   "overrides": [
+    "AfterPreventingDeath",
+    "HealVar",
+    "ShouldDieLate"
+   ],
+   "property_overrides": [
+    "IsUsedUp",
+    "Rarity"
+   ],
+   "saved_properties": [
+    "WasUsed"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LOOMING_FRUIT",
+   "class_name": "LoomingFruit",
+   "entry": "LOOMING_FRUIT",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "布质果实",
+   "description": "拾起时，将你的最大生命值提升[blue]{MaxHp}[/blue]。",
+   "overrides": [
+    "AfterObtained",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "IconBaseName",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LORDS_PARASOL",
+   "class_name": "LordsParasol",
+   "entry": "LORDS_PARASOL",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "领主阳伞",
+   "description": "当你遇见[gold]商人[/gold]时，立刻获得他所出售的[red]所有[/red]物品。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LOST_COFFER",
+   "class_name": "LostCoffer",
+   "entry": "LOST_COFFER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "失物盒",
+   "description": "拾起时，获得[blue]1[/blue]次卡牌奖励和[blue]1[/blue]瓶随机药水。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LOST_WISP",
+   "class_name": "LostWisp",
+   "entry": "LOST_WISP",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "迷失鬼火",
+   "description": "你每打出一张能力牌，就对所有敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterCardPlayed",
+    "DamageVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LUCKY_FYSH",
+   "class_name": "LuckyFysh",
+   "entry": "LUCKY_FYSH",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "招财异鱼",
+   "description": "每当你将一张卡牌加入你的[gold]牌组[/gold]时，获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+   "overrides": [
+    "AfterCardChangedPiles",
+    "GoldVar",
+    "IsAllowed"
+   ],
+   "property_overrides": [
+    "IsAllowedInShops",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "false",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.LUNAR_PASTRY",
+   "class_name": "LunarPastry",
+   "entry": "LUNAR_PASTRY",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "月亮糕点",
+   "description": "在你的回合结束时，获得{Stars:starIcons()}。",
+   "overrides": [
+    "AfterSideTurnEnd",
+    "StarsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MANGO",
+   "class_name": "Mango",
+   "entry": "MANGO",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "芒果",
+   "description": "拾起时，将你的最大生命值提升[blue]{MaxHp}[/blue]。",
+   "overrides": [
+    "AfterObtained",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MASSIVE_SCROLL",
+   "class_name": "MassiveScroll",
+   "entry": "MASSIVE_SCROLL",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "巨大卷轴",
+   "description": "拾起时，从[blue]3[/blue]张[gold]多人游戏牌[/gold]中选择[blue]1[/blue]张加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "IsAllowed"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MAW_BANK",
+   "class_name": "MawBank",
+   "entry": "MAW_BANK",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "巨口储蓄罐",
+   "description": "每攀爬一层楼层，就获得[blue]{Gold}[/blue][gold]金币[/gold]。一旦在商店中花费[gold]金币[/gold]就会使其失效。",
+   "overrides": [
+    "AfterItemPurchased",
+    "AfterRoomEntered",
+    "GoldVar"
+   ],
+   "property_overrides": [
+    "IsUsedUp",
+    "Rarity",
+    "ShouldFlashOnPlayer"
+   ],
+   "saved_properties": [
+    "HasItemBeenBought"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MEAL_TICKET",
+   "class_name": "MealTicket",
+   "entry": "MEAL_TICKET",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "餐券",
+   "description": "每当你进入商店房间时，回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterRoomEntered",
+    "HealVar",
+    "IsAllowed"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MEAT_CLEAVER",
+   "class_name": "MeatCleaver",
+   "entry": "MEAT_CLEAVER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "切肉刀",
+   "description": "你可以在休息处进行[gold]烹饪[/gold]。",
+   "overrides": [
+    "Static",
+    "TryModifyRestSiteOptions"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MEAT_ON_THE_BONE",
+   "class_name": "MeatOnTheBone",
+   "entry": "MEAT_ON_THE_BONE",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "带骨肉",
+   "description": "如果你在战斗结束时生命值等于或低于[blue]{HpThreshold}%[/blue]，回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterCombatVictoryEarly",
+    "AfterCurrentHpChanged",
+    "BeforeCombatStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MEMBERSHIP_CARD",
+   "class_name": "MembershipCard",
+   "entry": "MEMBERSHIP_CARD",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "会员卡",
+   "description": "所有商品打折[blue]{Discount}%[/blue]！",
+   "overrides": [
+    "DynamicVar",
+    "ModifyMerchantPrice"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MERCURY_HOURGLASS",
+   "class_name": "MercuryHourglass",
+   "entry": "MERCURY_HOURGLASS",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "水银沙漏",
+   "description": "在你的回合开始时，对所有敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterPlayerTurnStart",
+    "DamageVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.METRONOME",
+   "class_name": "Metronome",
+   "entry": "METRONOME",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "节拍器",
+   "description": "每场战斗中你首次[gold]生成[/gold][blue]{OrbCount}[/blue]个[gold]充能球[/gold]时，对所有敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterOrbChanneled",
+    "AfterRoomEntered",
+    "Min"
+   ],
+   "property_overrides": [
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MINIATURE_CANNON",
+   "class_name": "MiniatureCannon",
+   "entry": "MINIATURE_CANNON",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "微型大炮",
+   "description": "[gold]升级[/gold]的攻击牌额外造成[blue]{ExtraDamage}[/blue]点伤害。",
+   "overrides": [
+    "DynamicVar",
+    "ModifyDamageAdditive"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MINIATURE_TENT",
+   "class_name": "MiniatureTent",
+   "entry": "MINIATURE_TENT",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "微型帐篷",
+   "description": "你可以在[gold]休息处[/gold]选择任意数量的选项。",
+   "overrides": [
+    "ShouldDisableRemainingRestSiteOptions"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MINI_REGENT",
+   "class_name": "MiniRegent",
+   "entry": "MINI_REGENT",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "迷你储君",
+   "description": "每回合你第一次花费{singleStarIcon}时，获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterStarsSpent",
+    "BeforeSideTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MOLTEN_EGG",
+   "class_name": "MoltenEgg",
+   "entry": "MOLTEN_EGG",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "熔火之蛋",
+   "description": "每当你获得[gold]攻击牌[/gold]时，将其[gold]升级[/gold]。",
+   "overrides": [
+    "IsAllowed",
+    "ModifyMerchantCardCreationResults",
+    "TryModifyCardBeingAddedToDeck",
+    "TryModifyCardRewardOptionsLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MR_STRUGGLES",
+   "class_name": "MrStruggles",
+   "entry": "MR_STRUGGLES",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "抱抱先生",
+   "description": "在你的回合开始时，对所有敌人造成等量于当前回合数的伤害。",
+   "overrides": [
+    "AfterPlayerTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MUMMIFIED_HAND",
+   "class_name": "MummifiedHand",
+   "entry": "MUMMIFIED_HAND",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "干瘪之手",
+   "description": "你每打出一张能力牌，[gold]手牌[/gold]中就有一张随机牌在这个回合可以免费打出。",
+   "overrides": [
+    "AfterCardPlayed"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MUSIC_BOX",
+   "class_name": "MusicBox",
+   "entry": "MUSIC_BOX",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "音乐盒",
+   "description": "将你每回合打出的第一张攻击牌的一张[gold]虚无[/gold]复制品加入你的手牌。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "BeforeCardPlayed",
+    "BeforeSideTurnStart",
+    "FromKeyword"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.MYSTIC_LIGHTER",
+   "class_name": "MysticLighter",
+   "entry": "MYSTIC_LIGHTER",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "神秘打火机",
+   "description": "有[gold]附魔[/gold]的攻击牌额外造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "DamageVar",
+    "ModifyDamageAdditive"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.NEOWS_BONES",
+   "class_name": "NeowsBones",
+   "entry": "NEOWS_BONES",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "涅奥骨骰",
+   "description": "拾起时，获得[blue]{Relics}[/blue]件随机[gold]涅奥{Relics:plural:遗物|遗物}[/gold]。将[blue]{Curses}[/blue]张随机[red]{Curses:plural:诅咒|诅咒}[/red]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.NEOWS_SACRIFICE",
+   "class_name": "NeowsSacrifice",
+   "entry": "NEOWS_SACRIFICE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "涅奥的牺牲",
+   "description": "拾起时，获得[blue]1[/blue]瓶[gold]龙涎香[/gold]，并将[blue]1[/blue]张[red]愧疚[/red]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "ExtraHoverTips",
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.NEOWS_TALISMAN",
+   "class_name": "NeowsTalisman",
+   "entry": "NEOWS_TALISMAN",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "涅奥的护符",
+   "description": "拾起时，[gold]升级[/gold]你的[blue]1[/blue]张[gold]打击[/gold]和[blue]1[/blue]张[gold]防御[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.NEOWS_TORMENT",
+   "class_name": "NeowsTorment",
+   "entry": "NEOWS_TORMENT",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "涅奥的苦痛",
+   "description": "拾起时，将[blue]1[/blue]张[gold]涅奥之怒[/gold]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.NEW_LEAF",
+   "class_name": "NewLeaf",
+   "entry": "NEW_LEAF",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "新叶",
+   "description": "拾起时，[gold]变化[/gold][blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.NINJA_SCROLL",
+   "class_name": "NinjaScroll",
+   "entry": "NINJA_SCROLL",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "忍术卷轴",
+   "description": "每场战斗开始时，将[blue]{Shivs}[/blue]张[gold]小刀[/gold]加入你的[gold]手牌[/gold]。",
+   "overrides": [
+    "BeforeHandDraw",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.NUNCHAKU",
+   "class_name": "Nunchaku",
+   "entry": "NUNCHAKU",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "双截棍",
+   "description": "你每打出[blue]{Cards}[/blue]张攻击牌，获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterCardPlayed",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "AttacksPlayed"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.NUTRITIOUS_OYSTER",
+   "class_name": "NutritiousOyster",
+   "entry": "NUTRITIOUS_OYSTER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "营养牡蛎",
+   "description": "拾起时，将你的最大生命值提升[blue]{MaxHp}[/blue]。",
+   "overrides": [
+    "AfterObtained",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.NUTRITIOUS_SOUP",
+   "class_name": "NutritiousSoup",
+   "entry": "NUTRITIOUS_SOUP",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "营养汤",
+   "description": "拾起时，为你[gold]牌组[/gold]中的所有“[gold]打击[/gold]”[gold]附魔[/gold]：[purple]特兹卡塔拉的余烬[/purple]",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ODDLY_SMOOTH_STONE",
+   "class_name": "OddlySmoothStone",
+   "entry": "ODDLY_SMOOTH_STONE",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "意外光滑的石头",
+   "description": "在每场战斗开始时，获得[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.OLD_COIN",
+   "class_name": "OldCoin",
+   "entry": "OLD_COIN",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "古钱币",
+   "description": "拾起时，获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "GoldVar",
+    "IsAllowed"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "IsAllowedInShops",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "false",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ORANGE_DOUGH",
+   "class_name": "OrangeDough",
+   "entry": "ORANGE_DOUGH",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "橙色团块",
+   "description": "在每场战斗开始时，将[blue]{Cards}[/blue]张随机无色牌加入你的[gold]手牌[/gold]。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ORICHALCUM",
+   "class_name": "Orichalcum",
+   "entry": "ORICHALCUM",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "奥利哈钢",
+   "description": "如果你在回合结束时没有任何[gold]格挡[/gold]，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "BeforeSideTurnEnd",
+    "BeforeSideTurnEndVeryEarly",
+    "BeforeSideTurnStart",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ORNAMENTAL_FAN",
+   "class_name": "OrnamentalFan",
+   "entry": "ORNAMENTAL_FAN",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "精致折扇",
+   "description": "你每在同一回合内打出[blue]{Cards}[/blue]张攻击牌，就获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "BeforeSideTurnStart",
+    "Static"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ORRERY",
+   "class_name": "Orrery",
+   "entry": "ORRERY",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "星系仪",
+   "description": "拾起时，获得[blue]{Cards}[/blue]次卡牌奖励",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_BLOOD",
+   "class_name": "PaelsBlood",
+   "entry": "PAELS_BLOOD",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔之血",
+   "description": "在你的回合开始时，额外抽[blue]{Cards}[/blue]张牌",
+   "overrides": [
+    "CardsVar",
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_CLAW",
+   "class_name": "PaelsClaw",
+   "entry": "PAELS_CLAW",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔之爪",
+   "description": "拾起时，为所有的“[gold]防御[/gold]”[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_EYE",
+   "class_name": "PaelsEye",
+   "entry": "PAELS_EYE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔之眼",
+   "description": "你在每场战斗中第一次没有打出任何牌就结束回合时，[gold]消耗[/gold]所有[gold]手牌[/gold]然后进行一个额外回合。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterObtained",
+    "AfterSideTurnStart",
+    "AfterTakingExtraTurn",
+    "BeforeCardPlayed",
+    "BeforeSideTurnEndEarly",
+    "FromKeyword",
+    "ShouldTakeExtraTurn"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_FLESH",
+   "class_name": "PaelsFlesh",
+   "entry": "PAELS_FLESH",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔之肉",
+   "description": "从你的第[blue]3[/blue]回合开始，在回合开始时额外获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterSideTurnStart",
+    "BeforeCombatStart",
+    "BeforeSideTurnStart",
+    "EnergyVar",
+    "ForEnergy",
+    "ModifyMaxEnergy"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_GROWTH",
+   "class_name": "PaelsGrowth",
+   "entry": "PAELS_GROWTH",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔的增生组织",
+   "description": "拾起时，从[gold]牌组[/gold]中选择一张牌，为其[gold]附魔[/gold]：[purple]{EnchantmentName}[/purple]。",
+   "overrides": [
+    "AfterObtained",
+    "StringVar",
+    "TryModifyRestSiteOptions"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_HORN",
+   "class_name": "PaelsHorn",
+   "entry": "PAELS_HORN",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔之角",
+   "description": "拾起时，将[blue]2[/blue]张[gold]放松[/gold]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_LEGION",
+   "class_name": "PaelsLegion",
+   "entry": "PAELS_LEGION",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔的士兵",
+   "description": "将你从一张卡牌中获得的[gold]格挡[/gold]翻倍，然后此遗物会休眠[blue]{Turns}[/blue]回合。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "AfterModifyingBlockAmount",
+    "AfterObtained",
+    "AfterSideTurnStart",
+    "BeforeCombatStart",
+    "DynamicVar",
+    "ModifyBlockMultiplicative",
+    "Static"
+   ],
+   "property_overrides": [
+    "AddsPet",
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "Skin"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "true",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_TEARS",
+   "class_name": "PaelsTears",
+   "entry": "PAELS_TEARS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔之泪",
+   "description": "如果你在拥有未花费的{energyPrefix:energyIcons(1)}情况下结束回合，则下个回合额外获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterSideTurnStart",
+    "BeforeSideTurnEnd",
+    "EnergyVar",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_TOOTH",
+   "class_name": "PaelsTooth",
+   "entry": "PAELS_TOOTH",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔之牙",
+   "description": "拾起时，从你的[gold]牌组[/gold]中选择[blue]{Cards}[/blue]张牌移除。在每场战斗结束时，将其中随机[blue]1[/blue]张牌[gold]升级[/gold]然后返还。{CardTitles.StringValue:cond:\n\n被吞噬的牌：\n{}|}",
+   "overrides": [
+    "AfterCloned",
+    "AfterCombatEnd",
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "HasUponPickupEffect",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "SerializableCards"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAELS_WING",
+   "class_name": "PaelsWing",
+   "entry": "PAELS_WING",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "佩尔之翼",
+   "description": "你可以将你的卡牌奖励献祭给佩尔。每献祭[blue]{Sacrifices}[/blue]次，就能获得一件[gold]遗物[/gold]。",
+   "overrides": [
+    "DynamicVar",
+    "TryModifyCardRewardAlternatives"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "RewardsSacrificed"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PANDORAS_BOX",
+   "class_name": "PandorasBox",
+   "entry": "PANDORAS_BOX",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "潘多拉魔盒",
+   "description": "[gold]变化[/gold]所有“[gold]打击[/gold]”和“[gold]防御[/gold]”。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PANTOGRAPH",
+   "class_name": "Pantograph",
+   "entry": "PANTOGRAPH",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "缩放仪",
+   "description": "在[gold]Boss[/gold]战开始时，回复[green]{Heal}[/green]点生命值。",
+   "overrides": [
+    "AfterRoomEntered",
+    "BeforeCombatStart",
+    "HealVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAPER_KRANE",
+   "class_name": "PaperKrane",
+   "entry": "PAPER_KRANE",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "纸鹤",
+   "description": "有[gold]虚弱[/gold]状态的敌人造成的伤害降低[blue]40%[/blue]而非[blue]25%[/blue]。",
+   "overrides": [],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PAPER_PHROG",
+   "class_name": "PaperPhrog",
+   "entry": "PAPER_PHROG",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "纸蛙",
+   "description": "有[gold]易伤[/gold]状态的敌人受到的伤害增加[blue]75%[/blue]而非[blue]50%[/blue]。",
+   "overrides": [],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PARRYING_SHIELD",
+   "class_name": "ParryingShield",
+   "entry": "PARRYING_SHIELD",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "招架盾",
+   "description": "如果你在回合结束时拥有至少[blue]{Block}[/blue]点[gold]格挡[/gold]，则对随机敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterSideTurnEnd"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PEAR",
+   "class_name": "Pear",
+   "entry": "PEAR",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "梨子",
+   "description": "拾起时，将你的最大生命值提升[blue]{MaxHp}[/blue]。",
+   "overrides": [
+    "AfterObtained",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PENDULUM",
+   "class_name": "Pendulum",
+   "entry": "PENDULUM",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "摆动球",
+   "description": "每[blue]{Turns}[/blue]个回合，抽[blue]{Cards}[/blue]张牌",
+   "overrides": [
+    "AfterCombatEnd",
+    "BeforeHandDraw",
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "FlashSfx",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "TurnsSeen"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PEN_NIB",
+   "class_name": "PenNib",
+   "entry": "PEN_NIB",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "钢笔尖",
+   "description": "你每打出的第[blue]10[/blue]张攻击牌将会造成双倍伤害。",
+   "overrides": [
+    "AfterCardPlayed",
+    "BeforeCardPlayed",
+    "ModifyDamageMultiplicative"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "AttacksPlayed"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PERMAFROST",
+   "class_name": "Permafrost",
+   "entry": "PERMAFROST",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "永冻冰晶",
+   "description": "当你在战斗中第一次打出能力牌时，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterRoomEntered",
+    "BlockVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PETRIFIED_TOAD",
+   "class_name": "PetrifiedToad",
+   "entry": "PETRIFIED_TOAD",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "石化蟾蜍",
+   "description": "在每场战斗开始时，获得一瓶[gold]药水形状的石头[/gold]",
+   "overrides": [
+    "BeforeCombatStartLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PHIAL_HOLSTER",
+   "class_name": "PhialHolster",
+   "entry": "PHIAL_HOLSTER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "药瓶皮套",
+   "description": "拾起时，获得[blue]{PotionSlots}[/blue]个药水栏位并获得[blue]{Potions}[/blue]瓶随机[gold]药水[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PHILOSOPHERS_STONE",
+   "class_name": "PhilosophersStone",
+   "entry": "PHILOSOPHERS_STONE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "贤者之石",
+   "description": "在每回合开始时获得{Energy:energyIcons()}。所有敌人初始获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterCreatureAddedToCombat",
+    "AfterRoomEntered",
+    "ModifyMaxEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PHYLACTERY_UNBOUND",
+   "class_name": "PhylacteryUnbound",
+   "entry": "PHYLACTERY_UNBOUND",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "无界命匣",
+   "description": "在每场战斗开始时，[gold]召唤[/gold][blue]{StartOfCombat}[/blue]。在你的回合开始时，[gold]召唤[/gold][blue]{StartOfTurn}[/blue]。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "BeforeCombatStart",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity",
+    "SpawnsPets"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "true"
+  },
+  {
+   "id": "RELIC.PLANISPHERE",
+   "class_name": "Planisphere",
+   "entry": "PLANISPHERE",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "活动星图",
+   "description": "每当你进入[gold]？[/gold]房间的时候，回复[green]{Heal}[/green]点生命。",
+   "overrides": [
+    "AfterRoomEntered",
+    "HealVar",
+    "IsAllowed"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.POCKETWATCH",
+   "class_name": "Pocketwatch",
+   "entry": "POCKETWATCH",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "怀表",
+   "description": "当你在本回合打出的牌少于等于[blue]{CardThreshold}[/blue]张时，则在你的下个回合开始时额外抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "AfterModifyingHandDraw",
+    "AfterSideTurnStart",
+    "BeforeSideTurnStart",
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.POLLINOUS_CORE",
+   "class_name": "PollinousCore",
+   "entry": "POLLINOUS_CORE",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "花粉核心",
+   "description": "每[blue]{Turns}[/blue]个回合，额外抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterModifyingHandDraw",
+    "BeforeHandDraw",
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "TurnsSeen"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.POMANDER",
+   "class_name": "Pomander",
+   "entry": "POMANDER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "橙型香盒",
+   "description": "拾起时，[gold]升级[/gold]一张牌。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.POTION_BELT",
+   "class_name": "PotionBelt",
+   "entry": "POTION_BELT",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "药水腰带",
+   "description": "拾起时，获得[blue]{PotionSlots}[/blue]个药水栏位。",
+   "overrides": [
+    "AfterObtained",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.POWER_CELL",
+   "class_name": "PowerCell",
+   "entry": "POWER_CELL",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "能量电池",
+   "description": "在每场战斗开始时，将[blue]{Cards}[/blue]张耗能为0的卡牌从你的[gold]抽牌堆[/gold]放入你的[gold]手牌[/gold]。",
+   "overrides": [
+    "BeforeSideTurnStart",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PRAYER_WHEEL",
+   "class_name": "PrayerWheel",
+   "entry": "PRAYER_WHEEL",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "转经轮",
+   "description": "普通敌人额外掉落一次卡牌奖励。",
+   "overrides": [
+    "TryModifyRewards"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PRECARIOUS_SHEARS",
+   "class_name": "PrecariousShears",
+   "entry": "PRECARIOUS_SHEARS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "松动羊毛剪",
+   "description": "拾起时，从你的[gold]牌组[/gold]中移除[blue]{Cards}[/blue]张牌并失去[blue]{Damage}[/blue]点生命。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PRECISE_SCISSORS",
+   "class_name": "PreciseScissors",
+   "entry": "PRECISE_SCISSORS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "精准剪刀",
+   "description": "拾起时，从你的[gold]牌组[/gold]中移除[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PRESERVED_FOG",
+   "class_name": "PreservedFog",
+   "entry": "PRESERVED_FOG",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "腌制活雾",
+   "description": "拾起时，从你的[gold]牌组[/gold]中移除[blue]{Cards}[/blue]张牌。将一张[red]愚行[/red]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PRISMATIC_GEM",
+   "class_name": "PrismaticGem",
+   "entry": "PRISMATIC_GEM",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "棱彩宝石",
+   "description": "在每个回合开始时获得{Energy:energyIcons()}。卡牌奖励现在会包含其他颜色的卡牌。",
+   "overrides": [
+    "EnergyVar",
+    "ForEnergy",
+    "ModifyCardRewardCreationOptions",
+    "ModifyMaxEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PUMPKIN_CANDLE",
+   "class_name": "PumpkinCandle",
+   "entry": "PUMPKIN_CANDLE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "南瓜蜡烛",
+   "description": "在每个回合开始时获得{Energy:energyIcons()}。这件遗物会在[blue]{CombatCount}[/blue]场战斗后熄灭。可以在[gold]休息处[/gold]为其[gold]添火[/gold]。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterObtained",
+    "ForEnergy",
+    "ModifyMaxEnergy",
+    "TryModifyRestSiteOptions"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "KindleCount"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.PUNCH_DAGGER",
+   "class_name": "PunchDagger",
+   "entry": "PUNCH_DAGGER",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "拳刃",
+   "description": "拾起时，选择一张攻击牌为它[gold]附魔[/gold]：[purple]动量[/purple][blue]{Momentum}[/blue]。",
+   "overrides": [
+    "AfterObtained",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RADIANT_PEARL",
+   "class_name": "RadiantPearl",
+   "entry": "RADIANT_PEARL",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "发光珍珠",
+   "description": "在每场战斗开始时，将[blue]{Cards}[/blue]张[gold]冷光[/gold]加入你的[gold]手牌[/gold]。",
+   "overrides": [
+    "BeforeHandDraw",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "ExtraHoverTips",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RAINBOW_RING",
+   "class_name": "RainbowRing",
+   "entry": "RAINBOW_RING",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "彩虹戒指",
+   "description": "每回合，你第一次打出攻击牌、技能牌和能力牌各一张时，获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]和[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "BeforeSideTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RAZOR_TOOTH",
+   "class_name": "RazorTooth",
+   "entry": "RAZOR_TOOTH",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "剃刀牙",
+   "description": "你打出攻击牌和技能牌时，将其在本场战斗内[gold]升级[/gold]。",
+   "overrides": [
+    "AfterCardPlayed"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RED_MASK",
+   "class_name": "RedMask",
+   "entry": "RED_MASK",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "红面具",
+   "description": "在每场战斗开始时，给于所有敌人[blue]{WeakPower}[/blue]层[gold]虚弱[/gold]。",
+   "overrides": [
+    "BeforeSideTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RED_SKULL",
+   "class_name": "RedSkull",
+   "entry": "RED_SKULL",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "红头骨",
+   "description": "当你的生命值低于或等于[blue]{HpThreshold}%[/blue]时，你额外获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterCurrentHpChanged",
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.REGALITE",
+   "class_name": "Regalite",
+   "entry": "REGALITE",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "君王矿石",
+   "description": "每回合你第一次生成一张牌时，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterCardGeneratedForCombat",
+    "AfterCombatEnd",
+    "BeforeSideTurnStart",
+    "BlockVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.REGAL_PILLOW",
+   "class_name": "RegalPillow",
+   "entry": "REGAL_PILLOW",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "皇家枕头",
+   "description": "在[gold]休息[/gold]时，额外回复[blue]{Heal}[/blue]点生命。",
+   "overrides": [
+    "AfterRestSiteHeal",
+    "AfterRoomEntered",
+    "HealVar",
+    "ModifyExtraRestSiteHealText",
+    "ModifyRestSiteHealAmount"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.REPTILE_TRINKET",
+   "class_name": "ReptileTrinket",
+   "entry": "REPTILE_TRINKET",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "爬行动物饰品",
+   "description": "当你使用药水时，在本回合获得[blue]{StrengthPower}[/blue][gold]力量[/gold]。",
+   "overrides": [
+    "AfterPotionUsed"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RINGING_TRIANGLE",
+   "class_name": "RingingTriangle",
+   "entry": "RINGING_TRIANGLE",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "三角铃鼓",
+   "description": "在每场战斗的第一回合[gold]保留[/gold]你的[gold]手牌[/gold]。",
+   "overrides": [
+    "FromKeyword",
+    "ShouldFlush"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RING_OF_THE_DRAKE",
+   "class_name": "RingOfTheDrake",
+   "entry": "RING_OF_THE_DRAKE",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "长蛇戒指",
+   "description": "在战斗开始时的前[blue]{Turns}[/blue]个回合，你额外抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RING_OF_THE_SNAKE",
+   "class_name": "RingOfTheSnake",
+   "entry": "RING_OF_THE_SNAKE",
+   "rarity": "Starter",
+   "merchant_cost": 999999999,
+   "title": "蛇之戒指",
+   "description": "在每场战斗开始时，额外抽[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "CardsVar",
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RIPPLE_BASIN",
+   "class_name": "RippleBasin",
+   "entry": "RIPPLE_BASIN",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "波纹水盆",
+   "description": "如果你在本回合中没有打出过攻击牌，则获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "BeforeSideTurnEnd",
+    "BeforeSideTurnStart",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ROYAL_POISON",
+   "class_name": "RoyalPoison",
+   "entry": "ROYAL_POISON",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "王室猛毒",
+   "description": "在每场战斗开始时，失去[blue]{Damage}[/blue]点生命。",
+   "overrides": [
+    "AfterPlayerTurnStart",
+    "DamageVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.ROYAL_STAMP",
+   "class_name": "RoyalStamp",
+   "entry": "ROYAL_STAMP",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "王室印章",
+   "description": "拾起时，从[gold]牌组[/gold]中选择一张攻击牌或技能牌，为它[gold]附魔[/gold]：[purple]{Enchantment}[/purple]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RUINED_HELMET",
+   "class_name": "RuinedHelmet",
+   "entry": "RUINED_HELMET",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "损毁头盔",
+   "description": "你在每场战斗中第一次获得的[gold]力量[/gold]值翻倍。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterModifyingPowerAmountReceived",
+    "TryModifyPowerAmountReceived"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RUNIC_CAPACITOR",
+   "class_name": "RunicCapacitor",
+   "entry": "RUNIC_CAPACITOR",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "符文电容器",
+   "description": "每场战斗开始时，获得[blue]{Repeat}[/blue]个额外[gold]充能球栏位[/gold]。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "RepeatVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.RUNIC_PYRAMID",
+   "class_name": "RunicPyramid",
+   "entry": "RUNIC_PYRAMID",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "符文金字塔",
+   "description": "你在回合结束时不再自动丢弃所有[gold]手牌[/gold]。",
+   "overrides": [
+    "ShouldFlush"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SAI",
+   "class_name": "Sai",
+   "entry": "SAI",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "钗",
+   "description": "在你的回合开始时，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "BlockVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SAND_CASTLE",
+   "class_name": "SandCastle",
+   "entry": "SAND_CASTLE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "沙堡",
+   "description": "拾起时，随机[gold]升级[/gold][blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SCREAMING_FLAGON",
+   "class_name": "ScreamingFlagon",
+   "entry": "SCREAMING_FLAGON",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "尖叫酒壶",
+   "description": "如果你在回合结束时没有任何[gold]手牌[/gold]，则对所有敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "BeforeSideTurnEnd",
+    "DamageVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SCROLL_BOXES",
+   "class_name": "ScrollBoxes",
+   "entry": "SCROLL_BOXES",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "卷轴箱",
+   "description": "拾起时，从[blue]2[/blue]个卡牌包中选择[blue]1[/blue]包加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "IsAllowedAtNeow"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SEA_GLASS",
+   "class_name": "SeaGlass",
+   "entry": "SEA_GLASS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "海玻璃",
+   "description": "查看[blue]{Cards}[/blue]张来自{Character.StringValue:cond:[gold]{}[/gold]|其他角色}的牌。从中选择任意数量的卡牌加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity",
+    "Title"
+   ],
+   "saved_properties": [
+    "CharacterId"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SEAL_OF_GOLD",
+   "class_name": "SealOfGold",
+   "entry": "SEAL_OF_GOLD",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "黄金印",
+   "description": "在你的回合开始时，花费[blue]{Gold}[/blue][gold]金币[/gold]来获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SELF_FORMING_CLAY",
+   "class_name": "SelfFormingClay",
+   "entry": "SELF_FORMING_CLAY",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "自成型黏土",
+   "description": "每当你在战斗中失去生命，就在下回合获得[blue]{BlockNextTurn}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterDamageReceived",
+    "DynamicVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SERE_TALON",
+   "class_name": "SereTalon",
+   "entry": "SERE_TALON",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "原初之爪",
+   "description": "拾起时，失去[blue]9[/blue]点最大生命值，将[blue]{Wishes}[/blue]张[purple]许愿[/purple]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SHOVEL",
+   "class_name": "Shovel",
+   "entry": "SHOVEL",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "铲子",
+   "description": "现在你可以在[gold]休息处[/gold]挖掘[gold]遗物[/gold]。",
+   "overrides": [
+    "IsAllowed",
+    "TryModifyRestSiteOptions"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SHURIKEN",
+   "class_name": "Shuriken",
+   "entry": "SHURIKEN",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "手里剑",
+   "description": "你每在同一回合内打出[blue]{Cards}[/blue]张攻击牌，获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "BeforeSideTurnStart"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SIGNET_RING",
+   "class_name": "SignetRing",
+   "entry": "SIGNET_RING",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "图章戒指",
+   "description": "拾起时，获得[blue]{Gold}[/blue][gold]金币[/gold]。",
+   "overrides": [
+    "AfterObtained",
+    "GoldVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SILKEN_TRESS",
+   "class_name": "SilkenTress",
+   "entry": "SILKEN_TRESS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "华美发束",
+   "description": "拾起时，失去所有[gold]金币[/gold]。为你的第一次卡牌奖励中的所有牌[gold]附魔[/gold]：[purple]华彩[/purple]。",
+   "overrides": [
+    "AfterModifyingCardRewardOptions",
+    "AfterObtained",
+    "TryModifyCardRewardOptionsLate"
+   ],
+   "property_overrides": [
+    "IsUsedUp",
+    "Rarity"
+   ],
+   "saved_properties": [
+    "IsUsed"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SILVER_CRUCIBLE",
+   "class_name": "SilverCrucible",
+   "entry": "SILVER_CRUCIBLE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "白银熔炉",
+   "description": "你遇到的前[blue]{Cards}[/blue]次卡牌奖励将是被[gold]升级[/gold]过的。你打开的第一个宝箱将是[red]空的[/red]",
+   "overrides": [
+    "AfterModifyingCardRewardOptions",
+    "AfterRoomEntered",
+    "CardsVar",
+    "IsAllowed",
+    "ShouldGenerateTreasure",
+    "TryModifyCardRewardOptionsLate"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "IsUsedUp",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "TimesUsed",
+    "TreasureRoomsEntered"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SLING_OF_COURAGE",
+   "class_name": "SlingOfCourage",
+   "entry": "SLING_OF_COURAGE",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "勇气投石索",
+   "description": "在与[gold]精英[/gold]敌人战斗时，获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SMALL_CAPSULE",
+   "class_name": "SmallCapsule",
+   "entry": "SMALL_CAPSULE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "小型扭蛋",
+   "description": "拾起时，获得一件随机[gold]遗物[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SNECKO_EYE",
+   "class_name": "SneckoEye",
+   "entry": "SNECKO_EYE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "异蛇之眼",
+   "description": "每回合多抽[blue]{Cards}[/blue]张牌。每场战斗开始时获得[red]混乱[/red]效果。",
+   "overrides": [
+    "AfterObtained",
+    "BeforeCombatStart",
+    "CardsVar",
+    "ModifyHandDraw"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SNECKO_SKULL",
+   "class_name": "SneckoSkull",
+   "entry": "SNECKO_SKULL",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "异蛇头骨",
+   "description": "每当你给予敌人[gold]中毒[/gold]时，所给予的[gold]中毒[/gold]层数增加[blue]{PoisonPower}[/blue]层。",
+   "overrides": [
+    "AfterModifyingPowerAmountGiven",
+    "ModifyPowerAmountGivenAdditive"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SOZU",
+   "class_name": "Sozu",
+   "entry": "SOZU",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "添水",
+   "description": "在每回合开始时获得{Energy:energyIcons()}。你无法再获得[gold]药水[/gold]。",
+   "overrides": [
+    "EnergyVar",
+    "ForEnergy",
+    "ModifyMaxEnergy",
+    "ShouldProcurePotion"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SPARKLING_ROUGE",
+   "class_name": "SparklingRouge",
+   "entry": "SPARKLING_ROUGE",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "闪亮口红",
+   "description": "在你的第[blue]3[/blue]回合开始时，获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]和[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。",
+   "overrides": [
+    "AfterBlockCleared"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SPIKED_GAUNTLETS",
+   "class_name": "SpikedGauntlets",
+   "entry": "SPIKED_GAUNTLETS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "带刺手甲",
+   "description": "在每回合开始时获得{Energy:energyIcons()}。能力牌的耗能增加[blue]1[/blue]{energyPrefix:energyIcons(1)}。",
+   "overrides": [
+    "EnergyVar",
+    "ForEnergy",
+    "ModifyMaxEnergy",
+    "TryModifyEnergyCostInCombat"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.STONE_CALENDAR",
+   "class_name": "StoneCalendar",
+   "entry": "STONE_CALENDAR",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "历石",
+   "description": "在第[blue]{DamageTurn}[/blue]回合结束时，对所有敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterRoomEntered",
+    "AfterSideTurnStart",
+    "BeforeSideTurnEnd"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.STONE_CRACKER",
+   "class_name": "StoneCracker",
+   "entry": "STONE_CRACKER",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "碎石钻",
+   "description": "在每场战斗开始时，在本场战斗中随机[gold]升级[/gold]你[gold]抽牌堆[/gold]中的[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterRoomEntered",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.STONE_HUMIDIFIER",
+   "class_name": "StoneHumidifier",
+   "entry": "STONE_HUMIDIFIER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "石炉加湿器",
+   "description": "每当你在[gold]休息处[/gold][gold]休息[/gold]时，将你的最大生命值提升[blue]{MaxHp}[/blue]点。",
+   "overrides": [
+    "AfterRestSiteHeal",
+    "MaxHpVar",
+    "ModifyExtraRestSiteHealText"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.STORYBOOK",
+   "class_name": "Storybook",
+   "entry": "STORYBOOK",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "故事书",
+   "description": "拾起时，将[blue]1[/blue]张[gold]至亮之焰[/gold]添加到你的[gold]牌组[/gold]中。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.STRAWBERRY",
+   "class_name": "Strawberry",
+   "entry": "STRAWBERRY",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "草莓",
+   "description": "拾起时，将你的最大生命值提升[blue]{MaxHp}[/blue]。",
+   "overrides": [
+    "AfterObtained",
+    "MaxHpVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.STRIKE_DUMMY",
+   "class_name": "StrikeDummy",
+   "entry": "STRIKE_DUMMY",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "打击木偶",
+   "description": "名字中有“打击”的卡牌造成[blue]{ExtraDamage}[/blue]点额外伤害。",
+   "overrides": [
+    "DynamicVar",
+    "ModifyDamageAdditive"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.STURDY_CLAMP",
+   "class_name": "SturdyClamp",
+   "entry": "STURDY_CLAMP",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "坚固钳子",
+   "description": "可以跨回合保留最多[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterPreventingBlockClear",
+    "BlockVar",
+    "ShouldClearBlock",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SWORD_OF_JADE",
+   "class_name": "SwordOfJade",
+   "entry": "SWORD_OF_JADE",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "玉之剑",
+   "description": "在每场战斗开始时，获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SWORD_OF_STONE",
+   "class_name": "SwordOfStone",
+   "entry": "SWORD_OF_STONE",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "石之剑",
+   "description": "在击败[blue]{Elites}[/blue]名[gold]精英[/gold]敌人之后将变化为一件强力[gold]遗物[/gold]。",
+   "overrides": [
+    "AfterCombatVictory",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "ElitesDefeated"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.SYMBIOTIC_VIRUS",
+   "class_name": "SymbioticVirus",
+   "entry": "SYMBIOTIC_VIRUS",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "共生病毒",
+   "description": "在每场战斗开始时，[gold]生成[/gold][blue]{Dark}[/blue]个[gold]黑暗[/gold]充能球。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "DynamicVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TANXS_WHISTLE",
+   "class_name": "TanxsWhistle",
+   "entry": "TANXS_WHISTLE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "坦克斯的哨子",
+   "description": "拾起时，将[blue]1[/blue]张[gold]吹哨[/gold]加入你的[gold]牌组[/gold]。",
+   "overrides": [
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TEA_OF_DISCOURTESY",
+   "class_name": "TeaOfDiscourtesy",
+   "entry": "TEA_OF_DISCOURTESY",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "无礼之茶",
+   "description": "在下一场战斗开始时，将[blue]{DazedCount}[/blue]张[gold]晕眩[/gold]放入你的[gold]抽牌堆[/gold]。",
+   "overrides": [
+    "BeforeCombatStart"
+   ],
+   "property_overrides": [
+    "IsUsedUp",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "CombatsLeft"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.THE_ABACUS",
+   "class_name": "TheAbacus",
+   "entry": "THE_ABACUS",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "算盘",
+   "description": "你每次将[gold]抽牌堆[/gold]洗牌时，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterShuffle",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.THE_BOOT",
+   "class_name": "TheBoot",
+   "entry": "THE_BOOT",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "发条靴",
+   "description": "每当你造成小于等于[blue]{DamageThreshold}[/blue]点未被格挡的攻击伤害时，将伤害提升为[blue]{DamageMinimum}[/blue]。",
+   "overrides": [
+    "AfterModifyingHpLostAfterOsty",
+    "ModifyHpLostAfterOstyLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.THE_COURIER",
+   "class_name": "TheCourier",
+   "entry": "THE_COURIER",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "送货员",
+   "description": "商人的卡牌、遗物和药水不再会卖光，并且所有商品打折[blue]{Discount}%[/blue]。",
+   "overrides": [
+    "DynamicVar",
+    "ModifyMerchantPrice",
+    "ShouldRefillMerchantEntry"
+   ],
+   "property_overrides": [
+    "IsAllowedInShops",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "false",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.THROWING_AXE",
+   "class_name": "ThrowingAxe",
+   "entry": "THROWING_AXE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "投斧",
+   "description": "你在每场战斗中打出的第一张牌会多打出一次。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterModifyingCardPlayCount",
+    "AfterRoomEntered",
+    "ModifyCardPlayCount"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TINGSHA",
+   "class_name": "Tingsha",
+   "entry": "TINGSHA",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "铜钹",
+   "description": "你每在你的回合丢弃一张牌，就对一名随机敌人造成[blue]{Damage}[/blue]点伤害。",
+   "overrides": [
+    "AfterCardDiscarded",
+    "DamageVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TINY_MAILBOX",
+   "class_name": "TinyMailbox",
+   "entry": "TINY_MAILBOX",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "小邮箱",
+   "description": "每当你[gold]休息[/gold]时，获得[blue]2[/blue]瓶随机[gold]药水[/gold]。",
+   "overrides": [
+    "ModifyExtraRestSiteHealText",
+    "TryModifyRestSiteHealRewards"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TOASTY_MITTENS",
+   "class_name": "ToastyMittens",
+   "entry": "TOASTY_MITTENS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "烘焙手套",
+   "description": "在你的回合开始时，[gold]消耗[/gold]你[gold]手牌[/gold]中的[blue]1[/blue]张牌并获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterPlayerTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TOOLBOX",
+   "class_name": "Toolbox",
+   "entry": "TOOLBOX",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "工具箱",
+   "description": "在每场战斗开始时，从[blue]{Cards}[/blue]张随机无色牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。",
+   "overrides": [
+    "BeforeHandDraw",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TOUCH_OF_OROBAS",
+   "class_name": "TouchOfOrobas",
+   "entry": "TOUCH_OF_OROBAS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "欧洛巴斯之触",
+   "description": "拾起时，将{StarterRelic.StringValue:cond:[gold]{StarterRelic}[/gold]替换为[gold]{UpgradedRelic}[/gold]|你的初始[gold]遗物[/gold]替换为[gold]先古[/gold]版本}。",
+   "overrides": [
+    "AfterCloned",
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "ExtraHoverTips",
+    "Rarity"
+   ],
+   "saved_properties": [
+    "StarterRelic",
+    "UpgradedRelic"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TOUGH_BANDAGES",
+   "class_name": "ToughBandages",
+   "entry": "TOUGH_BANDAGES",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "结实绷带",
+   "description": "你每在你的回合丢弃一张牌，就获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterCardDiscarded",
+    "BlockVar",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TOXIC_EGG",
+   "class_name": "ToxicEgg",
+   "entry": "TOXIC_EGG",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "毒素之蛋",
+   "description": "每当你获得[gold]技能牌[/gold]时，将其[gold]升级[/gold]。",
+   "overrides": [
+    "IsAllowed",
+    "ModifyMerchantCardCreationResults",
+    "TryModifyCardBeingAddedToDeck",
+    "TryModifyCardRewardOptionsLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TOY_BOX",
+   "class_name": "ToyBox",
+   "entry": "TOY_BOX",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "玩具盒",
+   "description": "拾起时，获得[blue]{Relics}[/blue]件[gold]蜡制遗物[/gold]。每经过[blue]{Combats}[/blue]场战斗，你最左侧的[gold]蜡制遗物[/gold]将会融化。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterObtained"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "HasUponPickupEffect",
+    "IsUsedUp",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "CombatsSeen"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TRI_BOOMERANG",
+   "class_name": "TriBoomerang",
+   "entry": "TRI_BOOMERANG",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "三刃回旋镖",
+   "description": "从你的[gold]牌组[/gold]中选择[blue]{Cards}[/blue]张攻击牌。为这些牌[gold]附魔[/gold]：[purple]本能[/purple]。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TUNGSTEN_ROD",
+   "class_name": "TungstenRod",
+   "entry": "TUNGSTEN_ROD",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "钨合金棍",
+   "description": "你每次失去生命时，减少失去的生命值[blue]{HpLossReduction}[/blue]点。",
+   "overrides": [
+    "AfterModifyingHpLostAfterOsty",
+    "DynamicVar",
+    "ModifyHpLostAfterOsty"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TUNING_FORK",
+   "class_name": "TuningFork",
+   "entry": "TUNING_FORK",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "音叉",
+   "description": "你每打出[blue]{Cards}[/blue]张技能牌，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "overrides": [
+    "AfterCardPlayed",
+    "Static"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "SkillsPlayed"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.TWISTED_FUNNEL",
+   "class_name": "TwistedFunnel",
+   "entry": "TWISTED_FUNNEL",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "扭曲漏斗",
+   "description": "在每场战斗开始时，给予所有敌人[blue]{PoisonPower}[/blue]层[gold]中毒[/gold]。",
+   "overrides": [
+    "BeforeSideTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.UNCEASING_TOP",
+   "class_name": "UnceasingTop",
+   "entry": "UNCEASING_TOP",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "不休陀螺",
+   "description": "在你的回合，当你没有[gold]手牌[/gold]时，抽一张牌。",
+   "overrides": [
+    "AfterHandEmptied"
+   ],
+   "property_overrides": [
+    "FlashSfx",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.UNDYING_SIGIL",
+   "class_name": "UndyingSigil",
+   "entry": "UNDYING_SIGIL",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "不死符文",
+   "description": "当敌人的[gold]灾厄[/gold]层数大于等于其生命值时，它造成的伤害降低[blue]50%[/blue]。",
+   "overrides": [
+    "DynamicVar",
+    "ModifyDamageMultiplicative"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.UNSETTLING_LAMP",
+   "class_name": "UnsettlingLamp",
+   "entry": "UNSETTLING_LAMP",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "不安油灯",
+   "description": "你在每场战斗中第一次打出能给予敌人[gold]负面状态[/gold]的牌时，将其效果翻倍。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "BeforeCombatStart",
+    "BeforePowerAmountChanged",
+    "ModifyPowerAmountGivenMultiplicative"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.VAJRA",
+   "class_name": "Vajra",
+   "entry": "VAJRA",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "金刚杵",
+   "description": "在每场战斗开始时，获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.VAMBRACE",
+   "class_name": "Vambrace",
+   "entry": "VAMBRACE",
+   "rarity": "Uncommon",
+   "merchant_cost": 225,
+   "title": "臂甲",
+   "description": "每场战斗中，你第一次从卡牌中获得的[gold]格挡[/gold]值翻倍。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "AfterModifyingBlockAmount",
+    "BeforeCombatStart",
+    "ModifyBlockMultiplicative",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.VELVET_CHOKER",
+   "class_name": "VelvetChoker",
+   "entry": "VELVET_CHOKER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "天鹅绒颈圈",
+   "description": "在每回合开始时获得{Energy:energyIcons()}。你每回合不能打出超过[blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterCardPlayed",
+    "AfterCombatEnd",
+    "AfterRoomEntered",
+    "BeforeSideTurnStart",
+    "ForEnergy",
+    "ModifyMaxEnergy",
+    "ShouldPlay"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.VENERABLE_TEA_SET",
+   "class_name": "VenerableTeaSet",
+   "entry": "VENERABLE_TEA_SET",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "古茶具套装",
+   "description": "到达[gold]休息处[/gold]后的下一场战斗开始时额外获得{Energy:energyIcons()}。",
+   "overrides": [
+    "AfterEnergyReset",
+    "AfterRoomEntered",
+    "EnergyVar",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [
+    "GainEnergyInNextCombat"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.VERY_HOT_COCOA",
+   "class_name": "VeryHotCocoa",
+   "entry": "VERY_HOT_COCOA",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "烫嘴可可",
+   "description": "在每场战斗的第一回合额外获得[blue]{Energy:energyIcons()}[/blue]。",
+   "overrides": [
+    "AfterSideTurnStart",
+    "EnergyVar",
+    "ForEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.VEXING_PUZZLEBOX",
+   "class_name": "VexingPuzzlebox",
+   "entry": "VEXING_PUZZLEBOX",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "烦人机关盒",
+   "description": "在每场战斗开始时，将一张随机卡牌加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。",
+   "overrides": [
+    "AfterPlayerTurnStart"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.VITRUVIAN_MINION",
+   "class_name": "VitruvianMinion",
+   "entry": "VITRUVIAN_MINION",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "维特鲁威仆从",
+   "description": "名字中有“仆从”的卡牌造成双倍的伤害与[gold]格挡[/gold]。",
+   "overrides": [
+    "ModifyBlockMultiplicative",
+    "ModifyDamageMultiplicative",
+    "Static"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WAR_HAMMER",
+   "class_name": "WarHammer",
+   "entry": "WAR_HAMMER",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "战锤",
+   "description": "每当你击败一名[gold]精英[/gold]敌人的时候，随机[gold]升级[/gold][blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterCombatVictory",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WAR_PAINT",
+   "class_name": "WarPaint",
+   "entry": "WAR_PAINT",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "战纹涂料",
+   "description": "拾起时，随机[gold]升级[/gold][blue]{Cards}[/blue]张技能牌。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WHETSTONE",
+   "class_name": "Whetstone",
+   "entry": "WHETSTONE",
+   "rarity": "Common",
+   "merchant_cost": 175,
+   "title": "磨刀石",
+   "description": "拾起时，随机[gold]升级[/gold][blue]{Cards}[/blue]张攻击牌。",
+   "overrides": [
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WHISPERING_EARRING",
+   "class_name": "WhisperingEarring",
+   "entry": "WHISPERING_EARRING",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "低语耳环",
+   "description": "在每个回合开始时，获得{Energy:energyIcons()}。[red]瓦库将接管你的第一回合。[/red]",
+   "overrides": [
+    "AfterAutoPrePlayPhaseEnteredLate",
+    "EnergyVar",
+    "ForEnergy",
+    "ModifyMaxEnergy"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WHITE_BEAST_STATUE",
+   "class_name": "WhiteBeastStatue",
+   "entry": "WHITE_BEAST_STATUE",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "白兽雕像",
+   "description": "战斗结束后必定掉落[gold]药水[/gold]。",
+   "overrides": [
+    "IsAllowed",
+    "ShouldForcePotionReward"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WHITE_STAR",
+   "class_name": "WhiteStar",
+   "entry": "WHITE_STAR",
+   "rarity": "Rare",
+   "merchant_cost": 275,
+   "title": "白星",
+   "description": "[gold]精英[/gold]敌人额外掉落一次[gold]稀有[/gold]卡牌奖励。",
+   "overrides": [
+    "IsAllowed",
+    "TryModifyRewards"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WING_CHARM",
+   "class_name": "WingCharm",
+   "entry": "WING_CHARM",
+   "rarity": "Shop",
+   "merchant_cost": 200,
+   "title": "羽翼护符",
+   "description": "每次卡牌奖励中，都会有随机一张牌被[gold]附魔[/gold]：[purple]迅捷[/purple][blue]{SwiftAmount}[/blue]。",
+   "overrides": [
+    "DynamicVar",
+    "TryModifyCardRewardOptionsLate"
+   ],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WINGED_BOOTS",
+   "class_name": "WingedBoots",
+   "entry": "WINGED_BOOTS",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "羽翼之靴",
+   "description": "你在选择下一层的房间时有[blue]{Rooms}[/blue]次机会可以无视当前的路线。",
+   "overrides": [
+    "AfterRoomEntered",
+    "DynamicVar",
+    "IsAllowed",
+    "ShouldAllowFreeTravel"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "IsUsedUp",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "TimesUsed"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WONGO_CUSTOMER_APPRECIATION_BADGE",
+   "class_name": "WongoCustomerAppreciationBadge",
+   "entry": "WONGO_CUSTOMER_APPRECIATION_BADGE",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "旺购客户感恩徽章",
+   "description": "没有任何作用。",
+   "overrides": [],
+   "property_overrides": [
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.WONGOS_MYSTERY_TICKET",
+   "class_name": "WongosMysteryTicket",
+   "entry": "WONGOS_MYSTERY_TICKET",
+   "rarity": "Event",
+   "merchant_cost": 999999999,
+   "title": "旺购神秘券",
+   "description": "在[blue]{RemainingCombats}[/blue]场战斗后，获得随机[blue]{Repeat}[/blue]件[gold]遗物[/gold]。",
+   "overrides": [
+    "AfterCombatEnd",
+    "AfterModifyingRewards",
+    "TryModifyRewards"
+   ],
+   "property_overrides": [
+    "DisplayAmount",
+    "IsUsedUp",
+    "Rarity",
+    "ShowCounter"
+   ],
+   "saved_properties": [
+    "CombatsFinished",
+    "GaveRelic"
+   ],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "false",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  },
+  {
+   "id": "RELIC.YUMMY_COOKIE",
+   "class_name": "YummyCookie",
+   "entry": "YUMMY_COOKIE",
+   "rarity": "Ancient",
+   "merchant_cost": 999999999,
+   "title": "美味饼干",
+   "description": "拾起时，[gold]升级[/gold][blue]{Cards}[/blue]张牌。",
+   "overrides": [
+    "AfterCloned",
+    "AfterObtained",
+    "CardsVar"
+   ],
+   "property_overrides": [
+    "HasUponPickupEffect",
+    "IconBaseName",
+    "Rarity"
+   ],
+   "saved_properties": [],
+   "is_allowed_in_shops": "true",
+   "has_upon_pickup_effect": "true",
+   "is_stackable": "false",
+   "adds_pet": "false",
+   "spawns_pets": "false"
+  }
+ ]
+}

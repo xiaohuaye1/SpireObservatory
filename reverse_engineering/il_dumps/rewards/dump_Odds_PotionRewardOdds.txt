@@ -1,0 +1,78 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Odds.PotionRewardOdds : MegaCrit.Sts2.Core.Odds.AbstractOdds ====
+attrs: Public, BeforeFieldInit
+  FIELD targetOdds : Single = 0.5
+  FIELD eliteBonus : Single = 0.25
+  FIELD _basePotionRewardOdds : Single = 0.4
+  METHOD [060010E0] Void .ctor(MegaCrit.Sts2.Core.Random.Rng)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldc.r4 0.4
+    IL_0006: ldarg.1
+    IL_0007: call MegaCrit.Sts2.Core.Odds.AbstractOdds..ctor
+    IL_000C: ret
+  METHOD [060010E1] Void .ctor(Single, MegaCrit.Sts2.Core.Random.Rng)
+    locals: 
+    maxstack=8 codeSize=10
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: ldarg.2
+    IL_0003: call MegaCrit.Sts2.Core.Odds.AbstractOdds..ctor
+    IL_0008: ret
+  METHOD [060010E2] Boolean Roll(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Rooms.RoomType)
+    locals: 0:Single, 1:Boolean, 2:Single, 3:Single, 4:Single, 5:Single
+    maxstack=3 codeSize=134
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Odds.AbstractOdds.get_CurrentValue
+    IL_0006: stloc.0
+    IL_0007: ldarg.1
+    IL_0008: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_000D: ldarg.1
+    IL_000E: ldarg.2
+    IL_000F: call MegaCrit.Sts2.Core.Hooks.Hook.ShouldForcePotionReward
+    IL_0014: stloc.1
+    IL_0015: ldloc.1
+    IL_0016: brfalse.s IL_001A
+    IL_0018: ldc.i4.1
+    IL_0019: ret
+    IL_001A: ldarg.2
+    IL_001B: ldc.i4.2
+    IL_001C: bne.un.s IL_0027
+    IL_001E: ldc.r4 0.25
+    IL_0023: stloc.s 5
+    IL_0025: br.s IL_002E
+    IL_0027: ldc.r4 0
+    IL_002C: stloc.s 5
+    IL_002E: ldloc.s 5
+    IL_0030: stloc.2
+    IL_0031: ldloc.0
+    IL_0032: ldloc.2
+    IL_0033: ldc.r4 0.5
+    IL_0038: mul
+    IL_0039: add
+    IL_003A: stloc.3
+    IL_003B: ldarg.0
+    IL_003C: ldfld MegaCrit.Sts2.Core.Odds.AbstractOdds._rng
+    IL_0041: ldc.r4 1
+    IL_0046: callvirt MegaCrit.Sts2.Core.Random.Rng.NextFloat
+    IL_004B: stloc.s 4
+    IL_004D: ldloc.s 4
+    IL_004F: ldloc.3
+    IL_0050: bge.un.s IL_0066
+    IL_0052: ldarg.0
+    IL_0053: ldarg.0
+    IL_0054: call MegaCrit.Sts2.Core.Odds.AbstractOdds.get_CurrentValue
+    IL_0059: ldc.r4 0.1
+    IL_005E: sub
+    IL_005F: call MegaCrit.Sts2.Core.Odds.AbstractOdds.set_CurrentValue
+    IL_0064: ldc.i4.1
+    IL_0065: ret
+    IL_0066: ldarg.0
+    IL_0067: ldarg.0
+    IL_0068: call MegaCrit.Sts2.Core.Odds.AbstractOdds.get_CurrentValue
+    IL_006D: ldc.r4 0.1
+    IL_0072: add
+    IL_0073: call MegaCrit.Sts2.Core.Odds.AbstractOdds.set_CurrentValue
+    IL_0078: ldc.i4.0
+    IL_0079: ret

@@ -1,0 +1,8 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Runs.CardCreationSource : System.Enum ====
+attrs: Public, Sealed
+  FIELD value__ : Int32
+  FIELD None : MegaCrit.Sts2.Core.Runs.CardCreationSource = 0
+  FIELD Encounter : MegaCrit.Sts2.Core.Runs.CardCreationSource = 1
+  FIELD Shop : MegaCrit.Sts2.Core.Runs.CardCreationSource = 2
+  FIELD Other : MegaCrit.Sts2.Core.Runs.CardCreationSource = 3

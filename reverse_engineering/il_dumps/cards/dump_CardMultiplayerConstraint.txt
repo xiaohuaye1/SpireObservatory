@@ -1,0 +1,12 @@
+﻿  METHOD [06000B00] virtual MegaCrit.Sts2.Core.Entities.Cards.CardMultiplayerConstraint get_CardMultiplayerConstraint()
+    locals: 
+    maxstack=8 codeSize=19
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.get_Players
+    IL_0006: callvirt System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Entities.Players.Player>.get_Count
+    IL_000B: ldc.i4.1
+    IL_000C: bgt.s IL_0010
+    IL_000E: ldc.i4.2
+    IL_000F: ret
+    IL_0010: ldc.i4.1
+    IL_0011: ret

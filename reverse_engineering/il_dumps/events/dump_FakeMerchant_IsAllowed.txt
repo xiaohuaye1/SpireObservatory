@@ -1,0 +1,59 @@
+﻿  METHOD [06003582] virtual Boolean IsAllowed(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 
+    maxstack=3 codeSize=82
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentActIndex
+    IL_0006: ldc.i4.1
+    IL_0007: bge.s IL_000B
+    IL_0009: ldc.i4.0
+    IL_000A: ret
+    IL_000B: ldarg.1
+    IL_000C: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.get_Players
+    IL_0011: callvirt System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Entities.Players.Player>.get_Count
+    IL_0016: ldc.i4.1
+    IL_0017: ble.s IL_001B
+    IL_0019: ldc.i4.0
+    IL_001A: ret
+    IL_001B: ldarg.1
+    IL_001C: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.get_Players
+    IL_0021: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9__20_0
+    IL_0026: dup
+    IL_0027: brtrue.s IL_0040
+    IL_0029: pop
+    IL_002A: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9
+    IL_002F: ldftn MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<IsAllowed>b__20_0
+    IL_0035: newobj System.Func`2<MegaCrit.Sts2.Core.Entities.Players.Player, Boolean>..ctor
+    IL_003A: dup
+    IL_003B: stsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9__20_0
+    IL_0040: call System.Linq.Enumerable.All<MegaCrit.Sts2.Core.Entities.Players.Player>
+    IL_0045: ret
+  METHOD [0600A5EB] Boolean <IsAllowed>b__20_0(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=56
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Gold
+    IL_0006: ldc.i4.s 100
+    IL_0008: bge.s IL_0035
+    IL_000A: ldarg.1
+    IL_000B: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Potions
+    IL_0010: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9__20_1
+    IL_0015: dup
+    IL_0016: brtrue.s IL_002F
+    IL_0018: pop
+    IL_0019: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9
+    IL_001E: ldftn MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<IsAllowed>b__20_1
+    IL_0024: newobj System.Func`2<MegaCrit.Sts2.Core.Models.PotionModel, Boolean>..ctor
+    IL_0029: dup
+    IL_002A: stsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9__20_1
+    IL_002F: call System.Linq.Enumerable.Any<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0034: ret
+    IL_0035: ldc.i4.1
+    IL_0036: ret
+  METHOD [0600A5EC] Boolean <IsAllowed>b__20_1(MegaCrit.Sts2.Core.Models.PotionModel)
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.1
+    IL_0001: isinst MegaCrit.Sts2.Core.Models.Potions.FoulPotion
+    IL_0006: ldnull
+    IL_0007: cgt.un
+    IL_0009: ret

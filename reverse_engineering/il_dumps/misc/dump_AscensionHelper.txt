@@ -1,0 +1,169 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Helpers.AscensionHelper : System.Object ====
+attrs: Public, Abstract, Sealed, BeforeFieldInit
+  PROP PovertyAscensionGoldMultiplier : Double
+  METHOD [06004D01] static Int32 GetValueIfAscension(MegaCrit.Sts2.Core.Entities.Ascension.AscensionLevel, Int32, Int32)
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0005: ldarg.0
+    IL_0006: callvirt MegaCrit.Sts2.Core.Runs.RunManager.HasAscension
+    IL_000B: brtrue.s IL_000F
+    IL_000D: ldarg.2
+    IL_000E: ret
+    IL_000F: ldarg.1
+    IL_0010: ret
+  METHOD [06004D02] static Single GetValueIfAscension(MegaCrit.Sts2.Core.Entities.Ascension.AscensionLevel, Single, Single)
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0005: ldarg.0
+    IL_0006: callvirt MegaCrit.Sts2.Core.Runs.RunManager.HasAscension
+    IL_000B: brtrue.s IL_000F
+    IL_000D: ldarg.2
+    IL_000E: ret
+    IL_000F: ldarg.1
+    IL_0010: ret
+  METHOD [06004D03] static System.Decimal GetValueIfAscension(MegaCrit.Sts2.Core.Entities.Ascension.AscensionLevel, System.Decimal, System.Decimal)
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0005: ldarg.0
+    IL_0006: callvirt MegaCrit.Sts2.Core.Runs.RunManager.HasAscension
+    IL_000B: brtrue.s IL_000F
+    IL_000D: ldarg.2
+    IL_000E: ret
+    IL_000F: ldarg.1
+    IL_0010: ret
+  METHOD [06004D04] static Boolean HasAscension(MegaCrit.Sts2.Core.Entities.Ascension.AscensionLevel)
+    locals: 
+    maxstack=8 codeSize=13
+    IL_0000: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0005: ldarg.0
+    IL_0006: callvirt MegaCrit.Sts2.Core.Runs.RunManager.HasAscension
+    IL_000B: ret
+  METHOD [06004D05] static MegaCrit.Sts2.Core.Localization.LocString GetTitle(Int32)
+    locals: 
+    maxstack=8 codeSize=33
+    IL_0000: ldstr "ascension"
+    IL_0005: ldstr "LEVEL_"
+    IL_000A: ldarg.0
+    IL_000B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetKey
+    IL_0010: ldstr ".title"
+    IL_0015: call System.String.Concat
+    IL_001A: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_001F: ret
+  METHOD [06004D06] static MegaCrit.Sts2.Core.Localization.LocString GetDescription(Int32)
+    locals: 
+    maxstack=8 codeSize=33
+    IL_0000: ldstr "ascension"
+    IL_0005: ldstr "LEVEL_"
+    IL_000A: ldarg.0
+    IL_000B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetKey
+    IL_0010: ldstr ".description"
+    IL_0015: call System.String.Concat
+    IL_001A: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_001F: ret
+  METHOD [06004D07] static String GetKey(Int32)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarga.s 0
+    IL_0002: ldstr "D2"
+    IL_0007: call System.Int32.ToString
+    IL_000C: ret
+  METHOD [06004D08] static MegaCrit.Sts2.Core.HoverTips.HoverTip GetHoverTip(MegaCrit.Sts2.Core.Models.CharacterModel, Int32, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Localization.LocString, 1:MegaCrit.Sts2.Core.Localization.LocString, 2:System.Collections.Generic.List`1<String>, 3:Int32, 4:MegaCrit.Sts2.Core.Localization.LocString, 5:MegaCrit.Sts2.Core.Localization.LocString
+    maxstack=4 codeSize=270
+    IL_0000: ldarg.1
+    IL_0001: ldc.i4.0
+    IL_0002: ble.s IL_0038
+    IL_0004: ldstr "ascension"
+    IL_0009: ldstr "PORTRAIT_TITLE"
+    IL_000E: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_0013: stloc.0
+    IL_0014: ldloc.0
+    IL_0015: ldstr "character"
+    IL_001A: ldarg.0
+    IL_001B: callvirt MegaCrit.Sts2.Core.Models.CharacterModel.get_Title
+    IL_0020: callvirt MegaCrit.Sts2.Core.Localization.LocString.Add
+    IL_0025: ldloc.0
+    IL_0026: ldstr "ascension"
+    IL_002B: ldarg.1
+    IL_002C: call System.Decimal.op_Implicit
+    IL_0031: callvirt MegaCrit.Sts2.Core.Localization.LocString.Add
+    IL_0036: br.s IL_0059
+    IL_0038: ldstr "ascension"
+    IL_003D: ldstr "PORTRAIT_TITLE_NO_ASCENSION"
+    IL_0042: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_0047: stloc.0
+    IL_0048: ldloc.0
+    IL_0049: ldstr "character"
+    IL_004E: ldarg.0
+    IL_004F: callvirt MegaCrit.Sts2.Core.Models.CharacterModel.get_Title
+    IL_0054: callvirt MegaCrit.Sts2.Core.Localization.LocString.Add
+    IL_0059: ldstr "ascension"
+    IL_005E: ldstr "PORTRAIT_DESCRIPTION"
+    IL_0063: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_0068: stloc.1
+    IL_0069: newobj System.Collections.Generic.List`1<String>..ctor
+    IL_006E: stloc.2
+    IL_006F: ldc.i4.1
+    IL_0070: stloc.3
+    IL_0071: br.s IL_0088
+    IL_0073: ldloc.2
+    IL_0074: ldloc.3
+    IL_0075: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetTitle
+    IL_007A: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_007F: callvirt System.Collections.Generic.List`1<String>.Add
+    IL_0084: ldloc.3
+    IL_0085: ldc.i4.1
+    IL_0086: add
+    IL_0087: stloc.3
+    IL_0088: ldloc.3
+    IL_0089: ldarg.1
+    IL_008A: ble.s IL_0073
+    IL_008C: ldloc.1
+    IL_008D: ldstr "ascensions"
+    IL_0092: ldloc.2
+    IL_0093: callvirt MegaCrit.Sts2.Core.Localization.LocString.Add
+    IL_0098: ldarg.2
+    IL_0099: brfalse.s IL_00F9
+    IL_009B: ldarg.1
+    IL_009C: brtrue.s IL_00C9
+    IL_009E: ldstr "gameplay_ui"
+    IL_00A3: ldstr "ACHIEVEMENTS_LOCKED"
+    IL_00A8: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_00AD: stloc.s 4
+    IL_00AF: ldloc.0
+    IL_00B0: ldloc.1
+    IL_00B1: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_00B6: ldloc.s 4
+    IL_00B8: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_00BD: call System.String.Concat
+    IL_00C2: ldnull
+    IL_00C3: newobj MegaCrit.Sts2.Core.HoverTips.HoverTip..ctor
+    IL_00C8: ret
+    IL_00C9: ldstr "gameplay_ui"
+    IL_00CE: ldstr "ACHIEVEMENTS_LOCKED"
+    IL_00D3: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_00D8: stloc.s 5
+    IL_00DA: ldloc.0
+    IL_00DB: ldloc.1
+    IL_00DC: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_00E1: ldstr "\n"
+    IL_00E6: ldloc.s 5
+    IL_00E8: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_00ED: call System.String.Concat
+    IL_00F2: ldnull
+    IL_00F3: newobj MegaCrit.Sts2.Core.HoverTips.HoverTip..ctor
+    IL_00F8: ret
+    IL_00F9: ldloc.0
+    IL_00FA: ldloc.1
+    IL_00FB: ldnull
+    IL_00FC: newobj MegaCrit.Sts2.Core.HoverTips.HoverTip..ctor
+    IL_0101: ret
+  METHOD [06004D09] static Double get_PovertyAscensionGoldMultiplier()
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldc.r8 0.75
+    IL_0009: ret

@@ -1,0 +1,211 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Factories.RelicFactory : System.Object ====
+attrs: Public, Abstract, Sealed, BeforeFieldInit
+  PROP FallbackRelic : MegaCrit.Sts2.Core.Models.RelicModel
+  METHOD [06004F1D] static MegaCrit.Sts2.Core.Models.RelicModel get_FallbackRelic()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.Circlet>
+    IL_0005: ret
+  METHOD [06004F1E] static MegaCrit.Sts2.Core.Models.RelicModel PullNextRelicFromFront(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Random.Rng)
+    locals: 
+    maxstack=8 codeSize=45
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call MegaCrit.Sts2.Core.Factories.RelicFactory.RollRarity
+    IL_0007: ldsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9__2_0
+    IL_000C: dup
+    IL_000D: brtrue.s IL_0026
+    IL_000F: pop
+    IL_0010: ldsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9
+    IL_0015: ldftn MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<PullNextRelicFromFront>b__2_0
+    IL_001B: newobj System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>..ctor
+    IL_0020: dup
+    IL_0021: stsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9__2_0
+    IL_0026: call MegaCrit.Sts2.Core.Factories.RelicFactory.PullNextRelicFromFront
+    IL_002B: ret
+  METHOD [06004F1F] static MegaCrit.Sts2.Core.Models.RelicModel PullNextRelicFromFront(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=45
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Factories.RelicFactory.RollRarity
+    IL_0007: ldsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9__3_0
+    IL_000C: dup
+    IL_000D: brtrue.s IL_0026
+    IL_000F: pop
+    IL_0010: ldsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9
+    IL_0015: ldftn MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<PullNextRelicFromFront>b__3_0
+    IL_001B: newobj System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>..ctor
+    IL_0020: dup
+    IL_0021: stsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9__3_0
+    IL_0026: call MegaCrit.Sts2.Core.Factories.RelicFactory.PullNextRelicFromFront
+    IL_002B: ret
+  METHOD [06004F20] static MegaCrit.Sts2.Core.Models.RelicModel PullNextRelicFromFront(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Entities.Relics.RelicRarity)
+    locals: 
+    maxstack=8 codeSize=40
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: ldsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9__4_0
+    IL_0007: dup
+    IL_0008: brtrue.s IL_0021
+    IL_000A: pop
+    IL_000B: ldsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9
+    IL_0010: ldftn MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<PullNextRelicFromFront>b__4_0
+    IL_0016: newobj System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>..ctor
+    IL_001B: dup
+    IL_001C: stsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9__4_0
+    IL_0021: call MegaCrit.Sts2.Core.Factories.RelicFactory.PullNextRelicFromFront
+    IL_0026: ret
+  METHOD [06004F21] static MegaCrit.Sts2.Core.Models.RelicModel PullNextRelicFromFront(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Entities.Relics.RelicRarity, System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>)
+    locals: 0:MegaCrit.Sts2.Core.Models.RelicModel
+    maxstack=4 codeSize=69
+    IL_0000: call MegaCrit.Sts2.Core.TestSupport.TestRngInjector.ConsumeRelicOverride
+    IL_0005: dup
+    IL_0006: brtrue.s IL_0025
+    IL_0008: pop
+    IL_0009: ldarg.0
+    IL_000A: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RelicGrabBag
+    IL_000F: ldarg.1
+    IL_0010: ldarg.2
+    IL_0011: ldarg.0
+    IL_0012: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0017: callvirt MegaCrit.Sts2.Core.Runs.RelicGrabBag.PullFromFront
+    IL_001C: dup
+    IL_001D: brtrue.s IL_0025
+    IL_001F: pop
+    IL_0020: call MegaCrit.Sts2.Core.Factories.RelicFactory.get_FallbackRelic
+    IL_0025: stloc.0
+    IL_0026: ldarg.0
+    IL_0027: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_002C: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_SharedRelicGrabBag
+    IL_0031: ldloc.0
+    IL_0032: callvirt MegaCrit.Sts2.Core.Runs.RelicGrabBag.Remove
+    IL_0037: ldloc.0
+    IL_0038: ret
+  METHOD [06004F22] static MegaCrit.Sts2.Core.Models.RelicModel PullNextRelicFromBack(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=45
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Factories.RelicFactory.RollRarity
+    IL_0007: ldsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9__6_0
+    IL_000C: dup
+    IL_000D: brtrue.s IL_0026
+    IL_000F: pop
+    IL_0010: ldsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9
+    IL_0015: ldftn MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<PullNextRelicFromBack>b__6_0
+    IL_001B: newobj System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>..ctor
+    IL_0020: dup
+    IL_0021: stsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9__6_0
+    IL_0026: call MegaCrit.Sts2.Core.Factories.RelicFactory.PullNextRelicFromBack
+    IL_002B: ret
+  METHOD [06004F23] static MegaCrit.Sts2.Core.Models.RelicModel PullNextRelicFromBack(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Entities.Relics.RelicRarity, System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>)
+    locals: 0:MegaCrit.Sts2.Core.Models.RelicModel
+    maxstack=4 codeSize=69
+    IL_0000: call MegaCrit.Sts2.Core.TestSupport.TestRngInjector.ConsumeRelicOverride
+    IL_0005: dup
+    IL_0006: brtrue.s IL_0025
+    IL_0008: pop
+    IL_0009: ldarg.0
+    IL_000A: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RelicGrabBag
+    IL_000F: ldarg.1
+    IL_0010: ldarg.2
+    IL_0011: ldarg.0
+    IL_0012: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0017: callvirt MegaCrit.Sts2.Core.Runs.RelicGrabBag.PullFromBack
+    IL_001C: dup
+    IL_001D: brtrue.s IL_0025
+    IL_001F: pop
+    IL_0020: call MegaCrit.Sts2.Core.Factories.RelicFactory.get_FallbackRelic
+    IL_0025: stloc.0
+    IL_0026: ldarg.0
+    IL_0027: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_002C: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_SharedRelicGrabBag
+    IL_0031: ldloc.0
+    IL_0032: callvirt MegaCrit.Sts2.Core.Runs.RelicGrabBag.Remove
+    IL_0037: ldloc.0
+    IL_0038: ret
+  METHOD [06004F24] static MegaCrit.Sts2.Core.Entities.Relics.RelicRarity RollRarity(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_PlayerRng
+    IL_0006: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Rewards
+    IL_000B: call MegaCrit.Sts2.Core.Factories.RelicFactory.RollRarity
+    IL_0010: ret
+  METHOD [06004F25] static MegaCrit.Sts2.Core.Entities.Relics.RelicRarity RollRarity(MegaCrit.Sts2.Core.Random.Rng)
+    locals: 0:System.Nullable`1<MegaCrit.Sts2.Core.Entities.Relics.RelicRarity>, 1:MegaCrit.Sts2.Core.Entities.Relics.RelicRarity, 2:MegaCrit.Sts2.Core.Entities.Relics.RelicRarity, 3:Single
+    maxstack=2 codeSize=81
+    IL_0000: call MegaCrit.Sts2.Core.TestSupport.TestRngInjector.GetRelicRarityOverride
+    IL_0005: stloc.0
+    IL_0006: ldloca.s 0
+    IL_0008: call System.Nullable`1<MegaCrit.Sts2.Core.Entities.Relics.RelicRarity>.get_HasValue
+    IL_000D: brfalse.s IL_0019
+    IL_000F: ldloca.s 0
+    IL_0011: call System.Nullable`1<MegaCrit.Sts2.Core.Entities.Relics.RelicRarity>.GetValueOrDefault
+    IL_0016: stloc.1
+    IL_0017: br.s IL_0043
+    IL_0019: ldarg.0
+    IL_001A: ldc.r4 1
+    IL_001F: callvirt MegaCrit.Sts2.Core.Random.Rng.NextFloat
+    IL_0024: stloc.3
+    IL_0025: ldloc.3
+    IL_0026: ldc.r4 0.5
+    IL_002B: blt.s IL_0037
+    IL_002D: ldloc.3
+    IL_002E: ldc.r4 0.83
+    IL_0033: blt.s IL_003B
+    IL_0035: br.s IL_003F
+    IL_0037: ldc.i4.2
+    IL_0038: stloc.2
+    IL_0039: br.s IL_0041
+    IL_003B: ldc.i4.3
+    IL_003C: stloc.2
+    IL_003D: br.s IL_0041
+    IL_003F: ldc.i4.4
+    IL_0040: stloc.2
+    IL_0041: ldloc.2
+    IL_0042: stloc.1
+    IL_0043: ldloc.1
+    IL_0044: ret
+
+==== TYPE MegaCrit.Sts2.Core.Factories.RelicFactory/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Factories.RelicFactory/<>c
+  FIELD <>9__2_0 : System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>
+  FIELD <>9__3_0 : System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>
+  FIELD <>9__4_0 : System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>
+  FIELD <>9__6_0 : System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>
+  METHOD [0600B019] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Factories.RelicFactory/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Factories.RelicFactory/<>c.<>9
+    IL_000A: ret
+  METHOD [0600B01A] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600B01B] Boolean <PullNextRelicFromFront>b__2_0(MegaCrit.Sts2.Core.Models.RelicModel)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [0600B01C] Boolean <PullNextRelicFromFront>b__3_0(MegaCrit.Sts2.Core.Models.RelicModel)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [0600B01D] Boolean <PullNextRelicFromFront>b__4_0(MegaCrit.Sts2.Core.Models.RelicModel)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [0600B01E] Boolean <PullNextRelicFromBack>b__6_0(MegaCrit.Sts2.Core.Models.RelicModel)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret

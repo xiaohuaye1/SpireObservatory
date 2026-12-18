@@ -1,0 +1,336 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Odds.CardRarityOdds : MegaCrit.Sts2.Core.Odds.AbstractOdds ====
+attrs: Public, BeforeFieldInit
+  FIELD regularCommonOdds : Single
+  FIELD regularUncommonOdds : Single = 0.37
+  FIELD eliteUncommonOdds : Single = 0.4
+  FIELD bossCommonOdds : Single = 0
+  FIELD bossUncommonOdds : Single = 0
+  FIELD bossRareOdds : Single = 1
+  FIELD shopUncommonOdds : Single = 0.37
+  FIELD _baseRarityOffset : Single = -0.05
+  FIELD _maxRarityOffset : Single = 0.4
+  PROP RarityGrowth : Single
+  PROP RegularRareOdds : Single
+  PROP EliteCommonOdds : Single
+  PROP EliteRareOdds : Single
+  PROP ShopCommonOdds : Single
+  PROP ShopRareOdds : Single
+  METHOD [060010C9] Single get_RarityGrowth()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldc.i4.7
+    IL_0001: ldc.r4 0.005
+    IL_0006: ldc.r4 0.01
+    IL_000B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetValueIfAscension
+    IL_0010: ret
+  METHOD [060010CA] static Single get_RegularRareOdds()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldc.i4.7
+    IL_0001: ldc.r4 0.0149
+    IL_0006: ldc.r4 0.03
+    IL_000B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetValueIfAscension
+    IL_0010: ret
+  METHOD [060010CB] static Single get_EliteCommonOdds()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldc.i4.7
+    IL_0001: ldc.r4 0.549
+    IL_0006: ldc.r4 0.5
+    IL_000B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetValueIfAscension
+    IL_0010: ret
+  METHOD [060010CC] static Single get_EliteRareOdds()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldc.i4.7
+    IL_0001: ldc.r4 0.05
+    IL_0006: ldc.r4 0.1
+    IL_000B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetValueIfAscension
+    IL_0010: ret
+  METHOD [060010CD] static Single get_ShopCommonOdds()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldc.i4.7
+    IL_0001: ldc.r4 0.585
+    IL_0006: ldc.r4 0.54
+    IL_000B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetValueIfAscension
+    IL_0010: ret
+  METHOD [060010CE] static Single get_ShopRareOdds()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldc.i4.7
+    IL_0001: ldc.r4 0.045
+    IL_0006: ldc.r4 0.09
+    IL_000B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetValueIfAscension
+    IL_0010: ret
+  METHOD [060010CF] Void .ctor(MegaCrit.Sts2.Core.Random.Rng)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldc.r4 -0.05
+    IL_0006: ldarg.1
+    IL_0007: call MegaCrit.Sts2.Core.Odds.AbstractOdds..ctor
+    IL_000C: ret
+  METHOD [060010D0] Void .ctor(Single, MegaCrit.Sts2.Core.Random.Rng)
+    locals: 
+    maxstack=8 codeSize=10
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: ldarg.2
+    IL_0003: call MegaCrit.Sts2.Core.Odds.AbstractOdds..ctor
+    IL_0008: ret
+  METHOD [060010D1] MegaCrit.Sts2.Core.Entities.Cards.CardRarity Roll(MegaCrit.Sts2.Core.Runs.CardRarityOddsType)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Cards.CardRarity
+    maxstack=4 codeSize=85
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: ldarg.1
+    IL_0003: ldc.i4.3
+    IL_0004: beq.s IL_000E
+    IL_0006: ldarg.0
+    IL_0007: call MegaCrit.Sts2.Core.Odds.AbstractOdds.get_CurrentValue
+    IL_000C: br.s IL_0013
+    IL_000E: ldc.r4 0
+    IL_0013: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.RollWithoutChangingFutureOdds
+    IL_0018: stloc.0
+    IL_0019: ldloc.0
+    IL_001A: ldc.i4.4
+    IL_001B: bne.un.s IL_002A
+    IL_001D: ldarg.0
+    IL_001E: ldc.r4 -0.05
+    IL_0023: call MegaCrit.Sts2.Core.Odds.AbstractOdds.set_CurrentValue
+    IL_0028: br.s IL_0047
+    IL_002A: ldarg.0
+    IL_002B: ldarg.0
+    IL_002C: call MegaCrit.Sts2.Core.Odds.AbstractOdds.get_CurrentValue
+    IL_0031: ldarg.0
+    IL_0032: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.get_RarityGrowth
+    IL_0037: add
+    IL_0038: ldc.r4 0.4
+    IL_003D: call System.Math.Min
+    IL_0042: call MegaCrit.Sts2.Core.Odds.AbstractOdds.set_CurrentValue
+    IL_0047: ldloc.0
+    IL_0048: ret
+  METHOD [060010D2] MegaCrit.Sts2.Core.Entities.Cards.CardRarity RollWithoutChangingFutureOdds(MegaCrit.Sts2.Core.Runs.CardRarityOddsType)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: ldarg.0
+    IL_0003: call MegaCrit.Sts2.Core.Odds.AbstractOdds.get_CurrentValue
+    IL_0008: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.RollWithoutChangingFutureOdds
+    IL_000D: ret
+  METHOD [060010D3] MegaCrit.Sts2.Core.Entities.Cards.CardRarity RollWithoutChangingFutureOdds(MegaCrit.Sts2.Core.Runs.CardRarityOddsType, Single)
+    locals: 0:Single, 1:Single, 2:Single, 3:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+    maxstack=3 codeSize=158
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Odds.AbstractOdds._rng
+    IL_0006: ldc.r4 1
+    IL_000B: callvirt MegaCrit.Sts2.Core.Random.Rng.NextFloat
+    IL_0010: stloc.0
+    IL_0011: ldarg.1
+    IL_0012: ldc.i4.4
+    IL_0013: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.GetBaseOdds
+    IL_0018: ldarg.2
+    IL_0019: add
+    IL_001A: stloc.1
+    IL_001B: ldarg.1
+    IL_001C: ldc.i4.3
+    IL_001D: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.GetBaseOdds
+    IL_0022: stloc.2
+    IL_0023: ldloca.s 3
+    IL_0025: ldc.i4.s 50
+    IL_0027: ldc.i4.3
+    IL_0028: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_002D: ldloca.s 3
+    IL_002F: ldstr "Card rarity: Rolled "
+    IL_0034: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0039: ldloca.s 3
+    IL_003B: ldloc.0
+    IL_003C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_0041: ldloca.s 3
+    IL_0043: ldstr ", need < "
+    IL_0048: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_004D: ldloca.s 3
+    IL_004F: ldloc.1
+    IL_0050: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_0055: ldloca.s 3
+    IL_0057: ldstr " for rare (offset = "
+    IL_005C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0061: ldloca.s 3
+    IL_0063: ldarg.2
+    IL_0064: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<>
+    IL_0069: ldloca.s 3
+    IL_006B: ldstr ")"
+    IL_0070: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0075: ldloca.s 3
+    IL_0077: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_007C: ldc.i4.2
+    IL_007D: call MegaCrit.Sts2.Core.Logging.Log.Info
+    IL_0082: ldloc.0
+    IL_0083: ldloc.1
+    IL_0084: bge.un.s IL_0088
+    IL_0086: ldc.i4.4
+    IL_0087: ret
+    IL_0088: ldloc.0
+    IL_0089: ldloc.2
+    IL_008A: ldloc.1
+    IL_008B: add
+    IL_008C: bge.un.s IL_0090
+    IL_008E: ldc.i4.3
+    IL_008F: ret
+    IL_0090: ldc.i4.2
+    IL_0091: ret
+  METHOD [060010D4] MegaCrit.Sts2.Core.Entities.Cards.CardRarity RollWithBaseOdds(MegaCrit.Sts2.Core.Runs.CardRarityOddsType)
+    locals: 0:Single, 1:Single, 2:Single
+    maxstack=3 codeSize=61
+    IL_0000: ldarg.1
+    IL_0001: ldc.i4.4
+    IL_0002: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.GetBaseOdds
+    IL_0007: stloc.0
+    IL_0008: ldarg.1
+    IL_0009: ldc.i4.3
+    IL_000A: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.GetBaseOdds
+    IL_000F: stloc.1
+    IL_0010: ldarg.0
+    IL_0011: ldfld MegaCrit.Sts2.Core.Odds.AbstractOdds._rng
+    IL_0016: ldc.r4 1
+    IL_001B: callvirt MegaCrit.Sts2.Core.Random.Rng.NextFloat
+    IL_0020: stloc.2
+    IL_0021: ldloc.2
+    IL_0022: ldloc.0
+    IL_0023: bge.un.s IL_0027
+    IL_0025: ldc.i4.4
+    IL_0026: ret
+    IL_0027: ldloc.2
+    IL_0028: ldloc.1
+    IL_0029: ldloc.0
+    IL_002A: add
+    IL_002B: bge.un.s IL_002F
+    IL_002D: ldc.i4.3
+    IL_002E: ret
+    IL_002F: ldc.i4.2
+    IL_0030: ret
+  METHOD [060010D5] static Single GetBaseOdds(MegaCrit.Sts2.Core.Runs.CardRarityOddsType, MegaCrit.Sts2.Core.Entities.Cards.CardRarity)
+    locals: 0:Single, 1:Single
+    maxstack=2 codeSize=372
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.1
+    IL_0002: sub
+    IL_0003: switch (IL_00E1, IL_0021, IL_0061, IL_00A1, IL_011E)
+    IL_001C: br IL_015B
+    IL_0021: ldarg.1
+    IL_0022: ldc.i4.2
+    IL_0023: sub
+    IL_0024: switch (IL_0037, IL_003F, IL_0047)
+    IL_0035: br.s IL_004F
+    IL_0037: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.get_EliteCommonOdds
+    IL_003C: stloc.1
+    IL_003D: br.s IL_005A
+    IL_003F: ldc.r4 0.4
+    IL_0044: stloc.1
+    IL_0045: br.s IL_005A
+    IL_0047: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.get_EliteRareOdds
+    IL_004C: stloc.1
+    IL_004D: br.s IL_005A
+    IL_004F: ldstr "rarity"
+    IL_0054: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0059: throw
+    IL_005A: ldloc.1
+    IL_005B: stloc.0
+    IL_005C: br IL_0166
+    IL_0061: ldarg.1
+    IL_0062: ldc.i4.2
+    IL_0063: sub
+    IL_0064: switch (IL_0077, IL_007F, IL_0087)
+    IL_0075: br.s IL_008F
+    IL_0077: ldc.r4 0
+    IL_007C: stloc.1
+    IL_007D: br.s IL_009A
+    IL_007F: ldc.r4 0
+    IL_0084: stloc.1
+    IL_0085: br.s IL_009A
+    IL_0087: ldc.r4 1
+    IL_008C: stloc.1
+    IL_008D: br.s IL_009A
+    IL_008F: ldstr "rarity"
+    IL_0094: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0099: throw
+    IL_009A: ldloc.1
+    IL_009B: stloc.0
+    IL_009C: br IL_0166
+    IL_00A1: ldarg.1
+    IL_00A2: ldc.i4.2
+    IL_00A3: sub
+    IL_00A4: switch (IL_00B7, IL_00BF, IL_00C7)
+    IL_00B5: br.s IL_00CF
+    IL_00B7: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.get_ShopCommonOdds
+    IL_00BC: stloc.1
+    IL_00BD: br.s IL_00DA
+    IL_00BF: ldc.r4 0.37
+    IL_00C4: stloc.1
+    IL_00C5: br.s IL_00DA
+    IL_00C7: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.get_ShopRareOdds
+    IL_00CC: stloc.1
+    IL_00CD: br.s IL_00DA
+    IL_00CF: ldstr "rarity"
+    IL_00D4: newobj System.ArgumentOutOfRangeException..ctor
+    IL_00D9: throw
+    IL_00DA: ldloc.1
+    IL_00DB: stloc.0
+    IL_00DC: br IL_0166
+    IL_00E1: ldarg.1
+    IL_00E2: ldc.i4.2
+    IL_00E3: sub
+    IL_00E4: switch (IL_00F7, IL_00FF, IL_0107)
+    IL_00F5: br.s IL_010F
+    IL_00F7: ldsfld MegaCrit.Sts2.Core.Odds.CardRarityOdds.regularCommonOdds
+    IL_00FC: stloc.1
+    IL_00FD: br.s IL_011A
+    IL_00FF: ldc.r4 0.37
+    IL_0104: stloc.1
+    IL_0105: br.s IL_011A
+    IL_0107: call MegaCrit.Sts2.Core.Odds.CardRarityOdds.get_RegularRareOdds
+    IL_010C: stloc.1
+    IL_010D: br.s IL_011A
+    IL_010F: ldstr "rarity"
+    IL_0114: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0119: throw
+    IL_011A: ldloc.1
+    IL_011B: stloc.0
+    IL_011C: br.s IL_0166
+    IL_011E: ldarg.1
+    IL_011F: ldc.i4.2
+    IL_0120: sub
+    IL_0121: switch (IL_0134, IL_013C, IL_0144)
+    IL_0132: br.s IL_014C
+    IL_0134: ldc.r4 0.33
+    IL_0139: stloc.1
+    IL_013A: br.s IL_0157
+    IL_013C: ldc.r4 0.33
+    IL_0141: stloc.1
+    IL_0142: br.s IL_0157
+    IL_0144: ldc.r4 0.33
+    IL_0149: stloc.1
+    IL_014A: br.s IL_0157
+    IL_014C: ldstr "rarity"
+    IL_0151: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0156: throw
+    IL_0157: ldloc.1
+    IL_0158: stloc.0
+    IL_0159: br.s IL_0166
+    IL_015B: ldstr "type"
+    IL_0160: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0165: throw
+    IL_0166: ldloc.0
+    IL_0167: ret
+  METHOD [060010D6] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=23
+    IL_0000: ldc.i4.7
+    IL_0001: ldc.r4 0.615
+    IL_0006: ldc.r4 0.6
+    IL_000B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.GetValueIfAscension
+    IL_0010: stsfld MegaCrit.Sts2.Core.Odds.CardRarityOdds.regularCommonOdds
+    IL_0015: ret

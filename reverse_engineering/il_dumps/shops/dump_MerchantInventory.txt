@@ -1,0 +1,444 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory : System.Object ====
+attrs: Public, BeforeFieldInit
+  FIELD _coloredCardTypes : MegaCrit.Sts2.Core.Entities.Cards.CardType[]
+  FIELD _colorlessCardRarities : MegaCrit.Sts2.Core.Entities.Cards.CardRarity[]
+  FIELD _characterCardEntries : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>
+  FIELD _colorlessCardEntries : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>
+  FIELD _relicEntries : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>
+  FIELD _potionEntries : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry>
+  FIELD <CardRemovalEntry>k__BackingField : MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry
+  FIELD <Player>k__BackingField : MegaCrit.Sts2.Core.Entities.Players.Player
+  PROP CharacterCardEntries : System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>
+  PROP ColorlessCardEntries : System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>
+  PROP RelicEntries : System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>
+  PROP PotionEntries : System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry>
+  PROP CardRemovalEntry : MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry
+  PROP Player : MegaCrit.Sts2.Core.Entities.Players.Player
+  PROP AllEntries : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>
+  PROP CardEntries : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>
+  METHOD [0600516B] System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry> get_CharacterCardEntries()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._characterCardEntries
+    IL_0006: ret
+  METHOD [0600516C] System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry> get_ColorlessCardEntries()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._colorlessCardEntries
+    IL_0006: ret
+  METHOD [0600516D] System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry> get_RelicEntries()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._relicEntries
+    IL_0006: ret
+  METHOD [0600516E] System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry> get_PotionEntries()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._potionEntries
+    IL_0006: ret
+  METHOD [0600516F] MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry get_CardRemovalEntry()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.<CardRemovalEntry>k__BackingField
+    IL_0006: ret
+  METHOD [06005170] Void set_CardRemovalEntry(MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.<CardRemovalEntry>k__BackingField
+    IL_0007: ret
+  METHOD [06005171] MegaCrit.Sts2.Core.Entities.Players.Player get_Player()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.<Player>k__BackingField
+    IL_0006: ret
+  METHOD [06005172] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry> get_AllEntries()
+    locals: 0:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>
+    maxstack=4 codeSize=115
+    IL_0000: ldc.i4.4
+    IL_0001: newarr System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldarg.0
+    IL_0009: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_CardEntries
+    IL_000E: stelem.ref
+    IL_000F: dup
+    IL_0010: ldc.i4.1
+    IL_0011: ldarg.0
+    IL_0012: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_RelicEntries
+    IL_0017: stelem.ref
+    IL_0018: dup
+    IL_0019: ldc.i4.2
+    IL_001A: ldarg.0
+    IL_001B: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_PotionEntries
+    IL_0020: stelem.ref
+    IL_0021: dup
+    IL_0022: ldc.i4.3
+    IL_0023: ldarg.0
+    IL_0024: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_CardRemovalEntry
+    IL_0029: brtrue.s IL_0034
+    IL_002B: call System.Array.Empty<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>
+    IL_0030: stloc.0
+    IL_0031: ldloc.0
+    IL_0032: br.s IL_0041
+    IL_0034: ldarg.0
+    IL_0035: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_CardRemovalEntry
+    IL_003A: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>..ctor
+    IL_003F: stloc.0
+    IL_0040: ldloc.0
+    IL_0041: stelem.ref
+    IL_0042: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory/<>c.<>9__22_0
+    IL_0047: dup
+    IL_0048: brtrue.s IL_0061
+    IL_004A: pop
+    IL_004B: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory/<>c.<>9
+    IL_0050: ldftn MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory/<>c.<get_AllEntries>b__22_0
+    IL_0056: newobj System.Func`2<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>>..ctor
+    IL_005B: dup
+    IL_005C: stsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory/<>c.<>9__22_0
+    IL_0061: call System.Linq.Enumerable.SelectMany<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>, MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>
+    IL_0066: ret
+  METHOD [06005173] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry> get_CardEntries()
+    locals: 
+    maxstack=8 codeSize=19
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_CharacterCardEntries
+    IL_0006: ldarg.0
+    IL_0007: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_ColorlessCardEntries
+    IL_000C: call System.Linq.Enumerable.Concat<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>
+    IL_0011: ret
+  METHOD [06005174] Void .ctor(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=59
+    IL_0000: ldarg.0
+    IL_0001: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>..ctor
+    IL_0006: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._characterCardEntries
+    IL_000B: ldarg.0
+    IL_000C: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>..ctor
+    IL_0011: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._colorlessCardEntries
+    IL_0016: ldarg.0
+    IL_0017: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>..ctor
+    IL_001C: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._relicEntries
+    IL_0021: ldarg.0
+    IL_0022: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry>..ctor
+    IL_0027: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._potionEntries
+    IL_002C: ldarg.0
+    IL_002D: call System.Object..ctor
+    IL_0032: ldarg.0
+    IL_0033: ldarg.1
+    IL_0034: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.<Player>k__BackingField
+    IL_0039: ret
+  METHOD [06005175] static MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory CreateForNormalMerchant(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory, 1:System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>, 2:MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry
+    maxstack=3 codeSize=132
+    IL_0000: ldarg.0
+    IL_0001: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory..ctor
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.PopulateCharacterCardEntries
+    IL_000D: ldloc.0
+    IL_000E: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.PopulateColorlessCardEntries
+    IL_0013: ldloc.0
+    IL_0014: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.PopulateRelicEntries
+    IL_0019: ldloc.0
+    IL_001A: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.PopulatePotionEntries
+    IL_001F: ldloc.0
+    IL_0020: ldarg.0
+    IL_0021: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardRemovalEntry..ctor
+    IL_0026: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.set_CardRemovalEntry
+    IL_002B: ldloc.0
+    IL_002C: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_AllEntries
+    IL_0031: callvirt System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>.GetEnumerator
+    IL_0036: stloc.1
+    IL_0037: br.s IL_0052
+    IL_0039: ldloc.1
+    IL_003A: callvirt System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>.get_Current
+    IL_003F: stloc.2
+    IL_0040: ldloc.2
+    IL_0041: ldloc.0
+    IL_0042: ldftn MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.UpdateEntries
+    IL_0048: newobj System.Action`2<MegaCrit.Sts2.Core.Entities.Merchant.PurchaseStatus, MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>..ctor
+    IL_004D: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.add_PurchaseCompleted
+    IL_0052: ldloc.1
+    IL_0053: callvirt System.Collections.IEnumerator.MoveNext
+    IL_0058: brtrue.s IL_0039
+    IL_005A: leave.s IL_0066
+    IL_005C: ldloc.1
+    IL_005D: brfalse.s IL_0065
+    IL_005F: ldloc.1
+    IL_0060: callvirt System.IDisposable.Dispose
+    IL_0065: endfinally
+    IL_0066: ldloc.0
+    IL_0067: ret
+  METHOD [06005176] Void AddRelicEntry(MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._relicEntries
+    IL_0006: ldarg.1
+    IL_0007: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>.Add
+    IL_000C: ret
+  METHOD [06005177] Void PopulateCharacterCardEntries()
+    locals: 0:Int32, 1:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>, 2:Int32, 3:MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry
+    maxstack=5 codeSize=163
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_0006: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_PlayerRng
+    IL_000B: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Shops
+    IL_0010: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._coloredCardTypes
+    IL_0015: ldlen
+    IL_0016: conv.i4
+    IL_0017: callvirt MegaCrit.Sts2.Core.Random.Rng.NextInt
+    IL_001C: stloc.0
+    IL_001D: ldarg.0
+    IL_001E: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_0023: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Character
+    IL_0028: callvirt MegaCrit.Sts2.Core.Models.CharacterModel.get_CardPool
+    IL_002D: ldarg.0
+    IL_002E: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_0033: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_UnlockState
+    IL_0038: ldarg.0
+    IL_0039: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_003E: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0043: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CardMultiplayerConstraint
+    IL_0048: callvirt MegaCrit.Sts2.Core.Models.CardPoolModel.GetUnlockedCards
+    IL_004D: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0052: stloc.1
+    IL_0053: ldc.i4.0
+    IL_0054: stloc.2
+    IL_0055: br.s IL_008C
+    IL_0057: ldarg.0
+    IL_0058: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_005D: ldarg.0
+    IL_005E: ldloc.1
+    IL_005F: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._coloredCardTypes
+    IL_0064: ldloc.2
+    IL_0065: ldelem.i4
+    IL_0066: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry..ctor
+    IL_006B: stloc.3
+    IL_006C: ldloc.3
+    IL_006D: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry.Populate
+    IL_0072: ldarg.0
+    IL_0073: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._characterCardEntries
+    IL_0078: ldloc.3
+    IL_0079: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>.Add
+    IL_007E: ldloc.0
+    IL_007F: ldloc.2
+    IL_0080: bne.un.s IL_0088
+    IL_0082: ldloc.3
+    IL_0083: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry.SetOnSale
+    IL_0088: ldloc.2
+    IL_0089: ldc.i4.1
+    IL_008A: add
+    IL_008B: stloc.2
+    IL_008C: ldloc.2
+    IL_008D: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._coloredCardTypes
+    IL_0092: ldlen
+    IL_0093: conv.i4
+    IL_0094: blt.s IL_0057
+    IL_0096: ret
+  METHOD [06005178] Void PopulateColorlessCardEntries()
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>, 1:MegaCrit.Sts2.Core.Entities.Cards.CardRarity[], 2:Int32, 3:MegaCrit.Sts2.Core.Entities.Cards.CardRarity, 4:MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry
+    maxstack=4 codeSize=116
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.CardPool<MegaCrit.Sts2.Core.Models.CardPools.ColorlessCardPool>
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_000B: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_UnlockState
+    IL_0010: ldarg.0
+    IL_0011: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_0016: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_001B: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CardMultiplayerConstraint
+    IL_0020: callvirt MegaCrit.Sts2.Core.Models.CardPoolModel.GetUnlockedCards
+    IL_0025: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_002A: stloc.0
+    IL_002B: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._colorlessCardRarities
+    IL_0030: stloc.1
+    IL_0031: ldc.i4.0
+    IL_0032: stloc.2
+    IL_0033: br.s IL_0061
+    IL_0035: ldloc.1
+    IL_0036: ldloc.2
+    IL_0037: ldelem.i4
+    IL_0038: stloc.3
+    IL_0039: ldarg.0
+    IL_003A: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_003F: ldarg.0
+    IL_0040: ldloc.0
+    IL_0041: ldloc.3
+    IL_0042: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry..ctor
+    IL_0047: stloc.s 4
+    IL_0049: ldloc.s 4
+    IL_004B: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry.Populate
+    IL_0050: ldarg.0
+    IL_0051: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._colorlessCardEntries
+    IL_0056: ldloc.s 4
+    IL_0058: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantCardEntry>.Add
+    IL_005D: ldloc.2
+    IL_005E: ldc.i4.1
+    IL_005F: add
+    IL_0060: stloc.2
+    IL_0061: ldloc.2
+    IL_0062: ldloc.1
+    IL_0063: ldlen
+    IL_0064: conv.i4
+    IL_0065: blt.s IL_0035
+    IL_0067: ret
+  METHOD [06005179] Void PopulateRelicEntries()
+    locals: 0:MegaCrit.Sts2.Core.Entities.Relics.RelicRarity[], 1:MegaCrit.Sts2.Core.Entities.Relics.RelicRarity[], 2:Int32, 3:MegaCrit.Sts2.Core.Entities.Relics.RelicRarity
+    maxstack=4 codeSize=90
+    IL_0000: ldc.i4.3
+    IL_0001: newarr MegaCrit.Sts2.Core.Entities.Relics.RelicRarity
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldarg.0
+    IL_0009: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_000E: call MegaCrit.Sts2.Core.Factories.RelicFactory.RollRarity
+    IL_0013: stelem.i4
+    IL_0014: dup
+    IL_0015: ldc.i4.1
+    IL_0016: ldarg.0
+    IL_0017: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_001C: call MegaCrit.Sts2.Core.Factories.RelicFactory.RollRarity
+    IL_0021: stelem.i4
+    IL_0022: dup
+    IL_0023: ldc.i4.2
+    IL_0024: ldc.i4.5
+    IL_0025: stelem.i4
+    IL_0026: stloc.0
+    IL_0027: ldloc.0
+    IL_0028: stloc.1
+    IL_0029: ldc.i4.0
+    IL_002A: stloc.2
+    IL_002B: br.s IL_0047
+    IL_002D: ldloc.1
+    IL_002E: ldloc.2
+    IL_002F: ldelem.i4
+    IL_0030: stloc.3
+    IL_0031: ldarg.0
+    IL_0032: ldloc.3
+    IL_0033: ldarg.0
+    IL_0034: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_0039: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry..ctor
+    IL_003E: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.AddRelicEntry
+    IL_0043: ldloc.2
+    IL_0044: ldc.i4.1
+    IL_0045: add
+    IL_0046: stloc.2
+    IL_0047: ldloc.2
+    IL_0048: ldloc.1
+    IL_0049: ldlen
+    IL_004A: conv.i4
+    IL_004B: blt.s IL_002D
+    IL_004D: ret
+  METHOD [0600517A] Void PopulatePotionEntries()
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.PotionModel>, 1:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.PotionModel>, 2:MegaCrit.Sts2.Core.Models.PotionModel
+    maxstack=4 codeSize=136
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_0006: ldc.i4.3
+    IL_0007: ldarg.0
+    IL_0008: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_000D: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_PlayerRng
+    IL_0012: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Shops
+    IL_0017: ldnull
+    IL_0018: call MegaCrit.Sts2.Core.Factories.PotionFactory.CreateRandomPotionsOutOfCombat
+    IL_001D: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0022: stloc.0
+    IL_0023: ldloc.0
+    IL_0024: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.PotionModel>.GetEnumerator
+    IL_0029: stloc.1
+    IL_002A: br.s IL_0050
+    IL_002C: ldloca.s 1
+    IL_002E: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.PotionModel>.get_Current
+    IL_0033: stloc.2
+    IL_0034: ldarg.0
+    IL_0035: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._potionEntries
+    IL_003A: ldloc.2
+    IL_003B: callvirt MegaCrit.Sts2.Core.Models.PotionModel.ToMutable
+    IL_0040: ldarg.0
+    IL_0041: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_Player
+    IL_0046: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry..ctor
+    IL_004B: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry>.Add
+    IL_0050: ldloca.s 1
+    IL_0052: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.PotionModel>.MoveNext
+    IL_0057: brtrue.s IL_002C
+    IL_0059: leave.s IL_0069
+    IL_005B: ldloca.s 1
+    IL_005D: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0063: callvirt System.IDisposable.Dispose
+    IL_0068: endfinally
+    IL_0069: ret
+  METHOD [0600517B] Void UpdateEntries(MegaCrit.Sts2.Core.Entities.Merchant.PurchaseStatus, MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry)
+    locals: 0:System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>, 1:MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry
+    maxstack=1 codeSize=76
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_AllEntries
+    IL_0006: callvirt System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>.GetEnumerator
+    IL_000B: stloc.0
+    IL_000C: br.s IL_001B
+    IL_000E: ldloc.0
+    IL_000F: callvirt System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>.get_Current
+    IL_0014: stloc.1
+    IL_0015: ldloc.1
+    IL_0016: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.OnMerchantInventoryUpdated
+    IL_001B: ldloc.0
+    IL_001C: callvirt System.Collections.IEnumerator.MoveNext
+    IL_0021: brtrue.s IL_000E
+    IL_0023: leave.s IL_002F
+    IL_0025: ldloc.0
+    IL_0026: brfalse.s IL_002E
+    IL_0028: ldloc.0
+    IL_0029: callvirt System.IDisposable.Dispose
+    IL_002E: endfinally
+    IL_002F: ret
+  METHOD [0600517C] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=43
+    IL_0000: ldc.i4.5
+    IL_0001: newarr MegaCrit.Sts2.Core.Entities.Cards.CardType
+    IL_0006: dup
+    IL_0007: ldtoken <PrivateImplementationDetails>.9380B9AE0461A93930DBE4482F6D13CFFEB60569C290DC77274EA0C2326E85AC
+    IL_000C: call System.Runtime.CompilerServices.RuntimeHelpers.InitializeArray
+    IL_0011: stsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._coloredCardTypes
+    IL_0016: ldc.i4.2
+    IL_0017: newarr MegaCrit.Sts2.Core.Entities.Cards.CardRarity
+    IL_001C: dup
+    IL_001D: ldc.i4.0
+    IL_001E: ldc.i4.3
+    IL_001F: stelem.i4
+    IL_0020: dup
+    IL_0021: ldc.i4.1
+    IL_0022: ldc.i4.4
+    IL_0023: stelem.i4
+    IL_0024: stsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory._colorlessCardRarities
+    IL_0029: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory/<>c
+  FIELD <>9__22_0 : System.Func`2<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>>
+  METHOD [0600B098] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory/<>c.<>9
+    IL_000A: ret
+  METHOD [0600B099] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600B09A] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry> <get_AllEntries>b__22_0(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry>)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldarg.1
+    IL_0001: ret

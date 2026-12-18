@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>尖塔观星台 · 杀戮尖塔 2 路线预测</title>
+<link rel="icon" href="/sky.svg">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+<script defer src="/water.js"></script>
+</head>
+<body class="at-home">
+<canvas id="water" aria-hidden="true"></canvas>
+<section id="home" aria-label="尖塔观星台首页">
+  <div id="intro">
+    <h1 id="title">尖塔观星台</h1>
+    <div id="overview" aria-live="polite">正在读取存档</div>
+    <div class="entrances">
+      <button id="enterRoutes"><i data-icon="route"></i>路线预测</button>
+      <button id="enterSearch"><i data-icon="search"></i>按牌找路</button>
+    </div>
+    <div id="homeSave">
+      <div class="dropdown"><select id="modePicker" aria-label="选择存档"><option value="single">单人存档</option><option value="multi">多人存档</option></select><i data-icon="down"></i></div>
+      <div class="dropdown" id="homePlayer" hidden><select id="playerPicker" aria-label="选择玩家"></select><i data-icon="down"></i></div>
+    </div>
+    <nav aria-label="首页工具">
+      <button id="readAgain" aria-label="重新读取" title="重新读取"><i data-icon="reset"></i></button>
+      <button id="preferences" aria-label="设置" title="设置"><i data-icon="settings"></i></button>
+      <button id="about" aria-label="说明" title="说明"><i data-icon="help"></i></button>
+    </nav>
+    <div id="syncStatus">本地存档 · 只读同步</div>
+  </div>
+</section>
+<header><div class="wrap topbar">
+  <button id="backHome" class="brand" title="回到首页"><svg class="icon"><use href="/icons.svg#logo"/></svg>尖塔观星台</button>
+  <div class="top-actions"><button id="settings" title="预测设置" aria-label="预测设置"><i data-icon="settings"></i></button><button id="help" title="使用说明" aria-label="使用说明"><i data-icon="help"></i></button>
+  <div class="modes" aria-label="存档类型"><button id="single">单人存档</button><button id="multi">多人存档</button></div>
+  <button id="refresh" class="square" title="重新读取存档" aria-label="重新读取存档"><i data-icon="reset"></i></button></div>
+</div></header>
+<nav id="dock" aria-label="页面导航">
+  <button id="homeLink"><i data-icon="home"></i>首页</button>
+  <button id="forecast" class="active"><i data-icon="route"></i>路线预测</button>
+  <button id="finder"><i data-icon="search"></i>按牌找路</button>
+</nav>
+<main class="wrap">
+ <section id="hero"><div id="context"></div><div id="profile"></div></section>
+ <div id="notes"></div>
+ <div id="workspace" hidden>
+  <aside class="panel">
+   <div class="bar mapbar"><h2><i data-icon="map"></i>本幕地图</h2><span id="routeCount"></span><button id="resetPins" class="link">清除选点</button></div>
+   <div id="map"></div>
+   <div id="legend"></div>
+  </aside>
+  <section class="panel timeline" id="timeline">
+   <div class="bar" id="routeBar"></div>
+   <div class="controls" id="options"></div>
+   <div id="list" tabindex="0" aria-label="逐层预测"></div>
+  </section>
+ <section class="panel" id="searchPage" hidden>
+  <div class="searchbar">
+   <h2>按牌找路</h2>
+   <label class="input"><i data-icon="search"></i><input type="search" id="query" placeholder="输入中文牌名或卡牌 ID" autocomplete="off"></label>
+   <select id="source" aria-label="卡牌来源"><option value="">全部来源</option><option value="fight">战斗奖励</option><option value="event">事件</option><option value="shop">商店</option></select>
+   <select id="rarity" aria-label="卡牌稀有度"><option value="">全部稀有度</option><option value="Rare">稀有</option><option value="Uncommon">罕见</option><option value="Common">普通</option></select>
+   <label><input id="upgraded" type="checkbox">已升级</label>
+   <label><input id="certain" type="checkbox">排除推测</label>
+  </div>
+  <div id="matches"></div><div id="results"></div><div id="pagination"></div>
+ </section>
+ </div>
+ <div id="empty" class="panel" hidden></div>
+ <footer><button class="link" id="scope">查看推演范围</button></footer>
+</main>
+<dialog id="modal"><div class="bar"><h2 id="modalTitle"></h2><button class="square" id="close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="loading" role="status"><span>正在推演路线…</span></div>
+</body></html>

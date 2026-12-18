@@ -1,0 +1,39 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Encounters.InfestedPrismsElite : MegaCrit.Sts2.Core.Models.EncounterModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  PROP RoomType : MegaCrit.Sts2.Core.Rooms.RoomType
+  PROP ExtraAssetPaths : System.Collections.Generic.IEnumerable`1<String>
+  PROP AllPossibleMonsters : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel>
+  METHOD [0600383D] virtual MegaCrit.Sts2.Core.Rooms.RoomType get_RoomType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.2
+    IL_0001: ret
+  METHOD [0600383E] virtual System.Collections.Generic.IEnumerable`1<String> get_ExtraAssetPaths()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Affliction<MegaCrit.Sts2.Core.Models.Afflictions.Tainted>
+    IL_0005: callvirt MegaCrit.Sts2.Core.Models.AfflictionModel.get_OverlayPath
+    IL_000A: newobj <>z__ReadOnlySingleElementList`1<String>..ctor
+    IL_000F: ret
+  METHOD [0600383F] virtual System.Collections.Generic.IReadOnlyList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>> GenerateMonsters()
+    locals: 
+    maxstack=8 codeSize=23
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.InfestedPrism>
+    IL_0005: callvirt MegaCrit.Sts2.Core.Models.MonsterModel.ToMutable
+    IL_000A: ldnull
+    IL_000B: newobj System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>..ctor
+    IL_0010: newobj <>z__ReadOnlySingleElementList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>..ctor
+    IL_0015: ret
+  METHOD [06003840] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel> get_AllPossibleMonsters()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.InfestedPrism>
+    IL_0005: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Models.MonsterModel>..ctor
+    IL_000A: ret
+  METHOD [06003841] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EncounterModel..ctor
+    IL_0006: ret

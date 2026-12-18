@@ -1,0 +1,237 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal : MegaCrit.Sts2.Core.Models.EncounterModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD _workerValidCounts : System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>
+  FIELD _slotNames : String[]
+  PROP Tags : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag>
+  PROP RoomType : MegaCrit.Sts2.Core.Rooms.RoomType
+  PROP HasScene : Boolean
+  PROP AllPossibleMonsters : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel>
+  METHOD [06003792] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag> get_Tags()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldc.i4.7
+    IL_0001: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag>..ctor
+    IL_0006: ret
+  METHOD [06003793] virtual MegaCrit.Sts2.Core.Rooms.RoomType get_RoomType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06003794] virtual Boolean get_HasScene()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06003795] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel> get_AllPossibleMonsters()
+    locals: 0:System.Collections.Generic.Dictionary`2/KeyCollection<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>, 1:Int32, 2:MegaCrit.Sts2.Core.Models.MonsterModel[], 3:System.Collections.Generic.Dictionary`2/KeyCollection/Enumerator<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>, 4:MegaCrit.Sts2.Core.Models.MonsterModel
+    maxstack=3 codeSize=124
+    IL_0000: ldsfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal._workerValidCounts
+    IL_0005: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.get_Keys
+    IL_000A: stloc.0
+    IL_000B: ldc.i4.0
+    IL_000C: stloc.1
+    IL_000D: ldc.i4.1
+    IL_000E: ldloc.0
+    IL_000F: callvirt System.Collections.Generic.Dictionary`2/KeyCollection<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.get_Count
+    IL_0014: add
+    IL_0015: newarr MegaCrit.Sts2.Core.Models.MonsterModel
+    IL_001A: stloc.2
+    IL_001B: ldloc.0
+    IL_001C: callvirt System.Collections.Generic.Dictionary`2/KeyCollection<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.GetEnumerator
+    IL_0021: stloc.3
+    IL_0022: br.s IL_0036
+    IL_0024: ldloca.s 3
+    IL_0026: call System.Collections.Generic.Dictionary`2/KeyCollection/Enumerator<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.get_Current
+    IL_002B: stloc.s 4
+    IL_002D: ldloc.2
+    IL_002E: ldloc.1
+    IL_002F: ldloc.s 4
+    IL_0031: stelem.ref
+    IL_0032: ldloc.1
+    IL_0033: ldc.i4.1
+    IL_0034: add
+    IL_0035: stloc.1
+    IL_0036: ldloca.s 3
+    IL_0038: call System.Collections.Generic.Dictionary`2/KeyCollection/Enumerator<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.MoveNext
+    IL_003D: brtrue.s IL_0024
+    IL_003F: leave.s IL_004F
+    IL_0041: ldloca.s 3
+    IL_0043: constrained. System.Collections.Generic.Dictionary`2/KeyCollection/Enumerator<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>
+    IL_0049: callvirt System.IDisposable.Dispose
+    IL_004E: endfinally
+    IL_004F: ldloc.2
+    IL_0050: ldloc.1
+    IL_0051: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.BowlbugRock>
+    IL_0056: stelem.ref
+    IL_0057: ldloc.2
+    IL_0058: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Models.MonsterModel>..ctor
+    IL_005D: ret
+  METHOD [06003796] virtual System.Collections.Generic.IReadOnlyList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>> GenerateMonsters()
+    locals: 0:MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_0, 1:System.Collections.Generic.List`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>, 2:Int32, 3:System.Span`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>, 4:Int32, 5:Int32, 6:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.MonsterModel>, 7:MegaCrit.Sts2.Core.Models.MonsterModel, 8:System.Func`2<MegaCrit.Sts2.Core.Models.MonsterModel, Boolean>
+    maxstack=5 codeSize=220
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_0..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.MonsterModel>..ctor
+    IL_000C: stfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_0.currentWorkers
+    IL_0011: ldc.i4.1
+    IL_0012: stloc.2
+    IL_0013: ldloc.2
+    IL_0014: newobj System.Collections.Generic.List`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>..ctor
+    IL_0019: dup
+    IL_001A: ldloc.2
+    IL_001B: call System.Runtime.InteropServices.CollectionsMarshal.SetCount<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>
+    IL_0020: dup
+    IL_0021: call System.Runtime.InteropServices.CollectionsMarshal.AsSpan<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>
+    IL_0026: stloc.3
+    IL_0027: ldc.i4.0
+    IL_0028: stloc.s 4
+    IL_002A: ldloca.s 3
+    IL_002C: ldloc.s 4
+    IL_002E: call System.Span`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>.get_Item
+    IL_0033: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.BowlbugRock>
+    IL_0038: callvirt MegaCrit.Sts2.Core.Models.MonsterModel.ToMutable
+    IL_003D: ldsfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal._slotNames
+    IL_0042: ldc.i4.0
+    IL_0043: ldelem.ref
+    IL_0044: newobj System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>..ctor
+    IL_0049: stobj System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>
+    IL_004E: stloc.1
+    IL_004F: ldc.i4.0
+    IL_0050: stloc.s 5
+    IL_0052: br.s IL_00C9
+    IL_0054: ldsfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal._workerValidCounts
+    IL_0059: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.get_Keys
+    IL_005E: ldloc.0
+    IL_005F: ldfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_0.<>9__0
+    IL_0064: dup
+    IL_0065: brtrue.s IL_007F
+    IL_0067: pop
+    IL_0068: ldloc.0
+    IL_0069: ldloc.0
+    IL_006A: ldftn MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_0.<GenerateMonsters>b__0
+    IL_0070: newobj System.Func`2<MegaCrit.Sts2.Core.Models.MonsterModel, Boolean>..ctor
+    IL_0075: dup
+    IL_0076: stloc.s 8
+    IL_0078: stfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_0.<>9__0
+    IL_007D: ldloc.s 8
+    IL_007F: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Models.MonsterModel>
+    IL_0084: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.MonsterModel>
+    IL_0089: stloc.s 6
+    IL_008B: ldarg.0
+    IL_008C: call MegaCrit.Sts2.Core.Models.EncounterModel.get_Rng
+    IL_0091: ldloc.s 6
+    IL_0093: callvirt MegaCrit.Sts2.Core.Random.Rng.NextItem<MegaCrit.Sts2.Core.Models.MonsterModel>
+    IL_0098: stloc.s 7
+    IL_009A: ldloc.0
+    IL_009B: ldfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_0.currentWorkers
+    IL_00A0: ldloc.s 7
+    IL_00A2: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.MonsterModel>.Add
+    IL_00A7: ldloc.1
+    IL_00A8: ldloc.s 7
+    IL_00AA: callvirt MegaCrit.Sts2.Core.Models.MonsterModel.ToMutable
+    IL_00AF: ldsfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal._slotNames
+    IL_00B4: ldloc.s 5
+    IL_00B6: ldc.i4.1
+    IL_00B7: add
+    IL_00B8: ldelem.ref
+    IL_00B9: newobj System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>..ctor
+    IL_00BE: callvirt System.Collections.Generic.List`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>.Add
+    IL_00C3: ldloc.s 5
+    IL_00C5: ldc.i4.1
+    IL_00C6: add
+    IL_00C7: stloc.s 5
+    IL_00C9: ldloc.s 5
+    IL_00CB: ldc.i4.2
+    IL_00CC: blt.s IL_0054
+    IL_00CE: ldloc.1
+    IL_00CF: ret
+  METHOD [06003797] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EncounterModel..ctor
+    IL_0006: ret
+  METHOD [06003798] static Void .cctor()
+    locals: 
+    maxstack=4 codeSize=94
+    IL_0000: newobj System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>..ctor
+    IL_0005: dup
+    IL_0006: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.BowlbugEgg>
+    IL_000B: ldc.i4.1
+    IL_000C: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.Add
+    IL_0011: dup
+    IL_0012: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.BowlbugSilk>
+    IL_0017: ldc.i4.1
+    IL_0018: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.Add
+    IL_001D: dup
+    IL_001E: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.BowlbugNectar>
+    IL_0023: ldc.i4.1
+    IL_0024: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.Add
+    IL_0029: stsfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal._workerValidCounts
+    IL_002E: ldc.i4.3
+    IL_002F: newarr System.String
+    IL_0034: dup
+    IL_0035: ldc.i4.0
+    IL_0036: ldstr "first"
+    IL_003B: stelem.ref
+    IL_003C: dup
+    IL_003D: ldc.i4.1
+    IL_003E: ldstr "middle"
+    IL_0043: stelem.ref
+    IL_0044: dup
+    IL_0045: ldc.i4.2
+    IL_0046: ldstr "last"
+    IL_004B: stelem.ref
+    IL_004C: stsfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal._slotNames
+    IL_0051: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD currentWorkers : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.MonsterModel>
+  FIELD <>9__0 : System.Func`2<MegaCrit.Sts2.Core.Models.MonsterModel, Boolean>
+  METHOD [0600A75F] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600A760] Boolean <GenerateMonsters>b__0(MegaCrit.Sts2.Core.Models.MonsterModel)
+    locals: 0:MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_1
+    maxstack=3 codeSize=67
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_1..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_1.r
+    IL_000D: ldarg.0
+    IL_000E: ldfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_0.currentWorkers
+    IL_0013: ldloc.0
+    IL_0014: ldftn MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_1.<GenerateMonsters>b__1
+    IL_001A: newobj System.Func`2<MegaCrit.Sts2.Core.Models.MonsterModel, Boolean>..ctor
+    IL_001F: call System.Linq.Enumerable.Count<MegaCrit.Sts2.Core.Models.MonsterModel>
+    IL_0024: ldsfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal._workerValidCounts
+    IL_0029: ldloc.0
+    IL_002A: ldfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_1.r
+    IL_002F: callvirt System.Collections.Generic.Dictionary`2<MegaCrit.Sts2.Core.Models.MonsterModel, Int32>.get_Item
+    IL_0034: clt
+    IL_0036: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_1 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD r : MegaCrit.Sts2.Core.Models.MonsterModel
+  METHOD [0600A761] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600A762] Boolean <GenerateMonsters>b__1(MegaCrit.Sts2.Core.Models.MonsterModel)
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.1
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Models.Encounters.BowlbugsNormal/<>c__DisplayClass10_1.r
+    IL_0007: ceq
+    IL_0009: ret

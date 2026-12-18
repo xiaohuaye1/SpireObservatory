@@ -1,0 +1,225 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Rewards.LinkedRewardSet : MegaCrit.Sts2.Core.Rewards.Reward ====
+attrs: Public, BeforeFieldInit
+  FIELD _rewards : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>
+  PROP RewardType : MegaCrit.Sts2.Core.Rewards.RewardType
+  PROP RewardsSetIndex : Int32
+  PROP HoverTipTitle : MegaCrit.Sts2.Core.Localization.LocString
+  PROP HoverTipDesc : MegaCrit.Sts2.Core.Localization.LocString
+  PROP HoverTip : MegaCrit.Sts2.Core.HoverTips.HoverTip
+  PROP Rewards : System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Rewards.Reward>
+  PROP IsPopulated : Boolean
+  PROP Description : MegaCrit.Sts2.Core.Localization.LocString
+  METHOD [06000F58] virtual MegaCrit.Sts2.Core.Rewards.RewardType get_RewardType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.0
+    IL_0001: ret
+  METHOD [06000F59] virtual Int32 get_RewardsSetIndex()
+    locals: 
+    maxstack=8 codeSize=44
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Rewards.LinkedRewardSet.get_Rewards
+    IL_0006: ldsfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c.<>9__3_0
+    IL_000B: dup
+    IL_000C: brtrue.s IL_0025
+    IL_000E: pop
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c.<>9
+    IL_0014: ldftn MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c.<get_RewardsSetIndex>b__3_0
+    IL_001A: newobj System.Func`2<MegaCrit.Sts2.Core.Rewards.Reward, Int32>..ctor
+    IL_001F: dup
+    IL_0020: stsfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c.<>9__3_0
+    IL_0025: call System.Linq.Enumerable.Max<>
+    IL_002A: ret
+  METHOD [06000F5A] static MegaCrit.Sts2.Core.Localization.LocString get_HoverTipTitle()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldstr "static_hover_tips"
+    IL_0005: ldstr "LINKED_REWARDS.title"
+    IL_000A: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_000F: ret
+  METHOD [06000F5B] static MegaCrit.Sts2.Core.Localization.LocString get_HoverTipDesc()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldstr "static_hover_tips"
+    IL_0005: ldstr "LINKED_REWARDS.description"
+    IL_000A: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_000F: ret
+  METHOD [06000F5C] static MegaCrit.Sts2.Core.HoverTips.HoverTip get_HoverTip()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: call MegaCrit.Sts2.Core.Rewards.LinkedRewardSet.get_HoverTipTitle
+    IL_0005: call MegaCrit.Sts2.Core.Rewards.LinkedRewardSet.get_HoverTipDesc
+    IL_000A: ldnull
+    IL_000B: newobj MegaCrit.Sts2.Core.HoverTips.HoverTip..ctor
+    IL_0010: ret
+  METHOD [06000F5D] System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Rewards.Reward> get_Rewards()
+    locals: 
+    maxstack=8 codeSize=13
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet._rewards
+    IL_0006: call System.Linq.Enumerable.ToList<>
+    IL_000B: ret
+  METHOD [06000F5E] Void .ctor(System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>, MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 0:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>, 1:MegaCrit.Sts2.Core.Rewards.Reward
+    maxstack=2 codeSize=100
+    IL_0000: ldarg.0
+    IL_0001: ldarg.2
+    IL_0002: call MegaCrit.Sts2.Core.Rewards.Reward..ctor
+    IL_0007: ldarg.0
+    IL_0008: ldarg.1
+    IL_0009: stfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet._rewards
+    IL_000E: ldarg.0
+    IL_000F: ldfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet._rewards
+    IL_0014: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>.GetEnumerator
+    IL_0019: stloc.0
+    IL_001A: br.s IL_002B
+    IL_001C: ldloca.s 0
+    IL_001E: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>.get_Current
+    IL_0023: stloc.1
+    IL_0024: ldloc.1
+    IL_0025: ldarg.0
+    IL_0026: callvirt MegaCrit.Sts2.Core.Rewards.Reward.set_ParentRewardSet
+    IL_002B: ldloca.s 0
+    IL_002D: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>.MoveNext
+    IL_0032: brtrue.s IL_001C
+    IL_0034: leave.s IL_0044
+    IL_0036: ldloca.s 0
+    IL_0038: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>
+    IL_003E: callvirt System.IDisposable.Dispose
+    IL_0043: endfinally
+    IL_0044: ret
+  METHOD [06000F5F] virtual Boolean get_IsPopulated()
+    locals: 
+    maxstack=8 codeSize=44
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet._rewards
+    IL_0006: ldsfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c.<>9__15_0
+    IL_000B: dup
+    IL_000C: brtrue.s IL_0025
+    IL_000E: pop
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c.<>9
+    IL_0014: ldftn MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c.<get_IsPopulated>b__15_0
+    IL_001A: newobj System.Func`2<MegaCrit.Sts2.Core.Rewards.Reward, Boolean>..ctor
+    IL_001F: dup
+    IL_0020: stsfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c.<>9__15_0
+    IL_0025: call System.Linq.Enumerable.All<>
+    IL_002A: ret
+  METHOD [06000F60] virtual Void Populate()
+    locals: 0:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>, 1:MegaCrit.Sts2.Core.Rewards.Reward
+    maxstack=1 codeSize=84
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet._rewards
+    IL_0006: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>.GetEnumerator
+    IL_000B: stloc.0
+    IL_000C: br.s IL_001C
+    IL_000E: ldloca.s 0
+    IL_0010: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>.get_Current
+    IL_0015: stloc.1
+    IL_0016: ldloc.1
+    IL_0017: callvirt MegaCrit.Sts2.Core.Rewards.Reward.Populate
+    IL_001C: ldloca.s 0
+    IL_001E: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>.MoveNext
+    IL_0023: brtrue.s IL_000E
+    IL_0025: leave.s IL_0035
+    IL_0027: ldloca.s 0
+    IL_0029: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>
+    IL_002F: callvirt System.IDisposable.Dispose
+    IL_0034: endfinally
+    IL_0035: ret
+  METHOD [06000F61] Void RemoveReward(MegaCrit.Sts2.Core.Rewards.Reward)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet._rewards
+    IL_0006: ldarg.1
+    IL_0007: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>.Remove
+    IL_000C: pop
+    IL_000D: ret
+  METHOD [06000F62] virtual System.Threading.Tasks.Task`1<Boolean> OnSelect()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldc.i4.1
+    IL_0001: call System.Threading.Tasks.Task.FromResult<>
+    IL_0006: ret
+  METHOD [06000F63] virtual Void OnSkipped()
+    locals: 0:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>, 1:MegaCrit.Sts2.Core.Rewards.Reward
+    maxstack=1 codeSize=84
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet._rewards
+    IL_0006: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>.GetEnumerator
+    IL_000B: stloc.0
+    IL_000C: br.s IL_001C
+    IL_000E: ldloca.s 0
+    IL_0010: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>.get_Current
+    IL_0015: stloc.1
+    IL_0016: ldloc.1
+    IL_0017: callvirt MegaCrit.Sts2.Core.Rewards.Reward.OnSkipped
+    IL_001C: ldloca.s 0
+    IL_001E: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>.MoveNext
+    IL_0023: brtrue.s IL_000E
+    IL_0025: leave.s IL_0035
+    IL_0027: ldloca.s 0
+    IL_0029: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>
+    IL_002F: callvirt System.IDisposable.Dispose
+    IL_0034: endfinally
+    IL_0035: ret
+  METHOD [06000F64] virtual Void MarkContentAsSeen()
+    locals: 0:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>, 1:MegaCrit.Sts2.Core.Rewards.Reward
+    maxstack=1 codeSize=84
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet._rewards
+    IL_0006: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>.GetEnumerator
+    IL_000B: stloc.0
+    IL_000C: br.s IL_001C
+    IL_000E: ldloca.s 0
+    IL_0010: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>.get_Current
+    IL_0015: stloc.1
+    IL_0016: ldloc.1
+    IL_0017: callvirt MegaCrit.Sts2.Core.Rewards.Reward.MarkContentAsSeen
+    IL_001C: ldloca.s 0
+    IL_001E: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>.MoveNext
+    IL_0023: brtrue.s IL_000E
+    IL_0025: leave.s IL_0035
+    IL_0027: ldloca.s 0
+    IL_0029: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Rewards.Reward>
+    IL_002F: callvirt System.IDisposable.Dispose
+    IL_0034: endfinally
+    IL_0035: ret
+  METHOD [06000F65] virtual MegaCrit.Sts2.Core.Localization.LocString get_Description()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldstr "gameplay_ui"
+    IL_0005: ldstr "COMBAT_REWARD_LINKED"
+    IL_000A: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_000F: ret
+
+==== TYPE MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c
+  FIELD <>9__3_0 : System.Func`2<MegaCrit.Sts2.Core.Rewards.Reward, Int32>
+  FIELD <>9__15_0 : System.Func`2<MegaCrit.Sts2.Core.Rewards.Reward, Boolean>
+  METHOD [06009985] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Rewards.LinkedRewardSet/<>c.<>9
+    IL_000A: ret
+  METHOD [06009986] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [06009987] Int32 <get_RewardsSetIndex>b__3_0(MegaCrit.Sts2.Core.Rewards.Reward)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Rewards.Reward.get_RewardsSetIndex
+    IL_0006: ret
+  METHOD [06009988] Boolean <get_IsPopulated>b__15_0(MegaCrit.Sts2.Core.Rewards.Reward)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Rewards.Reward.get_IsPopulated
+    IL_0006: ret

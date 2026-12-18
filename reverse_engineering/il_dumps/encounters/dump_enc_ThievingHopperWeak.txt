@@ -1,0 +1,44 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Encounters.ThievingHopperWeak : MegaCrit.Sts2.Core.Models.EncounterModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  PROP RoomType : MegaCrit.Sts2.Core.Rooms.RoomType
+  PROP Tags : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag>
+  PROP IsWeak : Boolean
+  PROP AllPossibleMonsters : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel>
+  METHOD [06003964] virtual MegaCrit.Sts2.Core.Rooms.RoomType get_RoomType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06003965] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag> get_Tags()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldc.i4.6
+    IL_0001: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Entities.Encounters.EncounterTag>..ctor
+    IL_0006: ret
+  METHOD [06003966] virtual Boolean get_IsWeak()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06003967] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel> get_AllPossibleMonsters()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.ThievingHopper>
+    IL_0005: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Models.MonsterModel>..ctor
+    IL_000A: ret
+  METHOD [06003968] virtual System.Collections.Generic.IReadOnlyList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>> GenerateMonsters()
+    locals: 
+    maxstack=8 codeSize=23
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.ThievingHopper>
+    IL_0005: callvirt MegaCrit.Sts2.Core.Models.MonsterModel.ToMutable
+    IL_000A: ldnull
+    IL_000B: newobj System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>..ctor
+    IL_0010: newobj <>z__ReadOnlySingleElementList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>..ctor
+    IL_0015: ret
+  METHOD [06003969] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EncounterModel..ctor
+    IL_0006: ret

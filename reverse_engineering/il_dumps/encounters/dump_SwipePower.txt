@@ -1,0 +1,260 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Powers.SwipePower : MegaCrit.Sts2.Core.Models.PowerModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD _stolenCard : MegaCrit.Sts2.Core.Models.CardModel
+  PROP Type : MegaCrit.Sts2.Core.Entities.Powers.PowerType
+  PROP StackType : MegaCrit.Sts2.Core.Entities.Powers.PowerStackType
+  PROP InstanceType : MegaCrit.Sts2.Core.Entities.Powers.PowerInstanceType
+  PROP StolenCard : MegaCrit.Sts2.Core.Models.CardModel
+  PROP ExtraHoverTips : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+  METHOD [06002926] virtual MegaCrit.Sts2.Core.Entities.Powers.PowerType get_Type()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06002927] virtual MegaCrit.Sts2.Core.Entities.Powers.PowerStackType get_StackType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.2
+    IL_0001: ret
+  METHOD [06002928] virtual MegaCrit.Sts2.Core.Entities.Powers.PowerInstanceType get_InstanceType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06002929] MegaCrit.Sts2.Core.Models.CardModel get_StolenCard()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower._stolenCard
+    IL_0006: ret
+  METHOD [0600292A] Void set_StolenCard(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower._stolenCard
+    IL_000D: ret
+  METHOD [0600292B] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip> get_ExtraHoverTips()
+    locals: 
+    maxstack=8 codeSize=33
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.Powers.SwipePower.get_StolenCard
+    IL_0006: brtrue.s IL_000E
+    IL_0008: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_000D: ret
+    IL_000E: ldarg.0
+    IL_000F: call MegaCrit.Sts2.Core.Models.Powers.SwipePower.get_StolenCard
+    IL_0014: ldc.i4.0
+    IL_0015: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromCard
+    IL_001A: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip>..ctor
+    IL_001F: ret
+  METHOD [0600292C] virtual System.Threading.Tasks.Task BeforeDeath(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+    locals: 0:MegaCrit.Sts2.Core.Runs.IRunState, 1:MegaCrit.Sts2.Core.Rewards.SpecialCardReward
+    maxstack=3 codeSize=210
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.PowerModel.get_Owner
+    IL_0006: ldarg.1
+    IL_0007: beq.s IL_000F
+    IL_0009: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_000E: ret
+    IL_000F: ldarg.0
+    IL_0010: call MegaCrit.Sts2.Core.Models.Powers.SwipePower.get_StolenCard
+    IL_0015: dup
+    IL_0016: brtrue.s IL_001C
+    IL_0018: pop
+    IL_0019: ldnull
+    IL_001A: br.s IL_0021
+    IL_001C: call MegaCrit.Sts2.Core.Models.CardModel.get_DeckVersion
+    IL_0021: brtrue.s IL_0029
+    IL_0023: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_0028: ret
+    IL_0029: ldarg.0
+    IL_002A: call MegaCrit.Sts2.Core.Models.PowerModel.get_CombatState
+    IL_002F: callvirt MegaCrit.Sts2.Core.Combat.ICombatState.get_RunState
+    IL_0034: stloc.0
+    IL_0035: ldloc.0
+    IL_0036: ldarg.0
+    IL_0037: call MegaCrit.Sts2.Core.Models.Powers.SwipePower.get_StolenCard
+    IL_003C: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_DeckVersion
+    IL_0041: ldarg.0
+    IL_0042: call MegaCrit.Sts2.Core.Models.PowerModel.get_Target
+    IL_0047: callvirt MegaCrit.Sts2.Core.Entities.Creatures.Creature.get_Player
+    IL_004C: callvirt MegaCrit.Sts2.Core.Runs.ICardScope.AddCard
+    IL_0051: ldarg.0
+    IL_0052: call MegaCrit.Sts2.Core.Models.Powers.SwipePower.get_StolenCard
+    IL_0057: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_DeckVersion
+    IL_005C: ldarg.0
+    IL_005D: call MegaCrit.Sts2.Core.Models.PowerModel.get_Target
+    IL_0062: callvirt MegaCrit.Sts2.Core.Entities.Creatures.Creature.get_Player
+    IL_0067: newobj MegaCrit.Sts2.Core.Rewards.SpecialCardReward..ctor
+    IL_006C: stloc.1
+    IL_006D: ldloc.1
+    IL_006E: call MegaCrit.Sts2.Core.Models.ModelDb.Encounter<MegaCrit.Sts2.Core.Models.Encounters.ThievingHopperWeak>
+    IL_0073: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0078: callvirt MegaCrit.Sts2.Core.Rewards.SpecialCardReward.SetCustomDescriptionEncounterSource
+    IL_007D: ldloc.0
+    IL_007E: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentRoom
+    IL_0083: castclass MegaCrit.Sts2.Core.Rooms.CombatRoom
+    IL_0088: ldarg.0
+    IL_0089: call MegaCrit.Sts2.Core.Models.PowerModel.get_Target
+    IL_008E: callvirt MegaCrit.Sts2.Core.Entities.Creatures.Creature.get_Player
+    IL_0093: ldloc.1
+    IL_0094: callvirt MegaCrit.Sts2.Core.Rooms.CombatRoom.AddExtraReward
+    IL_0099: ldloc.0
+    IL_009A: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_009F: dup
+    IL_00A0: brtrue.s IL_00A5
+    IL_00A2: pop
+    IL_00A3: br.s IL_00C0
+    IL_00A5: ldarg.0
+    IL_00A6: call MegaCrit.Sts2.Core.Models.PowerModel.get_Target
+    IL_00AB: callvirt MegaCrit.Sts2.Core.Entities.Creatures.Creature.get_Player
+    IL_00B0: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_00B5: call MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_00BA: ldc.i4.1
+    IL_00BB: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.MarkLootReturned
+    IL_00C0: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_00C5: ret
+  METHOD [0600292D] System.Threading.Tasks.Task Steal(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 0:MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13
+    maxstack=2 codeSize=75
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.card
+    IL_001C: ldloca.s 0
+    IL_001E: ldc.i4.m1
+    IL_001F: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>1__state
+    IL_0024: ldloca.s 0
+    IL_0026: ldflda MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>t__builder
+    IL_002B: ldloca.s 0
+    IL_002D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13>
+    IL_0032: ldloca.s 0
+    IL_0034: ldflda MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>t__builder
+    IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_003E: ret
+  METHOD [0600292E] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.PowerModel..ctor
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Powers.SwipePower
+  FIELD card : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A07E] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Powers.SwipePower, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Exception
+    maxstack=3 codeSize=296
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0086
+    IL_0011: ldloc.1
+    IL_0012: ldarg.0
+    IL_0013: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.card
+    IL_0018: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Owner
+    IL_001D: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Creature
+    IL_0022: call MegaCrit.Sts2.Core.Models.PowerModel.set_Target
+    IL_0027: ldloc.1
+    IL_0028: ldarg.0
+    IL_0029: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.card
+    IL_002E: call MegaCrit.Sts2.Core.Models.Powers.SwipePower.set_StolenCard
+    IL_0033: ldarg.0
+    IL_0034: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.card
+    IL_0039: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_DeckVersion
+    IL_003E: brfalse IL_00DF
+    IL_0043: ldarg.0
+    IL_0044: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.card
+    IL_0049: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_DeckVersion
+    IL_004E: ldc.i4.0
+    IL_004F: call MegaCrit.Sts2.Core.Commands.CardPileCmd.RemoveFromDeck
+    IL_0054: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0059: stloc.2
+    IL_005A: ldloca.s 2
+    IL_005C: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0061: brtrue.s IL_00A2
+    IL_0063: ldarg.0
+    IL_0064: ldc.i4.0
+    IL_0065: dup
+    IL_0066: stloc.0
+    IL_0067: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>1__state
+    IL_006C: ldarg.0
+    IL_006D: ldloc.2
+    IL_006E: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>u__1
+    IL_0073: ldarg.0
+    IL_0074: ldflda MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>t__builder
+    IL_0079: ldloca.s 2
+    IL_007B: ldarg.0
+    IL_007C: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13>
+    IL_0081: leave IL_010B
+    IL_0086: ldarg.0
+    IL_0087: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>u__1
+    IL_008C: stloc.2
+    IL_008D: ldarg.0
+    IL_008E: ldflda MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>u__1
+    IL_0093: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0099: ldarg.0
+    IL_009A: ldc.i4.m1
+    IL_009B: dup
+    IL_009C: stloc.0
+    IL_009D: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>1__state
+    IL_00A2: ldloca.s 2
+    IL_00A4: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00A9: ldarg.0
+    IL_00AA: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.card
+    IL_00AF: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Owner
+    IL_00B4: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_00B9: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_00BE: dup
+    IL_00BF: brtrue.s IL_00C4
+    IL_00C1: pop
+    IL_00C2: br.s IL_00DF
+    IL_00C4: ldarg.0
+    IL_00C5: ldfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.card
+    IL_00CA: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Owner
+    IL_00CF: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_00D4: call MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_00D9: ldc.i4.1
+    IL_00DA: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.MarkLootStolen
+    IL_00DF: leave.s IL_00F8
+    IL_00E1: stloc.3
+    IL_00E2: ldarg.0
+    IL_00E3: ldc.i4.s -2
+    IL_00E5: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>1__state
+    IL_00EA: ldarg.0
+    IL_00EB: ldflda MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>t__builder
+    IL_00F0: ldloc.3
+    IL_00F1: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_00F6: leave.s IL_010B
+    IL_00F8: ldarg.0
+    IL_00F9: ldc.i4.s -2
+    IL_00FB: stfld MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>1__state
+    IL_0100: ldarg.0
+    IL_0101: ldflda MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>t__builder
+    IL_0106: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_010B: ret
+  METHOD [0600A07F] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Powers.SwipePower/<Steal>d__13.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

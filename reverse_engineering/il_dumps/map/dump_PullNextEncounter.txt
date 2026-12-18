@@ -1,0 +1,31 @@
+﻿  METHOD [060017C2] MegaCrit.Sts2.Core.Models.EncounterModel PullNextEncounter(MegaCrit.Sts2.Core.Rooms.RoomType)
+    locals: 0:MegaCrit.Sts2.Core.Models.EncounterModel
+    maxstack=3 codeSize=96
+    IL_0000: ldarg.1
+    IL_0001: ldc.i4.1
+    IL_0002: sub
+    IL_0003: switch (IL_0016, IL_0024, IL_0032)
+    IL_0014: br.s IL_0040
+    IL_0016: ldarg.0
+    IL_0017: ldfld MegaCrit.Sts2.Core.Models.ActModel._rooms
+    IL_001C: callvirt MegaCrit.Sts2.Core.Rooms.RoomSet.get_NextNormalEncounter
+    IL_0021: stloc.0
+    IL_0022: br.s IL_0052
+    IL_0024: ldarg.0
+    IL_0025: ldfld MegaCrit.Sts2.Core.Models.ActModel._rooms
+    IL_002A: callvirt MegaCrit.Sts2.Core.Rooms.RoomSet.get_NextEliteEncounter
+    IL_002F: stloc.0
+    IL_0030: br.s IL_0052
+    IL_0032: ldarg.0
+    IL_0033: ldfld MegaCrit.Sts2.Core.Models.ActModel._rooms
+    IL_0038: callvirt MegaCrit.Sts2.Core.Rooms.RoomSet.get_NextBossEncounter
+    IL_003D: stloc.0
+    IL_003E: br.s IL_0052
+    IL_0040: ldstr "roomType"
+    IL_0045: ldarg.1
+    IL_0046: box MegaCrit.Sts2.Core.Rooms.RoomType
+    IL_004B: ldnull
+    IL_004C: newobj System.ArgumentOutOfRangeException..ctor
+    IL_0051: throw
+    IL_0052: ldloc.0
+    IL_0053: ret

@@ -1,0 +1,10 @@
+﻿  METHOD [060052B3] Boolean HasLevel(MegaCrit.Sts2.Core.Entities.Ascension.AscensionLevel)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Ascension.AscensionManager._level
+    IL_0006: ldarg.1
+    IL_0007: clt
+    IL_0009: ldc.i4.0
+    IL_000A: ceq
+    IL_000C: ret

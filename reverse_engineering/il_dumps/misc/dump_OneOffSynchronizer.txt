@@ -1,0 +1,1213 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer : System.Object ====
+attrs: Public, BeforeFieldInit
+  FIELD _messageBuffer : MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer
+  FIELD _gameService : MegaCrit.Sts2.Core.Multiplayer.Game.INetGameService
+  FIELD _playerCollection : MegaCrit.Sts2.Core.Runs.IPlayerCollection
+  FIELD _localPlayerId : UInt64
+  PROP LocalPlayer : MegaCrit.Sts2.Core.Entities.Players.Player
+  METHOD [060014B6] MegaCrit.Sts2.Core.Entities.Players.Player get_LocalPlayer()
+    locals: 
+    maxstack=8 codeSize=19
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._playerCollection
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._localPlayerId
+    IL_000C: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.GetPlayer
+    IL_0011: ret
+  METHOD [060014B7] Void .ctor(MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer, MegaCrit.Sts2.Core.Multiplayer.Game.INetGameService, MegaCrit.Sts2.Core.Runs.IPlayerCollection, UInt64)
+    locals: 
+    maxstack=3 codeSize=102
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ldarg.0
+    IL_0007: ldarg.3
+    IL_0008: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._playerCollection
+    IL_000D: ldarg.0
+    IL_000E: ldarg.s 4
+    IL_0010: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._localPlayerId
+    IL_0015: ldarg.0
+    IL_0016: ldarg.2
+    IL_0017: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._gameService
+    IL_001C: ldarg.0
+    IL_001D: ldarg.1
+    IL_001E: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._messageBuffer
+    IL_0023: ldarg.1
+    IL_0024: ldarg.0
+    IL_0025: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.HandleMerchantCardRemoval
+    IL_002B: newobj MegaCrit.Sts2.Core.Multiplayer.Game.MessageHandlerDelegate`1<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage>..ctor
+    IL_0030: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer.RegisterMessageHandler<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage>
+    IL_0035: ldarg.1
+    IL_0036: ldarg.0
+    IL_0037: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.HandleTreasureChestOpenedMessage
+    IL_003D: newobj MegaCrit.Sts2.Core.Multiplayer.Game.MessageHandlerDelegate`1<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage>..ctor
+    IL_0042: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer.RegisterMessageHandler<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage>
+    IL_0047: ldarg.1
+    IL_0048: ldarg.0
+    IL_0049: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.HandleCrystalSphereRewardsMessage
+    IL_004F: newobj MegaCrit.Sts2.Core.Multiplayer.Game.MessageHandlerDelegate`1<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage>..ctor
+    IL_0054: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer.RegisterMessageHandler<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage>
+    IL_0059: ret
+  METHOD [060014B8] virtual Void Dispose()
+    locals: 
+    maxstack=3 codeSize=82
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._messageBuffer
+    IL_0006: ldarg.0
+    IL_0007: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.HandleMerchantCardRemoval
+    IL_000D: newobj MegaCrit.Sts2.Core.Multiplayer.Game.MessageHandlerDelegate`1<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage>..ctor
+    IL_0012: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer.UnregisterMessageHandler<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage>
+    IL_0017: ldarg.0
+    IL_0018: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._messageBuffer
+    IL_001D: ldarg.0
+    IL_001E: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.HandleTreasureChestOpenedMessage
+    IL_0024: newobj MegaCrit.Sts2.Core.Multiplayer.Game.MessageHandlerDelegate`1<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage>..ctor
+    IL_0029: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer.UnregisterMessageHandler<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage>
+    IL_002E: ldarg.0
+    IL_002F: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._messageBuffer
+    IL_0034: ldarg.0
+    IL_0035: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.HandleCrystalSphereRewardsMessage
+    IL_003B: newobj MegaCrit.Sts2.Core.Multiplayer.Game.MessageHandlerDelegate`1<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage>..ctor
+    IL_0040: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer.UnregisterMessageHandler<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage>
+    IL_0045: ret
+  METHOD [060014B9] System.Threading.Tasks.Task`1<Boolean> DoLocalMerchantCardRemoval(Int32, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage
+    maxstack=4 codeSize=69
+    IL_0000: newobj MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage..ctor
+    IL_0005: dup
+    IL_0006: ldarg.1
+    IL_0007: stfld MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage.goldCost
+    IL_000C: dup
+    IL_000D: ldarg.0
+    IL_000E: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._messageBuffer
+    IL_0013: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer.get_CurrentLocation
+    IL_0018: callvirt MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage.set_Location
+    IL_001D: stloc.0
+    IL_001E: ldarg.0
+    IL_001F: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._gameService
+    IL_0024: ldloc.0
+    IL_0025: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.INetGameService.SendMessage<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage>
+    IL_002A: ldarg.0
+    IL_002B: ldarg.0
+    IL_002C: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.get_LocalPlayer
+    IL_0031: ldarg.1
+    IL_0032: ldarg.2
+    IL_0033: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.DoMerchantCardRemoval
+    IL_0038: ret
+  METHOD [060014BA] Void HandleMerchantCardRemoval(MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage, UInt64)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Players.Player
+    maxstack=4 codeSize=66
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._playerCollection
+    IL_0006: ldarg.2
+    IL_0007: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.GetPlayer
+    IL_000C: stloc.0
+    IL_000D: ldloc.0
+    IL_000E: ldarg.0
+    IL_000F: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.get_LocalPlayer
+    IL_0014: bne.un.s IL_0021
+    IL_0016: ldstr "MerchantCardRemovalMessage should not be sent to the player removing the card!"
+    IL_001B: newobj System.InvalidOperationException..ctor
+    IL_0020: throw
+    IL_0021: ldarg.0
+    IL_0022: ldloc.0
+    IL_0023: ldarg.1
+    IL_0024: ldfld MegaCrit.Sts2.Core.Multiplayer.Messages.Game.MerchantCardRemovalMessage.goldCost
+    IL_0029: ldc.i4.1
+    IL_002A: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.DoMerchantCardRemoval
+    IL_002F: call MegaCrit.Sts2.Core.Helpers.TaskHelper.RunSafely
+    IL_0034: pop
+    IL_0035: ret
+  METHOD [060014BB] System.Threading.Tasks.Task`1<Boolean> DoMerchantCardRemoval(MegaCrit.Sts2.Core.Entities.Players.Player, Int32, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10
+    maxstack=2 codeSize=83
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.1
+    IL_000F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.player
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.2
+    IL_0017: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.goldCost
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.3
+    IL_001F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.cancelable
+    IL_0024: ldloca.s 0
+    IL_0026: ldc.i4.m1
+    IL_0027: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_002C: ldloca.s 0
+    IL_002E: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>t__builder
+    IL_0033: ldloca.s 0
+    IL_0035: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Start<MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10>
+    IL_003A: ldloca.s 0
+    IL_003C: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>t__builder
+    IL_0041: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.get_Task
+    IL_0046: ret
+  METHOD [060014BC] System.Threading.Tasks.Task`1<Int32> DoLocalTreasureRoomRewards()
+    locals: 0:MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage
+    maxstack=3 codeSize=60
+    IL_0000: newobj MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage..ctor
+    IL_0005: dup
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._messageBuffer
+    IL_000C: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer.get_CurrentLocation
+    IL_0011: callvirt MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage.set_Location
+    IL_0016: stloc.0
+    IL_0017: ldarg.0
+    IL_0018: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._gameService
+    IL_001D: ldloc.0
+    IL_001E: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.INetGameService.SendMessage<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage>
+    IL_0023: ldarg.0
+    IL_0024: ldarg.0
+    IL_0025: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.get_LocalPlayer
+    IL_002A: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.DoTreasureRoomRewards
+    IL_002F: ret
+  METHOD [060014BD] Void HandleTreasureChestOpenedMessage(MegaCrit.Sts2.Core.Multiplayer.Messages.Game.TreasureChestOpenedMessage, UInt64)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Players.Player
+    maxstack=2 codeSize=59
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._playerCollection
+    IL_0006: ldarg.2
+    IL_0007: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.GetPlayer
+    IL_000C: stloc.0
+    IL_000D: ldloc.0
+    IL_000E: ldarg.0
+    IL_000F: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.get_LocalPlayer
+    IL_0014: bne.un.s IL_0021
+    IL_0016: ldstr "TreasureChestOpenedMessage should not be sent to the player who opened the treasure chest!"
+    IL_001B: newobj System.InvalidOperationException..ctor
+    IL_0020: throw
+    IL_0021: ldarg.0
+    IL_0022: ldloc.0
+    IL_0023: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.DoTreasureRoomRewards
+    IL_0028: call MegaCrit.Sts2.Core.Helpers.TaskHelper.RunSafely
+    IL_002D: pop
+    IL_002E: ret
+  METHOD [060014BE] System.Threading.Tasks.Task`1<Int32> DoTreasureRoomRewards(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 0:MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13
+    maxstack=2 codeSize=75
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.player
+    IL_001C: ldloca.s 0
+    IL_001E: ldc.i4.m1
+    IL_001F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>1__state
+    IL_0024: ldloca.s 0
+    IL_0026: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>t__builder
+    IL_002B: ldloca.s 0
+    IL_002D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.Start<MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13>
+    IL_0032: ldloca.s 0
+    IL_0034: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>t__builder
+    IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.get_Task
+    IL_003E: ret
+  METHOD [060014BF] System.Threading.Tasks.Task`1<Int32> TryHandleSpoilsMap(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 0:MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.1
+    IL_000F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.player
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.Start<MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.get_Task
+    IL_0036: ret
+  METHOD [060014C0] System.Threading.Tasks.Task DoLocalCrystalSphereRewards(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Random.Rng, System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem>)
+    locals: 0:MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15
+    maxstack=2 codeSize=91
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.owner
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.2
+    IL_001F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.rng
+    IL_0024: ldloca.s 0
+    IL_0026: ldarg.3
+    IL_0027: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.revealed
+    IL_002C: ldloca.s 0
+    IL_002E: ldc.i4.m1
+    IL_002F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>1__state
+    IL_0034: ldloca.s 0
+    IL_0036: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>t__builder
+    IL_003B: ldloca.s 0
+    IL_003D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15>
+    IL_0042: ldloca.s 0
+    IL_0044: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>t__builder
+    IL_0049: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_004E: ret
+  METHOD [060014C1] Void HandleCrystalSphereRewardsMessage(MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage, UInt64)
+    locals: 0:MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0, 1:MegaCrit.Sts2.Core.Models.EventModel, 2:MegaCrit.Sts2.Core.Models.Events.CrystalSphere, 3:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem>, 4:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+    maxstack=4 codeSize=262
+    IL_0000: newobj MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._playerCollection
+    IL_000D: ldarg.2
+    IL_000E: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.GetPlayer
+    IL_0013: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0.player
+    IL_0018: ldloc.0
+    IL_0019: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0.player
+    IL_001E: ldarg.0
+    IL_001F: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.get_LocalPlayer
+    IL_0024: bne.un.s IL_0031
+    IL_0026: ldstr "CrystalSphereRewardsMessage should not be sent to the player who completed the event!"
+    IL_002B: newobj System.InvalidOperationException..ctor
+    IL_0030: throw
+    IL_0031: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0036: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_003B: ldloc.0
+    IL_003C: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0.player
+    IL_0041: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.GetEventForPlayer
+    IL_0046: stloc.1
+    IL_0047: ldloc.1
+    IL_0048: isinst MegaCrit.Sts2.Core.Models.Events.CrystalSphere
+    IL_004D: stloc.2
+    IL_004E: ldloc.2
+    IL_004F: brtrue.s IL_00C3
+    IL_0051: ldloca.s 4
+    IL_0053: ldc.i4.s 53
+    IL_0055: ldc.i4.3
+    IL_0056: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_005B: ldloca.s 4
+    IL_005D: ldstr "Received "
+    IL_0062: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0067: ldloca.s 4
+    IL_0069: ldstr "CrystalSphereRewardsMessage"
+    IL_006E: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+    IL_0073: ldloca.s 4
+    IL_0075: ldstr " for player "
+    IL_007A: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_007F: ldloca.s 4
+    IL_0081: ldloc.0
+    IL_0082: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0.player
+    IL_0087: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_008C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<UInt64>
+    IL_0091: ldloca.s 4
+    IL_0093: ldstr " while the player was in event "
+    IL_0098: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_009D: ldloca.s 4
+    IL_009F: ldloc.1
+    IL_00A0: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_00A5: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_00AA: ldloca.s 4
+    IL_00AC: ldstr "!"
+    IL_00B1: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_00B6: ldloca.s 4
+    IL_00B8: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_00BD: newobj System.InvalidOperationException..ctor
+    IL_00C2: throw
+    IL_00C3: ldarg.1
+    IL_00C4: ldfld MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage.rewards
+    IL_00C9: ldloc.0
+    IL_00CA: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0.<HandleCrystalSphereRewardsMessage>b__0
+    IL_00D0: newobj System.Func`2<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.SerializableCrystalSphereItem, MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem>..ctor
+    IL_00D5: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.SerializableCrystalSphereItem, MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem>
+    IL_00DA: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem>
+    IL_00DF: stloc.3
+    IL_00E0: ldarg.0
+    IL_00E1: ldloc.0
+    IL_00E2: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0.player
+    IL_00E7: ldloc.3
+    IL_00E8: ldloc.2
+    IL_00E9: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_Rng
+    IL_00EE: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.OfferCrystalSphereRewards
+    IL_00F3: call MegaCrit.Sts2.Core.Helpers.TaskHelper.RunSafely
+    IL_00F8: pop
+    IL_00F9: ret
+  METHOD [060014C2] System.Threading.Tasks.Task OfferCrystalSphereRewards(MegaCrit.Sts2.Core.Entities.Players.Player, System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem>, MegaCrit.Sts2.Core.Random.Rng)
+    locals: 0:MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17
+    maxstack=2 codeSize=83
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.1
+    IL_000F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.owner
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.2
+    IL_0017: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.revealed
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.3
+    IL_001F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.rng
+    IL_0024: ldloca.s 0
+    IL_0026: ldc.i4.m1
+    IL_0027: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>1__state
+    IL_002C: ldloca.s 0
+    IL_002E: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>t__builder
+    IL_0033: ldloca.s 0
+    IL_0035: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17>
+    IL_003A: ldloca.s 0
+    IL_003C: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>t__builder
+    IL_0041: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0046: ret
+
+==== TYPE MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c
+  FIELD <>9__14_0 : System.Func`2<MegaCrit.Sts2.Core.Models.AbstractModel, Boolean>
+  FIELD <>9__15_0 : System.Func`2<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem, MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.SerializableCrystalSphereItem>
+  METHOD [06009A33] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c.<>9
+    IL_000A: ret
+  METHOD [06009A34] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [06009A35] Boolean <TryHandleSpoilsMap>b__14_0(MegaCrit.Sts2.Core.Models.AbstractModel)
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.1
+    IL_0001: isinst MegaCrit.Sts2.Core.Models.Cards.SpoilsMap
+    IL_0006: ldnull
+    IL_0007: cgt.un
+    IL_0009: ret
+  METHOD [06009A36] MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.SerializableCrystalSphereItem <DoLocalCrystalSphereRewards>b__15_0(MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem.ToSerializable
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD player : MegaCrit.Sts2.Core.Entities.Players.Player
+  METHOD [06009A37] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [06009A38] MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem <HandleCrystalSphereRewardsMessage>b__0(MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.SerializableCrystalSphereItem)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.1
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass16_0.player
+    IL_0007: call MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem.FromSerializable
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass17_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD owner : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD rng : MegaCrit.Sts2.Core.Random.Rng
+  METHOD [06009A39] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [06009A3A] MegaCrit.Sts2.Core.Rewards.Reward <OfferCrystalSphereRewards>b__0(MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem)
+    locals: 
+    maxstack=8 codeSize=20
+    IL_0000: ldarg.1
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass17_0.owner
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass17_0.rng
+    IL_000D: callvirt MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem.ToReward
+    IL_0012: ret
+
+==== TYPE MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD owner : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD <>4__this : MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer
+  FIELD revealed : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem>
+  FIELD rng : MegaCrit.Sts2.Core.Random.Rng
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009A3B] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer, 2:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.SerializableCrystalSphereItem>, 3:MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage, 4:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler, 5:System.Runtime.CompilerServices.TaskAwaiter, 6:System.Exception
+    maxstack=4 codeSize=392
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse IL_010B
+    IL_0014: ldarg.0
+    IL_0015: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.owner
+    IL_001A: ldloc.1
+    IL_001B: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._playerCollection
+    IL_0020: call MegaCrit.Sts2.Core.Context.LocalContext.GetMe
+    IL_0025: beq.s IL_0068
+    IL_0027: ldc.i4.s 60
+    IL_0029: ldc.i4.1
+    IL_002A: newobj System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_002F: stloc.s 4
+    IL_0031: ldloca.s 4
+    IL_0033: ldstr "Trying to sync crystal sphere rewards for non-local player "
+    IL_0038: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_003D: ldloca.s 4
+    IL_003F: ldarg.0
+    IL_0040: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.owner
+    IL_0045: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_004A: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<UInt64>
+    IL_004F: ldloca.s 4
+    IL_0051: ldstr "!"
+    IL_0056: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_005B: ldloca.s 4
+    IL_005D: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_0062: newobj System.InvalidOperationException..ctor
+    IL_0067: throw
+    IL_0068: ldarg.0
+    IL_0069: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.revealed
+    IL_006E: ldsfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c.<>9__15_0
+    IL_0073: dup
+    IL_0074: brtrue.s IL_008D
+    IL_0076: pop
+    IL_0077: ldsfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c.<>9
+    IL_007C: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c.<DoLocalCrystalSphereRewards>b__15_0
+    IL_0082: newobj System.Func`2<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem, MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.SerializableCrystalSphereItem>..ctor
+    IL_0087: dup
+    IL_0088: stsfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c.<>9__15_0
+    IL_008D: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem, MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.SerializableCrystalSphereItem>
+    IL_0092: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.SerializableCrystalSphereItem>
+    IL_0097: stloc.2
+    IL_0098: newobj MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage..ctor
+    IL_009D: dup
+    IL_009E: ldloc.1
+    IL_009F: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._messageBuffer
+    IL_00A4: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RunLocationTargetedMessageBuffer.get_CurrentLocation
+    IL_00A9: callvirt MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage.set_Location
+    IL_00AE: dup
+    IL_00AF: ldloc.2
+    IL_00B0: stfld MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage.rewards
+    IL_00B5: stloc.3
+    IL_00B6: ldloc.1
+    IL_00B7: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer._gameService
+    IL_00BC: ldloc.3
+    IL_00BD: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.INetGameService.SendMessage<MegaCrit.Sts2.Core.Multiplayer.Messages.Game.CrystalSphereRewardsMessage>
+    IL_00C2: ldloc.1
+    IL_00C3: ldarg.0
+    IL_00C4: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.owner
+    IL_00C9: ldarg.0
+    IL_00CA: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.revealed
+    IL_00CF: ldarg.0
+    IL_00D0: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.rng
+    IL_00D5: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.OfferCrystalSphereRewards
+    IL_00DA: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_00DF: stloc.s 5
+    IL_00E1: ldloca.s 5
+    IL_00E3: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_00E8: brtrue.s IL_0128
+    IL_00EA: ldarg.0
+    IL_00EB: ldc.i4.0
+    IL_00EC: dup
+    IL_00ED: stloc.0
+    IL_00EE: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>1__state
+    IL_00F3: ldarg.0
+    IL_00F4: ldloc.s 5
+    IL_00F6: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>u__1
+    IL_00FB: ldarg.0
+    IL_00FC: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>t__builder
+    IL_0101: ldloca.s 5
+    IL_0103: ldarg.0
+    IL_0104: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15>
+    IL_0109: leave.s IL_015D
+    IL_010B: ldarg.0
+    IL_010C: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>u__1
+    IL_0111: stloc.s 5
+    IL_0113: ldarg.0
+    IL_0114: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>u__1
+    IL_0119: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_011F: ldarg.0
+    IL_0120: ldc.i4.m1
+    IL_0121: dup
+    IL_0122: stloc.0
+    IL_0123: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>1__state
+    IL_0128: ldloca.s 5
+    IL_012A: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_012F: leave.s IL_014A
+    IL_0131: stloc.s 6
+    IL_0133: ldarg.0
+    IL_0134: ldc.i4.s -2
+    IL_0136: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>1__state
+    IL_013B: ldarg.0
+    IL_013C: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>t__builder
+    IL_0141: ldloc.s 6
+    IL_0143: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0148: leave.s IL_015D
+    IL_014A: ldarg.0
+    IL_014B: ldc.i4.s -2
+    IL_014D: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>1__state
+    IL_0152: ldarg.0
+    IL_0153: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>t__builder
+    IL_0158: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_015D: ret
+  METHOD [06009A3C] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoLocalCrystalSphereRewards>d__15.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>
+  FIELD cancelable : Boolean
+  FIELD player : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD goldCost : Int32
+  FIELD <card>5__2 : MegaCrit.Sts2.Core.Models.CardModel
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009A3D] virtual Void MoveNext()
+    locals: 0:Int32, 1:Boolean, 2:MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs, 3:MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs, 4:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>, 5:System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, 6:System.Runtime.CompilerServices.TaskAwaiter, 7:System.Runtime.CompilerServices.TaskAwaiter, 8:Int32, 9:System.Exception
+    maxstack=3 codeSize=540
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: switch (IL_007D, IL_0106, IL_016A)
+    IL_0019: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs.get_RemoveSelectionPrompt
+    IL_001E: ldc.i4.1
+    IL_001F: newobj MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs..ctor
+    IL_0024: stloc.3
+    IL_0025: ldloca.s 3
+    IL_0027: ldarg.0
+    IL_0028: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.cancelable
+    IL_002D: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs.set_Cancelable
+    IL_0032: ldloca.s 3
+    IL_0034: ldc.i4.1
+    IL_0035: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs.set_RequireManualConfirmation
+    IL_003A: ldloc.3
+    IL_003B: stloc.2
+    IL_003C: ldarg.0
+    IL_003D: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.player
+    IL_0042: ldloc.2
+    IL_0043: ldnull
+    IL_0044: call MegaCrit.Sts2.Core.Commands.CardSelectCmd.FromDeckForRemoval
+    IL_0049: callvirt System.Threading.Tasks.Task`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetAwaiter
+    IL_004E: stloc.s 5
+    IL_0050: ldloca.s 5
+    IL_0052: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.get_IsCompleted
+    IL_0057: brtrue.s IL_009A
+    IL_0059: ldarg.0
+    IL_005A: ldc.i4.0
+    IL_005B: dup
+    IL_005C: stloc.0
+    IL_005D: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_0062: ldarg.0
+    IL_0063: ldloc.s 5
+    IL_0065: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>u__1
+    IL_006A: ldarg.0
+    IL_006B: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>t__builder
+    IL_0070: ldloca.s 5
+    IL_0072: ldarg.0
+    IL_0073: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10>
+    IL_0078: leave IL_01F1
+    IL_007D: ldarg.0
+    IL_007E: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>u__1
+    IL_0083: stloc.s 5
+    IL_0085: ldarg.0
+    IL_0086: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>u__1
+    IL_008B: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+    IL_0091: ldarg.0
+    IL_0092: ldc.i4.m1
+    IL_0093: dup
+    IL_0094: stloc.0
+    IL_0095: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_009A: ldloca.s 5
+    IL_009C: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetResult
+    IL_00A1: stloc.s 4
+    IL_00A3: ldarg.0
+    IL_00A4: ldloc.s 4
+    IL_00A6: call System.Linq.Enumerable.FirstOrDefault<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_00AB: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<card>5__2
+    IL_00B0: ldarg.0
+    IL_00B1: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<card>5__2
+    IL_00B6: brfalse IL_01AA
+    IL_00BB: ldarg.0
+    IL_00BC: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.goldCost
+    IL_00C1: call System.Decimal.op_Implicit
+    IL_00C6: ldarg.0
+    IL_00C7: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.player
+    IL_00CC: ldc.i4.1
+    IL_00CD: call MegaCrit.Sts2.Core.Commands.PlayerCmd.LoseGold
+    IL_00D2: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_00D7: stloc.s 6
+    IL_00D9: ldloca.s 6
+    IL_00DB: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_00E0: brtrue.s IL_0123
+    IL_00E2: ldarg.0
+    IL_00E3: ldc.i4.1
+    IL_00E4: dup
+    IL_00E5: stloc.0
+    IL_00E6: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_00EB: ldarg.0
+    IL_00EC: ldloc.s 6
+    IL_00EE: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>u__2
+    IL_00F3: ldarg.0
+    IL_00F4: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>t__builder
+    IL_00F9: ldloca.s 6
+    IL_00FB: ldarg.0
+    IL_00FC: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10>
+    IL_0101: leave IL_01F1
+    IL_0106: ldarg.0
+    IL_0107: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>u__2
+    IL_010C: stloc.s 6
+    IL_010E: ldarg.0
+    IL_010F: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>u__2
+    IL_0114: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_011A: ldarg.0
+    IL_011B: ldc.i4.m1
+    IL_011C: dup
+    IL_011D: stloc.0
+    IL_011E: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_0123: ldloca.s 6
+    IL_0125: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_012A: ldarg.0
+    IL_012B: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<card>5__2
+    IL_0130: ldc.i4.1
+    IL_0131: call MegaCrit.Sts2.Core.Commands.CardPileCmd.RemoveFromDeck
+    IL_0136: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_013B: stloc.s 7
+    IL_013D: ldloca.s 7
+    IL_013F: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0144: brtrue.s IL_0187
+    IL_0146: ldarg.0
+    IL_0147: ldc.i4.2
+    IL_0148: dup
+    IL_0149: stloc.0
+    IL_014A: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_014F: ldarg.0
+    IL_0150: ldloc.s 7
+    IL_0152: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>u__2
+    IL_0157: ldarg.0
+    IL_0158: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>t__builder
+    IL_015D: ldloca.s 7
+    IL_015F: ldarg.0
+    IL_0160: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10>
+    IL_0165: leave IL_01F1
+    IL_016A: ldarg.0
+    IL_016B: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>u__2
+    IL_0170: stloc.s 7
+    IL_0172: ldarg.0
+    IL_0173: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>u__2
+    IL_0178: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_017E: ldarg.0
+    IL_017F: ldc.i4.m1
+    IL_0180: dup
+    IL_0181: stloc.0
+    IL_0182: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_0187: ldloca.s 7
+    IL_0189: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_018E: ldarg.0
+    IL_018F: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.player
+    IL_0194: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_ExtraFields
+    IL_0199: dup
+    IL_019A: callvirt MegaCrit.Sts2.Core.Entities.Players.ExtraPlayerFields.get_CardShopRemovalsUsed
+    IL_019F: stloc.s 8
+    IL_01A1: ldloc.s 8
+    IL_01A3: ldc.i4.1
+    IL_01A4: add
+    IL_01A5: callvirt MegaCrit.Sts2.Core.Entities.Players.ExtraPlayerFields.set_CardShopRemovalsUsed
+    IL_01AA: ldarg.0
+    IL_01AB: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<card>5__2
+    IL_01B0: ldnull
+    IL_01B1: cgt.un
+    IL_01B3: stloc.1
+    IL_01B4: leave.s IL_01D6
+    IL_01B6: stloc.s 9
+    IL_01B8: ldarg.0
+    IL_01B9: ldc.i4.s -2
+    IL_01BB: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_01C0: ldarg.0
+    IL_01C1: ldnull
+    IL_01C2: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<card>5__2
+    IL_01C7: ldarg.0
+    IL_01C8: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>t__builder
+    IL_01CD: ldloc.s 9
+    IL_01CF: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetException
+    IL_01D4: leave.s IL_01F1
+    IL_01D6: ldarg.0
+    IL_01D7: ldc.i4.s -2
+    IL_01D9: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>1__state
+    IL_01DE: ldarg.0
+    IL_01DF: ldnull
+    IL_01E0: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<card>5__2
+    IL_01E5: ldarg.0
+    IL_01E6: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>t__builder
+    IL_01EB: ldloc.1
+    IL_01EC: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetResult
+    IL_01F1: ret
+  METHOD [06009A3E] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoMerchantCardRemoval>d__10.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>
+  FIELD player : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD <>4__this : MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer
+  FIELD <gold>5__2 : Double
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  FIELD <>7__wrap2 : Double
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<Int32>
+  METHOD [06009A3F] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer, 2:Int32, 3:System.Runtime.CompilerServices.TaskAwaiter, 4:Int32, 5:System.Runtime.CompilerServices.TaskAwaiter`1<Int32>, 6:System.Exception
+    maxstack=4 codeSize=448
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse IL_00BE
+    IL_0014: ldloc.0
+    IL_0015: ldc.i4.1
+    IL_0016: beq IL_012A
+    IL_001B: ldarg.0
+    IL_001C: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.player
+    IL_0021: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0026: ldarg.0
+    IL_0027: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.player
+    IL_002C: call MegaCrit.Sts2.Core.Hooks.Hook.ShouldGenerateTreasure
+    IL_0031: brtrue.s IL_003A
+    IL_0033: ldc.i4.0
+    IL_0034: stloc.2
+    IL_0035: leave IL_0183
+    IL_003A: ldarg.0
+    IL_003B: ldarg.0
+    IL_003C: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.player
+    IL_0041: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_PlayerRng
+    IL_0046: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Rewards
+    IL_004B: ldc.i4.s 42
+    IL_004D: ldc.i4.s 53
+    IL_004F: callvirt MegaCrit.Sts2.Core.Random.Rng.NextInt
+    IL_0054: conv.r8
+    IL_0055: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<gold>5__2
+    IL_005A: ldc.i4.3
+    IL_005B: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.HasAscension
+    IL_0060: brfalse.s IL_0074
+    IL_0062: ldarg.0
+    IL_0063: ldarg.0
+    IL_0064: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<gold>5__2
+    IL_0069: call MegaCrit.Sts2.Core.Helpers.AscensionHelper.get_PovertyAscensionGoldMultiplier
+    IL_006E: mul
+    IL_006F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<gold>5__2
+    IL_0074: ldarg.0
+    IL_0075: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<gold>5__2
+    IL_007A: conv.i4
+    IL_007B: call System.Decimal.op_Implicit
+    IL_0080: ldarg.0
+    IL_0081: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.player
+    IL_0086: ldc.i4.0
+    IL_0087: call MegaCrit.Sts2.Core.Commands.PlayerCmd.GainGold
+    IL_008C: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0091: stloc.3
+    IL_0092: ldloca.s 3
+    IL_0094: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0099: brtrue.s IL_00DA
+    IL_009B: ldarg.0
+    IL_009C: ldc.i4.0
+    IL_009D: dup
+    IL_009E: stloc.0
+    IL_009F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>1__state
+    IL_00A4: ldarg.0
+    IL_00A5: ldloc.3
+    IL_00A6: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>u__1
+    IL_00AB: ldarg.0
+    IL_00AC: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>t__builder
+    IL_00B1: ldloca.s 3
+    IL_00B3: ldarg.0
+    IL_00B4: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13>
+    IL_00B9: leave IL_0197
+    IL_00BE: ldarg.0
+    IL_00BF: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>u__1
+    IL_00C4: stloc.3
+    IL_00C5: ldarg.0
+    IL_00C6: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>u__1
+    IL_00CB: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_00D1: ldarg.0
+    IL_00D2: ldc.i4.m1
+    IL_00D3: dup
+    IL_00D4: stloc.0
+    IL_00D5: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>1__state
+    IL_00DA: ldloca.s 3
+    IL_00DC: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00E1: ldarg.0
+    IL_00E2: ldarg.0
+    IL_00E3: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<gold>5__2
+    IL_00E8: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>7__wrap2
+    IL_00ED: ldloc.1
+    IL_00EE: ldarg.0
+    IL_00EF: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.player
+    IL_00F4: call MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer.TryHandleSpoilsMap
+    IL_00F9: callvirt System.Threading.Tasks.Task`1<Int32>.GetAwaiter
+    IL_00FE: stloc.s 5
+    IL_0100: ldloca.s 5
+    IL_0102: call System.Runtime.CompilerServices.TaskAwaiter`1<Int32>.get_IsCompleted
+    IL_0107: brtrue.s IL_0147
+    IL_0109: ldarg.0
+    IL_010A: ldc.i4.1
+    IL_010B: dup
+    IL_010C: stloc.0
+    IL_010D: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>1__state
+    IL_0112: ldarg.0
+    IL_0113: ldloc.s 5
+    IL_0115: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>u__2
+    IL_011A: ldarg.0
+    IL_011B: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>t__builder
+    IL_0120: ldloca.s 5
+    IL_0122: ldarg.0
+    IL_0123: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<Int32>, MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13>
+    IL_0128: leave.s IL_0197
+    IL_012A: ldarg.0
+    IL_012B: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>u__2
+    IL_0130: stloc.s 5
+    IL_0132: ldarg.0
+    IL_0133: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>u__2
+    IL_0138: initobj System.Runtime.CompilerServices.TaskAwaiter`1<Int32>
+    IL_013E: ldarg.0
+    IL_013F: ldc.i4.m1
+    IL_0140: dup
+    IL_0141: stloc.0
+    IL_0142: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>1__state
+    IL_0147: ldloca.s 5
+    IL_0149: call System.Runtime.CompilerServices.TaskAwaiter`1<Int32>.GetResult
+    IL_014E: stloc.s 4
+    IL_0150: ldarg.0
+    IL_0151: ldarg.0
+    IL_0152: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>7__wrap2
+    IL_0157: ldloc.s 4
+    IL_0159: conv.r8
+    IL_015A: add
+    IL_015B: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<gold>5__2
+    IL_0160: ldarg.0
+    IL_0161: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<gold>5__2
+    IL_0166: conv.i4
+    IL_0167: stloc.2
+    IL_0168: leave.s IL_0183
+    IL_016A: stloc.s 6
+    IL_016C: ldarg.0
+    IL_016D: ldc.i4.s -2
+    IL_016F: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>1__state
+    IL_0174: ldarg.0
+    IL_0175: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>t__builder
+    IL_017A: ldloc.s 6
+    IL_017C: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.SetException
+    IL_0181: leave.s IL_0197
+    IL_0183: ldarg.0
+    IL_0184: ldc.i4.s -2
+    IL_0186: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>1__state
+    IL_018B: ldarg.0
+    IL_018C: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>t__builder
+    IL_0191: ldloc.2
+    IL_0192: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.SetResult
+    IL_0197: ret
+  METHOD [06009A40] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<DoTreasureRoomRewards>d__13.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD owner : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD rng : MegaCrit.Sts2.Core.Random.Rng
+  FIELD revealed : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem>
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009A41] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass17_0, 2:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>, 3:System.Runtime.CompilerServices.TaskAwaiter, 4:System.Exception
+    maxstack=3 codeSize=244
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: brfalse.s IL_0085
+    IL_000A: newobj MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass17_0..ctor
+    IL_000F: stloc.1
+    IL_0010: ldloc.1
+    IL_0011: ldarg.0
+    IL_0012: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.owner
+    IL_0017: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass17_0.owner
+    IL_001C: ldloc.1
+    IL_001D: ldarg.0
+    IL_001E: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.rng
+    IL_0023: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass17_0.rng
+    IL_0028: ldarg.0
+    IL_0029: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.revealed
+    IL_002E: ldloc.1
+    IL_002F: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass17_0.<OfferCrystalSphereRewards>b__0
+    IL_0035: newobj System.Func`2<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem, MegaCrit.Sts2.Core.Rewards.Reward>..ctor
+    IL_003A: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereItem, MegaCrit.Sts2.Core.Rewards.Reward>
+    IL_003F: call System.Linq.Enumerable.OfType<MegaCrit.Sts2.Core.Rewards.Reward>
+    IL_0044: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Rewards.Reward>
+    IL_0049: stloc.2
+    IL_004A: ldloc.1
+    IL_004B: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c__DisplayClass17_0.owner
+    IL_0050: ldloc.2
+    IL_0051: call MegaCrit.Sts2.Core.Commands.RewardsCmd.OfferCustom
+    IL_0056: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_005B: stloc.3
+    IL_005C: ldloca.s 3
+    IL_005E: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0063: brtrue.s IL_00A1
+    IL_0065: ldarg.0
+    IL_0066: ldc.i4.0
+    IL_0067: dup
+    IL_0068: stloc.0
+    IL_0069: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>1__state
+    IL_006E: ldarg.0
+    IL_006F: ldloc.3
+    IL_0070: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>u__1
+    IL_0075: ldarg.0
+    IL_0076: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>t__builder
+    IL_007B: ldloca.s 3
+    IL_007D: ldarg.0
+    IL_007E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17>
+    IL_0083: leave.s IL_00D6
+    IL_0085: ldarg.0
+    IL_0086: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>u__1
+    IL_008B: stloc.3
+    IL_008C: ldarg.0
+    IL_008D: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>u__1
+    IL_0092: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0098: ldarg.0
+    IL_0099: ldc.i4.m1
+    IL_009A: dup
+    IL_009B: stloc.0
+    IL_009C: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>1__state
+    IL_00A1: ldloca.s 3
+    IL_00A3: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00A8: leave.s IL_00C3
+    IL_00AA: stloc.s 4
+    IL_00AC: ldarg.0
+    IL_00AD: ldc.i4.s -2
+    IL_00AF: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>1__state
+    IL_00B4: ldarg.0
+    IL_00B5: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>t__builder
+    IL_00BA: ldloc.s 4
+    IL_00BC: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_00C1: leave.s IL_00D6
+    IL_00C3: ldarg.0
+    IL_00C4: ldc.i4.s -2
+    IL_00C6: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>1__state
+    IL_00CB: ldarg.0
+    IL_00CC: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>t__builder
+    IL_00D1: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_00D6: ret
+  METHOD [06009A42] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<OfferCrystalSphereRewards>d__17.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>
+  FIELD player : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD <>7__wrap1 : System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.Cards.SpoilsMap>
+  FIELD <>7__wrap2 : Int32
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<Int32>
+  METHOD [06009A43] virtual Void MoveNext()
+    locals: 0:Int32, 1:Int32, 2:MegaCrit.Sts2.Core.Map.MapPoint, 3:Boolean, 4:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.Cards.SpoilsMap>, 5:Int32, 6:System.Nullable`1<MegaCrit.Sts2.Core.Map.MapCoord>, 7:MegaCrit.Sts2.Core.Models.Cards.SpoilsMap, 8:Int32, 9:System.Runtime.CompilerServices.TaskAwaiter`1<Int32>, 10:System.Exception
+    maxstack=3 codeSize=504
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: brfalse IL_00C5
+    IL_000D: ldarg.0
+    IL_000E: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.player
+    IL_0013: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0018: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapCoord
+    IL_001D: stloc.s 6
+    IL_001F: ldloca.s 6
+    IL_0021: call System.Nullable`1<MegaCrit.Sts2.Core.Map.MapCoord>.get_HasValue
+    IL_0026: brtrue.s IL_002B
+    IL_0028: ldnull
+    IL_0029: br.s IL_0059
+    IL_002B: ldarg.0
+    IL_002C: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.player
+    IL_0031: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0036: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_Map
+    IL_003B: ldarg.0
+    IL_003C: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.player
+    IL_0041: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0046: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapCoord
+    IL_004B: stloc.s 6
+    IL_004D: ldloca.s 6
+    IL_004F: call System.Nullable`1<MegaCrit.Sts2.Core.Map.MapCoord>.get_Value
+    IL_0054: callvirt MegaCrit.Sts2.Core.Map.ActMap.GetPoint
+    IL_0059: stloc.2
+    IL_005A: ldloc.2
+    IL_005B: brtrue.s IL_0064
+    IL_005D: ldc.i4.0
+    IL_005E: stloc.1
+    IL_005F: leave IL_01A1
+    IL_0064: ldloc.2
+    IL_0065: callvirt MegaCrit.Sts2.Core.Map.MapPoint.get_Quests
+    IL_006A: ldsfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c.<>9__14_0
+    IL_006F: dup
+    IL_0070: brtrue.s IL_0089
+    IL_0072: pop
+    IL_0073: ldsfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c.<>9
+    IL_0078: ldftn MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c.<TryHandleSpoilsMap>b__14_0
+    IL_007E: newobj System.Func`2<MegaCrit.Sts2.Core.Models.AbstractModel, Boolean>..ctor
+    IL_0083: dup
+    IL_0084: stsfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<>c.<>9__14_0
+    IL_0089: call System.Linq.Enumerable.Any<MegaCrit.Sts2.Core.Models.AbstractModel>
+    IL_008E: stloc.3
+    IL_008F: ldloc.3
+    IL_0090: brtrue.s IL_0099
+    IL_0092: ldc.i4.0
+    IL_0093: stloc.1
+    IL_0094: leave IL_01A1
+    IL_0099: ldarg.0
+    IL_009A: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.player
+    IL_009F: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Deck
+    IL_00A4: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPile.get_Cards
+    IL_00A9: call System.Linq.Enumerable.OfType<MegaCrit.Sts2.Core.Models.Cards.SpoilsMap>
+    IL_00AE: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.Cards.SpoilsMap>
+    IL_00B3: stloc.s 4
+    IL_00B5: ldc.i4.0
+    IL_00B6: stloc.s 5
+    IL_00B8: ldarg.0
+    IL_00B9: ldloc.s 4
+    IL_00BB: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.Cards.SpoilsMap>.GetEnumerator
+    IL_00C0: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>7__wrap1
+    IL_00C5: nop
+    IL_00C6: ldloc.0
+    IL_00C7: brfalse.s IL_011E
+    IL_00C9: br IL_014F
+    IL_00CE: ldarg.0
+    IL_00CF: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>7__wrap1
+    IL_00D4: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.Cards.SpoilsMap>.get_Current
+    IL_00D9: stloc.s 7
+    IL_00DB: ldarg.0
+    IL_00DC: ldloc.s 5
+    IL_00DE: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>7__wrap2
+    IL_00E3: ldloc.s 7
+    IL_00E5: callvirt MegaCrit.Sts2.Core.Models.Cards.SpoilsMap.OnQuestComplete
+    IL_00EA: callvirt System.Threading.Tasks.Task`1<Int32>.GetAwaiter
+    IL_00EF: stloc.s 9
+    IL_00F1: ldloca.s 9
+    IL_00F3: call System.Runtime.CompilerServices.TaskAwaiter`1<Int32>.get_IsCompleted
+    IL_00F8: brtrue.s IL_013B
+    IL_00FA: ldarg.0
+    IL_00FB: ldc.i4.0
+    IL_00FC: dup
+    IL_00FD: stloc.0
+    IL_00FE: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>1__state
+    IL_0103: ldarg.0
+    IL_0104: ldloc.s 9
+    IL_0106: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>u__1
+    IL_010B: ldarg.0
+    IL_010C: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>t__builder
+    IL_0111: ldloca.s 9
+    IL_0113: ldarg.0
+    IL_0114: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<Int32>, MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14>
+    IL_0119: leave IL_01B5
+    IL_011E: ldarg.0
+    IL_011F: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>u__1
+    IL_0124: stloc.s 9
+    IL_0126: ldarg.0
+    IL_0127: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>u__1
+    IL_012C: initobj System.Runtime.CompilerServices.TaskAwaiter`1<Int32>
+    IL_0132: ldarg.0
+    IL_0133: ldc.i4.m1
+    IL_0134: dup
+    IL_0135: stloc.0
+    IL_0136: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>1__state
+    IL_013B: ldloca.s 9
+    IL_013D: call System.Runtime.CompilerServices.TaskAwaiter`1<Int32>.GetResult
+    IL_0142: stloc.s 8
+    IL_0144: ldarg.0
+    IL_0145: ldfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>7__wrap2
+    IL_014A: ldloc.s 8
+    IL_014C: add
+    IL_014D: stloc.s 5
+    IL_014F: ldarg.0
+    IL_0150: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>7__wrap1
+    IL_0155: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.Cards.SpoilsMap>.MoveNext
+    IL_015A: brtrue IL_00CE
+    IL_015F: leave.s IL_0177
+    IL_0161: ldloc.0
+    IL_0162: ldc.i4.0
+    IL_0163: bge.s IL_0176
+    IL_0165: ldarg.0
+    IL_0166: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>7__wrap1
+    IL_016B: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.Cards.SpoilsMap>
+    IL_0171: callvirt System.IDisposable.Dispose
+    IL_0176: endfinally
+    IL_0177: ldarg.0
+    IL_0178: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>7__wrap1
+    IL_017D: initobj System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.Cards.SpoilsMap>
+    IL_0183: ldloc.s 5
+    IL_0185: stloc.1
+    IL_0186: leave.s IL_01A1
+    IL_0188: stloc.s 10
+    IL_018A: ldarg.0
+    IL_018B: ldc.i4.s -2
+    IL_018D: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>1__state
+    IL_0192: ldarg.0
+    IL_0193: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>t__builder
+    IL_0198: ldloc.s 10
+    IL_019A: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.SetException
+    IL_019F: leave.s IL_01B5
+    IL_01A1: ldarg.0
+    IL_01A2: ldc.i4.s -2
+    IL_01A4: stfld MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>1__state
+    IL_01A9: ldarg.0
+    IL_01AA: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>t__builder
+    IL_01AF: ldloc.1
+    IL_01B0: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.SetResult
+    IL_01B5: ret
+  METHOD [06009A44] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Multiplayer.Game.OneOffSynchronizer/<TryHandleSpoilsMap>d__14.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Int32>.SetStateMachine
+    IL_000C: ret

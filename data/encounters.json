@@ -1,0 +1,577 @@
+{
+  "ENCOUNTER.AEONGLASS_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "AEONGLASS"
+    ]
+  },
+  "ENCOUNTER.AXEBOTS_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "AXEBOT"
+    ]
+  },
+  "ENCOUNTER.BATTLEWORN_DUMMY_EVENT_V1_ENCOUNTER": {
+    "room": "monster",
+    "monsters": [
+      "BATTLE_FRIEND_V1"
+    ],
+    "rewards": false
+  },
+  "ENCOUNTER.BATTLEWORN_DUMMY_EVENT_V2_ENCOUNTER": {
+    "room": "monster",
+    "monsters": [
+      "BATTLE_FRIEND_V2"
+    ],
+    "rewards": false
+  },
+  "ENCOUNTER.BATTLEWORN_DUMMY_EVENT_V3_ENCOUNTER": {
+    "room": "monster",
+    "monsters": [
+      "BATTLE_FRIEND_V3"
+    ],
+    "rewards": false
+  },
+  "ENCOUNTER.BOWLBUGS_NORMAL": {
+    "room": "monster",
+    "formation": "BOWLBUGS_NORMAL"
+  },
+  "ENCOUNTER.BOWLBUGS_WEAK": {
+    "room": "monster",
+    "formation": "BOWLBUGS_WEAK"
+  },
+  "ENCOUNTER.BYGONE_EFFIGY_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "BYGONE_EFFIGY"
+    ]
+  },
+  "ENCOUNTER.BYRDONIS_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "BYRDONIS"
+    ]
+  },
+  "ENCOUNTER.CEREMONIAL_BEAST_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "CEREMONIAL_BEAST"
+    ]
+  },
+  "ENCOUNTER.CHOMPERS_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "CHOMPER",
+      "CHOMPER"
+    ]
+  },
+  "ENCOUNTER.CONSTRUCT_MENAGERIE_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "PUNCH_CONSTRUCT",
+      "CUBEX_CONSTRUCT",
+      "CUBEX_CONSTRUCT"
+    ]
+  },
+  "ENCOUNTER.CORPSE_SLUGS_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "CORPSE_SLUG",
+      "CORPSE_SLUG",
+      "CORPSE_SLUG"
+    ]
+  },
+  "ENCOUNTER.CORPSE_SLUGS_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "CORPSE_SLUG",
+      "CORPSE_SLUG"
+    ]
+  },
+  "ENCOUNTER.CUBEX_CONSTRUCT_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "CUBEX_CONSTRUCT"
+    ]
+  },
+  "ENCOUNTER.CULTISTS_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "CALCIFIED_CULTIST",
+      "DAMP_CULTIST"
+    ]
+  },
+  "ENCOUNTER.DECIMILLIPEDE_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "DECIMILLIPEDE_SEGMENT_FRONT",
+      "DECIMILLIPEDE_SEGMENT_MIDDLE",
+      "DECIMILLIPEDE_SEGMENT_BACK"
+    ]
+  },
+  "ENCOUNTER.DENSE_VEGETATION_EVENT_ENCOUNTER": {
+    "room": "monster",
+    "monsters": [
+      "WRIGGLER",
+      "WRIGGLER",
+      "WRIGGLER",
+      "WRIGGLER"
+    ]
+  },
+  "ENCOUNTER.DEVOTED_SCULPTOR_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "DEVOTED_SCULPTOR"
+    ]
+  },
+  "ENCOUNTER.ENTOMANCER_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "ENTOMANCER"
+    ]
+  },
+  "ENCOUNTER.EXOSKELETONS_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "EXOSKELETON",
+      "EXOSKELETON",
+      "EXOSKELETON",
+      "EXOSKELETON"
+    ]
+  },
+  "ENCOUNTER.EXOSKELETONS_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "EXOSKELETON",
+      "EXOSKELETON",
+      "EXOSKELETON"
+    ]
+  },
+  "ENCOUNTER.FABRICATOR_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "FABRICATOR"
+    ]
+  },
+  "ENCOUNTER.FAKE_MERCHANT_EVENT_ENCOUNTER": {
+    "room": "monster",
+    "monsters": [
+      "FAKE_MERCHANT_MONSTER"
+    ],
+    "gold": [
+      300,
+      300
+    ]
+  },
+  "ENCOUNTER.FLYCONID_NORMAL": {
+    "room": "monster",
+    "formation": "FLYCONID_NORMAL"
+  },
+  "ENCOUNTER.FOGMOG_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "FOGMOG"
+    ]
+  },
+  "ENCOUNTER.FOSSIL_STALKER_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "FOSSIL_STALKER"
+    ]
+  },
+  "ENCOUNTER.FROG_KNIGHT_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "FROG_KNIGHT"
+    ]
+  },
+  "ENCOUNTER.FUZZY_WURM_CRAWLER_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "FUZZY_WURM_CRAWLER"
+    ]
+  },
+  "ENCOUNTER.GLOBE_HEAD_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "GLOBE_HEAD"
+    ]
+  },
+  "ENCOUNTER.GREMLIN_MERC_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "GREMLIN_MERC"
+    ],
+    "gremlin": true
+  },
+  "ENCOUNTER.HAUNTED_SHIP_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "HAUNTED_SHIP"
+    ]
+  },
+  "ENCOUNTER.HUNTER_KILLER_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "HUNTER_KILLER"
+    ]
+  },
+  "ENCOUNTER.INFESTED_PRISMS_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "INFESTED_PRISM"
+    ]
+  },
+  "ENCOUNTER.INKLETS_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "INKLET",
+      "INKLET",
+      "INKLET"
+    ]
+  },
+  "ENCOUNTER.KAISER_CRAB_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "CRUSHER",
+      "ROCKET"
+    ]
+  },
+  "ENCOUNTER.KNIGHTS_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "FLAIL_KNIGHT",
+      "SPECTRAL_KNIGHT",
+      "MAGI_KNIGHT"
+    ]
+  },
+  "ENCOUNTER.KNOWLEDGE_DEMON_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "KNOWLEDGE_DEMON"
+    ]
+  },
+  "ENCOUNTER.LAGAVULIN_MATRIARCH_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "LAGAVULIN_MATRIARCH"
+    ]
+  },
+  "ENCOUNTER.LIVING_FOG_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "LIVING_FOG"
+    ]
+  },
+  "ENCOUNTER.LOUSE_PROGENITOR_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "LOUSE_PROGENITOR"
+    ]
+  },
+  "ENCOUNTER.MAWLER_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "MAWLER"
+    ]
+  },
+  "ENCOUNTER.MECHA_KNIGHT_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "MECHA_KNIGHT"
+    ]
+  },
+  "ENCOUNTER.MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER": {
+    "room": "monster",
+    "monsters": [
+      "MYSTERIOUS_KNIGHT"
+    ]
+  },
+  "ENCOUNTER.MYTES_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "MYTE",
+      "MYTE"
+    ]
+  },
+  "ENCOUNTER.NIBBITS_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "NIBBIT",
+      "NIBBIT"
+    ]
+  },
+  "ENCOUNTER.NIBBITS_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "NIBBIT"
+    ]
+  },
+  "ENCOUNTER.OVERGROWTH_CRAWLERS": {
+    "room": "monster",
+    "monsters": [
+      "SHRINKER_BEETLE",
+      "FUZZY_WURM_CRAWLER"
+    ]
+  },
+  "ENCOUNTER.OVICOPTER_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "OVICOPTER"
+    ]
+  },
+  "ENCOUNTER.OWL_MAGISTRATE_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "OWL_MAGISTRATE"
+    ]
+  },
+  "ENCOUNTER.PHANTASMAL_GARDENERS_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "PHANTASMAL_GARDENER",
+      "PHANTASMAL_GARDENER",
+      "PHANTASMAL_GARDENER",
+      "PHANTASMAL_GARDENER"
+    ]
+  },
+  "ENCOUNTER.PHROG_PARASITE_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "PHROG_PARASITE"
+    ]
+  },
+  "ENCOUNTER.PUNCH_CONSTRUCT_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "PUNCH_CONSTRUCT"
+    ]
+  },
+  "ENCOUNTER.PUNCH_OFF_EVENT_ENCOUNTER": {
+    "room": "monster",
+    "monsters": [
+      "PUNCH_CONSTRUCT",
+      "PUNCH_CONSTRUCT"
+    ]
+  },
+  "ENCOUNTER.QUEEN_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "TORCH_HEAD_AMALGAM",
+      "QUEEN"
+    ]
+  },
+  "ENCOUNTER.RUBY_RAIDERS_NORMAL": {
+    "room": "monster",
+    "formation": "RUBY_RAIDERS_NORMAL"
+  },
+  "ENCOUNTER.SCROLLS_OF_BITING_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "SCROLL_OF_BITING",
+      "SCROLL_OF_BITING",
+      "SCROLL_OF_BITING",
+      "SCROLL_OF_BITING"
+    ]
+  },
+  "ENCOUNTER.SCROLLS_OF_BITING_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "SCROLL_OF_BITING",
+      "SCROLL_OF_BITING",
+      "SCROLL_OF_BITING"
+    ]
+  },
+  "ENCOUNTER.SEAPUNK_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "CALCIFIED_CULTIST",
+      "SEAPUNK"
+    ]
+  },
+  "ENCOUNTER.SEAPUNK_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "SEAPUNK"
+    ]
+  },
+  "ENCOUNTER.SEWER_CLAM_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "SEWER_CLAM"
+    ]
+  },
+  "ENCOUNTER.SHRINKER_BEETLE_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "SHRINKER_BEETLE"
+    ]
+  },
+  "ENCOUNTER.SKULKING_COLONY_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "SKULKING_COLONY"
+    ]
+  },
+  "ENCOUNTER.SLIMED_BERSERKER_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "SLIMED_BERSERKER"
+    ]
+  },
+  "ENCOUNTER.SLIMES_NORMAL": {
+    "room": "monster",
+    "formation": "SLIMES_NORMAL"
+  },
+  "ENCOUNTER.SLIMES_WEAK": {
+    "room": "monster",
+    "formation": "SLIMES_WEAK"
+  },
+  "ENCOUNTER.SLITHERING_STRANGLER_NORMAL": {
+    "room": "monster",
+    "formation": "SLITHERING_STRANGLER_NORMAL"
+  },
+  "ENCOUNTER.SLUDGE_SPINNER_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "SLUDGE_SPINNER"
+    ]
+  },
+  "ENCOUNTER.SLUMBERING_BEETLE_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "BOWLBUG_ROCK",
+      "BOWLBUG_SILK",
+      "SLUMBERING_BEETLE"
+    ]
+  },
+  "ENCOUNTER.SNAPPING_JAXFRUIT_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "SNAPPING_JAXFRUIT",
+      "FLYCONID"
+    ]
+  },
+  "ENCOUNTER.SOUL_FYSH_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "SOUL_FYSH"
+    ]
+  },
+  "ENCOUNTER.SOUL_NEXUS_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "SOUL_NEXUS"
+    ]
+  },
+  "ENCOUNTER.SPINY_TOAD_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "SPINY_TOAD"
+    ]
+  },
+  "ENCOUNTER.TERROR_EEL_ELITE": {
+    "room": "elite",
+    "monsters": [
+      "TERROR_EEL"
+    ]
+  },
+  "ENCOUNTER.TEST_SUBJECT_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "TEST_SUBJECT"
+    ]
+  },
+  "ENCOUNTER.THE_ARCHITECT_EVENT_ENCOUNTER": {
+    "room": "monster",
+    "monsters": [
+      "ARCHITECT"
+    ]
+  },
+  "ENCOUNTER.THE_INSATIABLE_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "THE_INSATIABLE"
+    ]
+  },
+  "ENCOUNTER.THE_KIN_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "KIN_FOLLOWER",
+      "KIN_FOLLOWER",
+      "KIN_PRIEST"
+    ]
+  },
+  "ENCOUNTER.THE_LOST_AND_FORGOTTEN_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "THE_LOST",
+      "THE_FORGOTTEN"
+    ]
+  },
+  "ENCOUNTER.THE_OBSCURA_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "THE_OBSCURA"
+    ]
+  },
+  "ENCOUNTER.THIEVING_HOPPER_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "THIEVING_HOPPER"
+    ]
+  },
+  "ENCOUNTER.TOADPOLES_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "TOADPOLE",
+      "TOADPOLE"
+    ]
+  },
+  "ENCOUNTER.TUNNELER_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "CHOMPER",
+      "TUNNELER"
+    ]
+  },
+  "ENCOUNTER.TUNNELER_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "TUNNELER"
+    ]
+  },
+  "ENCOUNTER.TURRET_OPERATOR_WEAK": {
+    "room": "monster",
+    "monsters": [
+      "LIVING_SHIELD",
+      "TURRET_OPERATOR"
+    ]
+  },
+  "ENCOUNTER.TWO_TAILED_RATS_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "TWO_TAILED_RAT",
+      "TWO_TAILED_RAT",
+      "TWO_TAILED_RAT"
+    ]
+  },
+  "ENCOUNTER.VANTOM_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "VANTOM"
+    ]
+  },
+  "ENCOUNTER.VINE_SHAMBLER_NORMAL": {
+    "room": "monster",
+    "monsters": [
+      "VINE_SHAMBLER"
+    ]
+  },
+  "ENCOUNTER.WATERFALL_GIANT_BOSS": {
+    "room": "boss",
+    "monsters": [
+      "WATERFALL_GIANT"
+    ]
+  }
+}

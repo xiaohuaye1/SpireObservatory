@@ -1,0 +1,52 @@
+﻿  METHOD [06000AC0] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> GetPossibleCards(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 0:MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0, 1:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>
+    maxstack=3 codeSize=75
+    IL_0000: newobj MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.player
+    IL_000D: ldloc.0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<>4__this
+    IL_0014: ldarg.0
+    IL_0015: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPools
+    IL_001A: ldloc.0
+    IL_001B: ldftn MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<GetPossibleCards>b__0
+    IL_0021: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>..ctor
+    IL_0026: call System.Linq.Enumerable.SelectMany<MegaCrit.Sts2.Core.Models.CardPoolModel, MegaCrit.Sts2.Core.Models.CardModel>
+    IL_002B: ldloc.0
+    IL_002C: ldftn MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<GetPossibleCards>b__1
+    IL_0032: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_0037: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_003C: stloc.1
+    IL_003D: ldloc.1
+    IL_003E: ret
+  METHOD [06009749] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> <GetPossibleCards>b__0(MegaCrit.Sts2.Core.Models.CardPoolModel)
+    locals: 
+    maxstack=8 codeSize=35
+    IL_0000: ldarg.1
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.player
+    IL_0007: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_UnlockState
+    IL_000C: ldarg.0
+    IL_000D: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.player
+    IL_0012: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0017: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CardMultiplayerConstraint
+    IL_001C: callvirt MegaCrit.Sts2.Core.Models.CardPoolModel.GetUnlockedCards
+    IL_0021: ret
+  METHOD [0600974A] Boolean <GetPossibleCards>b__1(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=34
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<>4__this
+    IL_0006: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPoolFilter
+    IL_000B: brfalse.s IL_001F
+    IL_000D: ldarg.0
+    IL_000E: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<>4__this
+    IL_0013: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPoolFilter
+    IL_0018: ldarg.1
+    IL_0019: callvirt System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>.Invoke
+    IL_001E: ret
+    IL_001F: ldc.i4.1
+    IL_0020: ret

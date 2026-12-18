@@ -1,0 +1,361 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Rewards.RelicReward : MegaCrit.Sts2.Core.Rewards.Reward ====
+attrs: Public, BeforeFieldInit
+  FIELD _rarity : MegaCrit.Sts2.Core.Entities.Relics.RelicRarity
+  FIELD _predeterminedRelic : MegaCrit.Sts2.Core.Models.RelicModel
+  FIELD _relic : MegaCrit.Sts2.Core.Models.RelicModel
+  FIELD _wasTaken : Boolean
+  FIELD <ClaimedRelic>k__BackingField : MegaCrit.Sts2.Core.Models.RelicModel
+  PROP RewardType : MegaCrit.Sts2.Core.Rewards.RewardType
+  PROP RewardsSetIndex : Int32
+  PROP Rarity : MegaCrit.Sts2.Core.Entities.Relics.RelicRarity
+  PROP ClaimedRelic : MegaCrit.Sts2.Core.Models.RelicModel
+  PROP Relic : MegaCrit.Sts2.Core.Models.RelicModel
+  PROP Description : MegaCrit.Sts2.Core.Localization.LocString
+  PROP ExtraHoverTips : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+  PROP IsPopulated : Boolean
+  METHOD [06000F77] virtual MegaCrit.Sts2.Core.Rewards.RewardType get_RewardType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.4
+    IL_0001: ret
+  METHOD [06000F78] virtual Int32 get_RewardsSetIndex()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.3
+    IL_0001: ret
+  METHOD [06000F79] MegaCrit.Sts2.Core.Entities.Relics.RelicRarity get_Rarity()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._rarity
+    IL_0006: ret
+  METHOD [06000F7A] MegaCrit.Sts2.Core.Models.RelicModel get_ClaimedRelic()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward.<ClaimedRelic>k__BackingField
+    IL_0006: ret
+  METHOD [06000F7B] Void set_ClaimedRelic(MegaCrit.Sts2.Core.Models.RelicModel)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Rewards.RelicReward.<ClaimedRelic>k__BackingField
+    IL_0007: ret
+  METHOD [06000F7C] MegaCrit.Sts2.Core.Models.RelicModel get_Relic()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_0006: ret
+  METHOD [06000F7D] virtual MegaCrit.Sts2.Core.Localization.LocString get_Description()
+    locals: 
+    maxstack=8 codeSize=13
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_0006: callvirt MegaCrit.Sts2.Core.Models.RelicModel.get_Title
+    IL_000B: ret
+  METHOD [06000F7E] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip> get_ExtraHoverTips()
+    locals: 
+    maxstack=8 codeSize=13
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_0006: callvirt MegaCrit.Sts2.Core.Models.RelicModel.get_HoverTips
+    IL_000B: ret
+  METHOD [06000F7F] Void .ctor(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call MegaCrit.Sts2.Core.Rewards.Reward..ctor
+    IL_0007: ret
+  METHOD [06000F80] Void .ctor(MegaCrit.Sts2.Core.Models.RelicModel, MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=29
+    IL_0000: ldarg.0
+    IL_0001: ldarg.2
+    IL_0002: call MegaCrit.Sts2.Core.Rewards.Reward..ctor
+    IL_0007: ldarg.1
+    IL_0008: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_000D: ldarg.0
+    IL_000E: ldarg.1
+    IL_000F: stfld MegaCrit.Sts2.Core.Rewards.RelicReward._predeterminedRelic
+    IL_0014: ldarg.0
+    IL_0015: ldarg.1
+    IL_0016: stfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_001B: ret
+  METHOD [06000F81] Void .ctor(MegaCrit.Sts2.Core.Entities.Relics.RelicRarity, MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=16
+    IL_0000: ldarg.0
+    IL_0001: ldarg.2
+    IL_0002: call MegaCrit.Sts2.Core.Rewards.Reward..ctor
+    IL_0007: ldarg.0
+    IL_0008: ldarg.1
+    IL_0009: stfld MegaCrit.Sts2.Core.Rewards.RelicReward._rarity
+    IL_000E: ret
+  METHOD [06000F82] virtual Boolean get_IsPopulated()
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_0006: ldnull
+    IL_0007: cgt.un
+    IL_0009: ret
+  METHOD [06000F83] virtual Void Populate()
+    locals: 
+    maxstack=3 codeSize=118
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_0006: brfalse.s IL_0009
+    IL_0008: ret
+    IL_0009: ldarg.0
+    IL_000A: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._rarity
+    IL_000F: brtrue.s IL_004D
+    IL_0011: ldarg.0
+    IL_0012: ldfld MegaCrit.Sts2.Core.Rewards.Reward._rngOverride
+    IL_0017: brfalse.s IL_0036
+    IL_0019: ldarg.0
+    IL_001A: ldarg.0
+    IL_001B: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0020: ldarg.0
+    IL_0021: ldfld MegaCrit.Sts2.Core.Rewards.Reward._rngOverride
+    IL_0026: call MegaCrit.Sts2.Core.Factories.RelicFactory.PullNextRelicFromFront
+    IL_002B: callvirt MegaCrit.Sts2.Core.Models.RelicModel.ToMutable
+    IL_0030: stfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_0035: ret
+    IL_0036: ldarg.0
+    IL_0037: ldarg.0
+    IL_0038: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_003D: call MegaCrit.Sts2.Core.Factories.RelicFactory.PullNextRelicFromFront
+    IL_0042: callvirt MegaCrit.Sts2.Core.Models.RelicModel.ToMutable
+    IL_0047: stfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_004C: ret
+    IL_004D: ldarg.0
+    IL_004E: ldarg.0
+    IL_004F: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0054: ldarg.0
+    IL_0055: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._rarity
+    IL_005A: call MegaCrit.Sts2.Core.Factories.RelicFactory.PullNextRelicFromFront
+    IL_005F: callvirt MegaCrit.Sts2.Core.Models.RelicModel.ToMutable
+    IL_0064: stfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_0069: ret
+  METHOD [06000F84] virtual Godot.TextureRect CreateIcon()
+    locals: 0:Godot.TextureRect
+    maxstack=3 codeSize=99
+    IL_0000: newobj Godot.TextureRect..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_000D: callvirt MegaCrit.Sts2.Core.Models.RelicModel.get_BigIcon
+    IL_0012: callvirt Godot.TextureRect.set_Texture
+    IL_0017: ldloc.0
+    IL_0018: call MegaCrit.Sts2.Core.Assets.PreloadManager.get_Cache
+    IL_001D: ldstr "res://materials/ui/relic_mat.tres"
+    IL_0022: callvirt MegaCrit.Sts2.Core.Assets.AssetCache.GetMaterial
+    IL_0027: ldc.i4.1
+    IL_0028: callvirt Godot.Resource.Duplicate
+    IL_002D: castclass Godot.ShaderMaterial
+    IL_0032: callvirt Godot.CanvasItem.set_Material
+    IL_0037: ldarg.0
+    IL_0038: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_003D: ldloc.0
+    IL_003E: callvirt MegaCrit.Sts2.Core.Models.RelicModel.UpdateTexture
+    IL_0043: ldloc.0
+    IL_0044: ldc.i4.s 15
+    IL_0046: conv.i8
+    IL_0047: ldc.i4.0
+    IL_0048: callvirt Godot.Control.SetAnchorsPreset
+    IL_004D: ldloc.0
+    IL_004E: ldc.i4.1
+    IL_004F: conv.i8
+    IL_0050: callvirt Godot.TextureRect.set_ExpandMode
+    IL_0055: ldloc.0
+    IL_0056: ret
+  METHOD [06000F85] virtual System.Threading.Tasks.Task`1<Boolean> OnSelect()
+    locals: 0:MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Start<MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.get_Task
+    IL_0036: ret
+  METHOD [06000F86] virtual Void OnSkipped()
+    locals: 
+    maxstack=3 codeSize=81
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._wasTaken
+    IL_0006: brfalse.s IL_0009
+    IL_0008: ret
+    IL_0009: ldarg.0
+    IL_000A: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_000F: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0014: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_0019: ldarg.0
+    IL_001A: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_001F: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_0024: callvirt MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_0029: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.get_RelicChoices
+    IL_002E: ldarg.0
+    IL_002F: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_0034: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0039: ldc.i4.0
+    IL_003A: newobj MegaCrit.Sts2.Core.Runs.History.ModelChoiceHistoryEntry..ctor
+    IL_003F: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Runs.History.ModelChoiceHistoryEntry>.Add
+    IL_0044: ret
+  METHOD [06000F87] virtual Void MarkContentAsSeen()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: call MegaCrit.Sts2.Core.Saves.SaveManager.get_Instance
+    IL_0005: ldarg.0
+    IL_0006: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_000B: callvirt MegaCrit.Sts2.Core.Saves.SaveManager.MarkRelicAsSeen
+    IL_0010: ret
+  METHOD [06000F88] virtual MegaCrit.Sts2.Core.Saves.Runs.SerializableReward ToSerializable()
+    locals: 0:MegaCrit.Sts2.Core.Saves.Runs.SerializableReward
+    maxstack=2 codeSize=46
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Rewards.Reward.ToSerializable
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._predeterminedRelic
+    IL_000D: brfalse.s IL_0020
+    IL_000F: ldloc.0
+    IL_0010: ldarg.0
+    IL_0011: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._predeterminedRelic
+    IL_0016: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_001B: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableReward.set_PredeterminedModelId
+    IL_0020: ldloc.0
+    IL_0021: ret
+
+==== TYPE MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Rewards.RelicReward
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>
+  METHOD [0600998B] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Rewards.RelicReward, 2:Boolean, 3:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler, 4:MegaCrit.Sts2.Core.Models.RelicModel, 5:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>, 6:System.Exception
+    maxstack=3 codeSize=312
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse IL_00B5
+    IL_0014: ldc.i4.s 35
+    IL_0016: ldc.i4.2
+    IL_0017: newobj System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_001C: stloc.3
+    IL_001D: ldloca.s 3
+    IL_001F: ldstr "Player "
+    IL_0024: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0029: ldloca.s 3
+    IL_002B: ldloc.1
+    IL_002C: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0031: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_0036: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<UInt64>
+    IL_003B: ldloca.s 3
+    IL_003D: ldstr " obtained "
+    IL_0042: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0047: ldloca.s 3
+    IL_0049: ldloc.1
+    IL_004A: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_004F: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0054: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_0059: ldloca.s 3
+    IL_005B: ldstr " from relic reward"
+    IL_0060: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0065: ldloca.s 3
+    IL_0067: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_006C: ldc.i4.2
+    IL_006D: call MegaCrit.Sts2.Core.Logging.Log.Info
+    IL_0072: ldloc.1
+    IL_0073: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward._relic
+    IL_0078: ldloc.1
+    IL_0079: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_007E: ldc.i4.m1
+    IL_007F: call MegaCrit.Sts2.Core.Commands.RelicCmd.Obtain
+    IL_0084: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Models.RelicModel>.GetAwaiter
+    IL_0089: stloc.s 5
+    IL_008B: ldloca.s 5
+    IL_008D: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>.get_IsCompleted
+    IL_0092: brtrue.s IL_00D2
+    IL_0094: ldarg.0
+    IL_0095: ldc.i4.0
+    IL_0096: dup
+    IL_0097: stloc.0
+    IL_0098: stfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>1__state
+    IL_009D: ldarg.0
+    IL_009E: ldloc.s 5
+    IL_00A0: stfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>u__1
+    IL_00A5: ldarg.0
+    IL_00A6: ldflda MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>t__builder
+    IL_00AB: ldloca.s 5
+    IL_00AD: ldarg.0
+    IL_00AE: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>, MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27>
+    IL_00B3: leave.s IL_011B
+    IL_00B5: ldarg.0
+    IL_00B6: ldfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>u__1
+    IL_00BB: stloc.s 5
+    IL_00BD: ldarg.0
+    IL_00BE: ldflda MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>u__1
+    IL_00C3: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_00C9: ldarg.0
+    IL_00CA: ldc.i4.m1
+    IL_00CB: dup
+    IL_00CC: stloc.0
+    IL_00CD: stfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>1__state
+    IL_00D2: ldloca.s 5
+    IL_00D4: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>.GetResult
+    IL_00D9: stloc.s 4
+    IL_00DB: ldloc.1
+    IL_00DC: ldloc.s 4
+    IL_00DE: call MegaCrit.Sts2.Core.Rewards.RelicReward.set_ClaimedRelic
+    IL_00E3: ldloc.1
+    IL_00E4: ldc.i4.1
+    IL_00E5: stfld MegaCrit.Sts2.Core.Rewards.RelicReward._wasTaken
+    IL_00EA: ldc.i4.1
+    IL_00EB: stloc.2
+    IL_00EC: leave.s IL_0107
+    IL_00EE: stloc.s 6
+    IL_00F0: ldarg.0
+    IL_00F1: ldc.i4.s -2
+    IL_00F3: stfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>1__state
+    IL_00F8: ldarg.0
+    IL_00F9: ldflda MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>t__builder
+    IL_00FE: ldloc.s 6
+    IL_0100: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetException
+    IL_0105: leave.s IL_011B
+    IL_0107: ldarg.0
+    IL_0108: ldc.i4.s -2
+    IL_010A: stfld MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>1__state
+    IL_010F: ldarg.0
+    IL_0110: ldflda MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>t__builder
+    IL_0115: ldloc.2
+    IL_0116: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetResult
+    IL_011B: ret
+  METHOD [0600998C] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Rewards.RelicReward/<OnSelect>d__27.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetStateMachine
+    IL_000C: ret

@@ -1,0 +1,687 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Runs.CardCreationOptions : System.Object ====
+attrs: Public, BeforeFieldInit
+  FIELD _cardPools : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>
+  FIELD <CardPoolFilter>k__BackingField : System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>
+  FIELD <Source>k__BackingField : MegaCrit.Sts2.Core.Runs.CardCreationSource
+  FIELD <RarityOdds>k__BackingField : MegaCrit.Sts2.Core.Runs.CardRarityOddsType
+  FIELD <Flags>k__BackingField : MegaCrit.Sts2.Core.Runs.CardCreationFlags
+  FIELD <RngOverride>k__BackingField : MegaCrit.Sts2.Core.Random.Rng
+  PROP EqualityContract : System.Type
+  PROP CardPools : System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Models.CardPoolModel>
+  PROP CardPoolFilter : System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>
+  PROP Source : MegaCrit.Sts2.Core.Runs.CardCreationSource
+  PROP RarityOdds : MegaCrit.Sts2.Core.Runs.CardRarityOddsType
+  PROP Flags : MegaCrit.Sts2.Core.Runs.CardCreationFlags
+  PROP RngOverride : MegaCrit.Sts2.Core.Random.Rng
+  METHOD [06000AB0] virtual System.Type get_EqualityContract()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: ldtoken MegaCrit.Sts2.Core.Runs.CardCreationOptions
+    IL_0005: call System.Type.GetTypeFromHandle
+    IL_000A: ret
+  METHOD [06000AB1] System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Models.CardPoolModel> get_CardPools()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_0006: ret
+  METHOD [06000AB2] System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean> get_CardPoolFilter()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<CardPoolFilter>k__BackingField
+    IL_0006: ret
+  METHOD [06000AB3] Void set_CardPoolFilter(System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<CardPoolFilter>k__BackingField
+    IL_0007: ret
+  METHOD [06000AB4] MegaCrit.Sts2.Core.Runs.CardCreationSource get_Source()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Source>k__BackingField
+    IL_0006: ret
+  METHOD [06000AB5] Void set_Source(MegaCrit.Sts2.Core.Runs.CardCreationSource)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Source>k__BackingField
+    IL_0007: ret
+  METHOD [06000AB6] MegaCrit.Sts2.Core.Runs.CardRarityOddsType get_RarityOdds()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RarityOdds>k__BackingField
+    IL_0006: ret
+  METHOD [06000AB7] Void set_RarityOdds(MegaCrit.Sts2.Core.Runs.CardRarityOddsType)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RarityOdds>k__BackingField
+    IL_0007: ret
+  METHOD [06000AB8] MegaCrit.Sts2.Core.Runs.CardCreationFlags get_Flags()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Flags>k__BackingField
+    IL_0006: ret
+  METHOD [06000AB9] Void set_Flags(MegaCrit.Sts2.Core.Runs.CardCreationFlags)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Flags>k__BackingField
+    IL_0007: ret
+  METHOD [06000ABA] MegaCrit.Sts2.Core.Random.Rng get_RngOverride()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RngOverride>k__BackingField
+    IL_0006: ret
+  METHOD [06000ABB] Void set_RngOverride(MegaCrit.Sts2.Core.Random.Rng)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RngOverride>k__BackingField
+    IL_0007: ret
+  METHOD [06000ABC] Void .ctor(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardPoolModel>, MegaCrit.Sts2.Core.Runs.CardCreationSource, MegaCrit.Sts2.Core.Runs.CardRarityOddsType, System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>)
+    locals: 
+    maxstack=8 codeSize=53
+    IL_0000: ldarg.0
+    IL_0001: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>..ctor
+    IL_0006: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_000B: ldarg.0
+    IL_000C: call System.Object..ctor
+    IL_0011: ldarg.0
+    IL_0012: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_0017: ldarg.1
+    IL_0018: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>.AddRange
+    IL_001D: ldarg.0
+    IL_001E: ldarg.2
+    IL_001F: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.set_Source
+    IL_0024: ldarg.0
+    IL_0025: ldarg.3
+    IL_0026: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.set_RarityOdds
+    IL_002B: ldarg.0
+    IL_002C: ldarg.s 4
+    IL_002E: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.set_CardPoolFilter
+    IL_0033: ret
+  METHOD [06000ABD] static MegaCrit.Sts2.Core.Runs.CardCreationOptions ForRoom(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Rooms.RoomType)
+    locals: 0:MegaCrit.Sts2.Core.Runs.CardCreationSource, 1:MegaCrit.Sts2.Core.Runs.CardRarityOddsType, 2:MegaCrit.Sts2.Core.Runs.CardCreationSource, 3:MegaCrit.Sts2.Core.Runs.CardRarityOddsType
+    maxstack=4 codeSize=144
+    IL_0000: ldarg.1
+    IL_0001: ldc.i4.1
+    IL_0002: sub
+    IL_0003: switch (IL_0022, IL_0022, IL_0022, IL_0035, IL_0026, IL_002A)
+    IL_0020: br.s IL_0035
+    IL_0022: ldc.i4.1
+    IL_0023: stloc.2
+    IL_0024: br.s IL_0037
+    IL_0026: ldc.i4.2
+    IL_0027: stloc.2
+    IL_0028: br.s IL_0037
+    IL_002A: ldstr "ForRoom should not be used in event rooms"
+    IL_002F: newobj System.InvalidOperationException..ctor
+    IL_0034: throw
+    IL_0035: ldc.i4.3
+    IL_0036: stloc.2
+    IL_0037: ldloc.2
+    IL_0038: stloc.0
+    IL_0039: ldarg.1
+    IL_003A: ldc.i4.1
+    IL_003B: sub
+    IL_003C: switch (IL_0057, IL_005B, IL_005F, IL_0067, IL_0063)
+    IL_0055: br.s IL_0067
+    IL_0057: ldc.i4.1
+    IL_0058: stloc.3
+    IL_0059: br.s IL_0069
+    IL_005B: ldc.i4.2
+    IL_005C: stloc.3
+    IL_005D: br.s IL_0069
+    IL_005F: ldc.i4.3
+    IL_0060: stloc.3
+    IL_0061: br.s IL_0069
+    IL_0063: ldc.i4.4
+    IL_0064: stloc.3
+    IL_0065: br.s IL_0069
+    IL_0067: ldc.i4.1
+    IL_0068: stloc.3
+    IL_0069: ldloc.3
+    IL_006A: stloc.1
+    IL_006B: ldarg.0
+    IL_006C: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Character
+    IL_0071: callvirt MegaCrit.Sts2.Core.Models.CharacterModel.get_CardPool
+    IL_0076: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Models.CardPoolModel>..ctor
+    IL_007B: ldloc.0
+    IL_007C: ldloc.1
+    IL_007D: ldnull
+    IL_007E: newobj MegaCrit.Sts2.Core.Runs.CardCreationOptions..ctor
+    IL_0083: ret
+  METHOD [06000ABE] static MegaCrit.Sts2.Core.Runs.CardCreationOptions ForNonCombatWithDefaultOdds(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardPoolModel>, System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>)
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.3
+    IL_0002: ldc.i4.1
+    IL_0003: ldarg.1
+    IL_0004: newobj MegaCrit.Sts2.Core.Runs.CardCreationOptions..ctor
+    IL_0009: ldc.i4.2
+    IL_000A: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.WithFlags
+    IL_000F: ret
+  METHOD [06000ABF] static MegaCrit.Sts2.Core.Runs.CardCreationOptions ForNonCombatWithUniformOdds(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardPoolModel>, System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>)
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.3
+    IL_0002: ldc.i4.5
+    IL_0003: ldarg.1
+    IL_0004: newobj MegaCrit.Sts2.Core.Runs.CardCreationOptions..ctor
+    IL_0009: ldc.i4.2
+    IL_000A: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.WithFlags
+    IL_000F: ret
+  METHOD [06000AC0] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> GetPossibleCards(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 0:MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0, 1:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>
+    maxstack=3 codeSize=75
+    IL_0000: newobj MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.player
+    IL_000D: ldloc.0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<>4__this
+    IL_0014: ldarg.0
+    IL_0015: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPools
+    IL_001A: ldloc.0
+    IL_001B: ldftn MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<GetPossibleCards>b__0
+    IL_0021: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>..ctor
+    IL_0026: call System.Linq.Enumerable.SelectMany<>
+    IL_002B: ldloc.0
+    IL_002C: ldftn MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<GetPossibleCards>b__1
+    IL_0032: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_0037: call System.Linq.Enumerable.Where<>
+    IL_003C: stloc.1
+    IL_003D: ldloc.1
+    IL_003E: ret
+  METHOD [06000AC1] MegaCrit.Sts2.Core.Runs.CardCreationOptions WithCardPools(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardPoolModel>)
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>
+    maxstack=2 codeSize=44
+    IL_0000: ldarg.1
+    IL_0001: call System.Linq.Enumerable.ToList<>
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_000D: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>.Clear
+    IL_0012: ldarg.0
+    IL_0013: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_0018: ldloc.0
+    IL_0019: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>.AddRange
+    IL_001E: ldarg.0
+    IL_001F: ret
+  METHOD [06000AC2] MegaCrit.Sts2.Core.Runs.CardCreationOptions WithFilter(System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>)
+    locals: 
+    maxstack=8 codeSize=10
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.set_CardPoolFilter
+    IL_0007: ldarg.0
+    IL_0008: ret
+  METHOD [06000AC3] MegaCrit.Sts2.Core.Runs.CardCreationOptions WithFlags(MegaCrit.Sts2.Core.Runs.CardCreationFlags)
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_Flags
+    IL_0007: ldarg.1
+    IL_0008: or
+    IL_0009: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.set_Flags
+    IL_000E: ldarg.0
+    IL_000F: ret
+  METHOD [06000AC4] MegaCrit.Sts2.Core.Runs.CardCreationOptions WithRarityOdds(MegaCrit.Sts2.Core.Runs.CardRarityOddsType)
+    locals: 
+    maxstack=8 codeSize=10
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.set_RarityOdds
+    IL_0007: ldarg.0
+    IL_0008: ret
+  METHOD [06000AC5] MegaCrit.Sts2.Core.Runs.CardCreationOptions WithRngOverride(MegaCrit.Sts2.Core.Random.Rng)
+    locals: 
+    maxstack=8 codeSize=10
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.set_RngOverride
+    IL_0007: ldarg.0
+    IL_0008: ret
+  METHOD [06000AC6] System.Nullable`1<MegaCrit.Sts2.Core.Entities.Cards.CardRarity> TryGetSingleRarityInPool()
+    locals: 0:MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0, 1:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>, 2:System.Nullable`1<MegaCrit.Sts2.Core.Entities.Cards.CardRarity>
+    maxstack=3 codeSize=172
+    IL_0000: newobj MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.0
+    IL_0008: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0.<>4__this
+    IL_000D: ldarg.0
+    IL_000E: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPools
+    IL_0013: ldsfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c.<>9__35_0
+    IL_0018: dup
+    IL_0019: brtrue.s IL_0032
+    IL_001B: pop
+    IL_001C: ldsfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c.<>9
+    IL_0021: ldftn MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c.<TryGetSingleRarityInPool>b__35_0
+    IL_0027: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>..ctor
+    IL_002C: dup
+    IL_002D: stsfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c.<>9__35_0
+    IL_0032: call System.Linq.Enumerable.SelectMany<>
+    IL_0037: call System.Linq.Enumerable.ToList<>
+    IL_003C: stloc.1
+    IL_003D: ldarg.0
+    IL_003E: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPoolFilter
+    IL_0043: brfalse.s IL_005D
+    IL_0045: ldloc.1
+    IL_0046: ldloc.0
+    IL_0047: ldftn MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0.<TryGetSingleRarityInPool>b__1
+    IL_004D: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_0052: call System.Linq.Enumerable.Where<>
+    IL_0057: call System.Linq.Enumerable.ToList<>
+    IL_005C: stloc.1
+    IL_005D: ldloc.0
+    IL_005E: ldloc.1
+    IL_005F: call System.Linq.Enumerable.FirstOrDefault<>
+    IL_0064: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0.first
+    IL_0069: ldloc.0
+    IL_006A: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0.first
+    IL_006F: brfalse.s IL_0096
+    IL_0071: ldloc.1
+    IL_0072: ldloc.0
+    IL_0073: ldftn MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0.<TryGetSingleRarityInPool>b__2
+    IL_0079: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_007E: call System.Linq.Enumerable.All<>
+    IL_0083: brfalse.s IL_0096
+    IL_0085: ldloc.0
+    IL_0086: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0.first
+    IL_008B: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Rarity
+    IL_0090: newobj System.Nullable`1<MegaCrit.Sts2.Core.Entities.Cards.CardRarity>..ctor
+    IL_0095: ret
+    IL_0096: ldloca.s 2
+    IL_0098: initobj System.Nullable`1<MegaCrit.Sts2.Core.Entities.Cards.CardRarity>
+    IL_009E: ldloc.2
+    IL_009F: ret
+  METHOD [06000AC7] virtual String ToString()
+    locals: 0:System.Text.StringBuilder
+    maxstack=2 codeSize=76
+    IL_0000: newobj System.Text.StringBuilder..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldstr "CardCreationOptions"
+    IL_000C: callvirt System.Text.StringBuilder.Append
+    IL_0011: pop
+    IL_0012: ldloc.0
+    IL_0013: ldstr " { "
+    IL_0018: callvirt System.Text.StringBuilder.Append
+    IL_001D: pop
+    IL_001E: ldarg.0
+    IL_001F: ldloc.0
+    IL_0020: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.PrintMembers
+    IL_0025: brfalse.s IL_0030
+    IL_0027: ldloc.0
+    IL_0028: ldc.i4.s 32
+    IL_002A: callvirt System.Text.StringBuilder.Append
+    IL_002F: pop
+    IL_0030: ldloc.0
+    IL_0031: ldc.i4.s 125
+    IL_0033: callvirt System.Text.StringBuilder.Append
+    IL_0038: pop
+    IL_0039: ldloc.0
+    IL_003A: callvirt System.Object.ToString
+    IL_003F: ret
+  METHOD [06000AC8] virtual Boolean PrintMembers(System.Text.StringBuilder)
+    locals: 0:MegaCrit.Sts2.Core.Runs.CardCreationSource, 1:MegaCrit.Sts2.Core.Runs.CardRarityOddsType, 2:MegaCrit.Sts2.Core.Runs.CardCreationFlags
+    maxstack=2 codeSize=211
+    IL_0000: call System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack
+    IL_0005: ldarg.1
+    IL_0006: ldstr "CardPools = "
+    IL_000B: callvirt System.Text.StringBuilder.Append
+    IL_0010: pop
+    IL_0011: ldarg.1
+    IL_0012: ldarg.0
+    IL_0013: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPools
+    IL_0018: callvirt System.Text.StringBuilder.Append
+    IL_001D: pop
+    IL_001E: ldarg.1
+    IL_001F: ldstr ", CardPoolFilter = "
+    IL_0024: callvirt System.Text.StringBuilder.Append
+    IL_0029: pop
+    IL_002A: ldarg.1
+    IL_002B: ldarg.0
+    IL_002C: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPoolFilter
+    IL_0031: callvirt System.Text.StringBuilder.Append
+    IL_0036: pop
+    IL_0037: ldarg.1
+    IL_0038: ldstr ", Source = "
+    IL_003D: callvirt System.Text.StringBuilder.Append
+    IL_0042: pop
+    IL_0043: ldarg.1
+    IL_0044: ldarg.0
+    IL_0045: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_Source
+    IL_004A: stloc.0
+    IL_004B: ldloca.s 0
+    IL_004D: constrained. MegaCrit.Sts2.Core.Runs.CardCreationSource
+    IL_0053: callvirt System.Object.ToString
+    IL_0058: callvirt System.Text.StringBuilder.Append
+    IL_005D: pop
+    IL_005E: ldarg.1
+    IL_005F: ldstr ", RarityOdds = "
+    IL_0064: callvirt System.Text.StringBuilder.Append
+    IL_0069: pop
+    IL_006A: ldarg.1
+    IL_006B: ldarg.0
+    IL_006C: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_RarityOdds
+    IL_0071: stloc.1
+    IL_0072: ldloca.s 1
+    IL_0074: constrained. MegaCrit.Sts2.Core.Runs.CardRarityOddsType
+    IL_007A: callvirt System.Object.ToString
+    IL_007F: callvirt System.Text.StringBuilder.Append
+    IL_0084: pop
+    IL_0085: ldarg.1
+    IL_0086: ldstr ", Flags = "
+    IL_008B: callvirt System.Text.StringBuilder.Append
+    IL_0090: pop
+    IL_0091: ldarg.1
+    IL_0092: ldarg.0
+    IL_0093: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_Flags
+    IL_0098: stloc.2
+    IL_0099: ldloca.s 2
+    IL_009B: constrained. MegaCrit.Sts2.Core.Runs.CardCreationFlags
+    IL_00A1: callvirt System.Object.ToString
+    IL_00A6: callvirt System.Text.StringBuilder.Append
+    IL_00AB: pop
+    IL_00AC: ldarg.1
+    IL_00AD: ldstr ", RngOverride = "
+    IL_00B2: callvirt System.Text.StringBuilder.Append
+    IL_00B7: pop
+    IL_00B8: ldarg.1
+    IL_00B9: ldarg.0
+    IL_00BA: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_RngOverride
+    IL_00BF: callvirt System.Text.StringBuilder.Append
+    IL_00C4: pop
+    IL_00C5: ldc.i4.1
+    IL_00C6: ret
+  METHOD [06000AC9] static Boolean op_Inequality(MegaCrit.Sts2.Core.Runs.CardCreationOptions, MegaCrit.Sts2.Core.Runs.CardCreationOptions)
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.op_Equality
+    IL_0007: ldc.i4.0
+    IL_0008: ceq
+    IL_000A: ret
+  METHOD [06000ACA] static Boolean op_Equality(MegaCrit.Sts2.Core.Runs.CardCreationOptions, MegaCrit.Sts2.Core.Runs.CardCreationOptions)
+    locals: 
+    maxstack=8 codeSize=20
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: beq.s IL_0011
+    IL_0004: ldarg.0
+    IL_0005: brfalse.s IL_000F
+    IL_0007: ldarg.0
+    IL_0008: ldarg.1
+    IL_0009: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.Equals
+    IL_000E: ret
+    IL_000F: ldc.i4.0
+    IL_0010: ret
+    IL_0011: ldc.i4.1
+    IL_0012: ret
+  METHOD [06000ACB] virtual Int32 GetHashCode()
+    locals: 
+    maxstack=3 codeSize=167
+    IL_0000: call System.Collections.Generic.EqualityComparer`1<System.Type>.get_Default
+    IL_0005: ldarg.0
+    IL_0006: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_EqualityContract
+    IL_000B: callvirt System.Collections.Generic.EqualityComparer`1<System.Type>.GetHashCode
+    IL_0010: ldc.i4 -1521134295
+    IL_0015: mul
+    IL_0016: call System.Collections.Generic.EqualityComparer`1<System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>>.get_Default
+    IL_001B: ldarg.0
+    IL_001C: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_0021: callvirt System.Collections.Generic.EqualityComparer`1<System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>>.GetHashCode
+    IL_0026: add
+    IL_0027: ldc.i4 -1521134295
+    IL_002C: mul
+    IL_002D: call System.Collections.Generic.EqualityComparer`1<System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>>.get_Default
+    IL_0032: ldarg.0
+    IL_0033: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<CardPoolFilter>k__BackingField
+    IL_0038: callvirt System.Collections.Generic.EqualityComparer`1<System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>>.GetHashCode
+    IL_003D: add
+    IL_003E: ldc.i4 -1521134295
+    IL_0043: mul
+    IL_0044: call System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardCreationSource>.get_Default
+    IL_0049: ldarg.0
+    IL_004A: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Source>k__BackingField
+    IL_004F: callvirt System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardCreationSource>.GetHashCode
+    IL_0054: add
+    IL_0055: ldc.i4 -1521134295
+    IL_005A: mul
+    IL_005B: call System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardRarityOddsType>.get_Default
+    IL_0060: ldarg.0
+    IL_0061: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RarityOdds>k__BackingField
+    IL_0066: callvirt System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardRarityOddsType>.GetHashCode
+    IL_006B: add
+    IL_006C: ldc.i4 -1521134295
+    IL_0071: mul
+    IL_0072: call System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardCreationFlags>.get_Default
+    IL_0077: ldarg.0
+    IL_0078: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Flags>k__BackingField
+    IL_007D: callvirt System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardCreationFlags>.GetHashCode
+    IL_0082: add
+    IL_0083: ldc.i4 -1521134295
+    IL_0088: mul
+    IL_0089: call System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Random.Rng>.get_Default
+    IL_008E: ldarg.0
+    IL_008F: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RngOverride>k__BackingField
+    IL_0094: callvirt System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Random.Rng>.GetHashCode
+    IL_0099: add
+    IL_009A: ret
+  METHOD [06000ACC] virtual Boolean Equals(Object)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: isinst MegaCrit.Sts2.Core.Runs.CardCreationOptions
+    IL_0007: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.Equals
+    IL_000C: ret
+  METHOD [06000ACD] virtual Boolean Equals(MegaCrit.Sts2.Core.Runs.CardCreationOptions)
+    locals: 
+    maxstack=3 codeSize=194
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: beq IL_00B4
+    IL_0007: ldarg.1
+    IL_0008: brfalse IL_00B2
+    IL_000D: ldarg.0
+    IL_000E: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_EqualityContract
+    IL_0013: ldarg.1
+    IL_0014: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_EqualityContract
+    IL_0019: call System.Type.op_Equality
+    IL_001E: brfalse IL_00B2
+    IL_0023: call System.Collections.Generic.EqualityComparer`1<System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>>.get_Default
+    IL_0028: ldarg.0
+    IL_0029: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_002E: ldarg.1
+    IL_002F: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_0034: callvirt System.Collections.Generic.EqualityComparer`1<System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardPoolModel>>.Equals
+    IL_0039: brfalse.s IL_00B2
+    IL_003B: call System.Collections.Generic.EqualityComparer`1<System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>>.get_Default
+    IL_0040: ldarg.0
+    IL_0041: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<CardPoolFilter>k__BackingField
+    IL_0046: ldarg.1
+    IL_0047: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<CardPoolFilter>k__BackingField
+    IL_004C: callvirt System.Collections.Generic.EqualityComparer`1<System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>>.Equals
+    IL_0051: brfalse.s IL_00B2
+    IL_0053: call System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardCreationSource>.get_Default
+    IL_0058: ldarg.0
+    IL_0059: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Source>k__BackingField
+    IL_005E: ldarg.1
+    IL_005F: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Source>k__BackingField
+    IL_0064: callvirt System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardCreationSource>.Equals
+    IL_0069: brfalse.s IL_00B2
+    IL_006B: call System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardRarityOddsType>.get_Default
+    IL_0070: ldarg.0
+    IL_0071: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RarityOdds>k__BackingField
+    IL_0076: ldarg.1
+    IL_0077: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RarityOdds>k__BackingField
+    IL_007C: callvirt System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardRarityOddsType>.Equals
+    IL_0081: brfalse.s IL_00B2
+    IL_0083: call System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardCreationFlags>.get_Default
+    IL_0088: ldarg.0
+    IL_0089: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Flags>k__BackingField
+    IL_008E: ldarg.1
+    IL_008F: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Flags>k__BackingField
+    IL_0094: callvirt System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Runs.CardCreationFlags>.Equals
+    IL_0099: brfalse.s IL_00B2
+    IL_009B: call System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Random.Rng>.get_Default
+    IL_00A0: ldarg.0
+    IL_00A1: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RngOverride>k__BackingField
+    IL_00A6: ldarg.1
+    IL_00A7: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RngOverride>k__BackingField
+    IL_00AC: callvirt System.Collections.Generic.EqualityComparer`1<MegaCrit.Sts2.Core.Random.Rng>.Equals
+    IL_00B1: ret
+    IL_00B2: ldc.i4.0
+    IL_00B3: ret
+    IL_00B4: ldc.i4.1
+    IL_00B5: ret
+  METHOD [06000ACE] virtual MegaCrit.Sts2.Core.Runs.CardCreationOptions <Clone>$()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: newobj MegaCrit.Sts2.Core.Runs.CardCreationOptions..ctor
+    IL_0006: ret
+  METHOD [06000ACF] Void .ctor(MegaCrit.Sts2.Core.Runs.CardCreationOptions)
+    locals: 
+    maxstack=2 codeSize=91
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_000D: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions._cardPools
+    IL_0012: ldarg.0
+    IL_0013: ldarg.1
+    IL_0014: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<CardPoolFilter>k__BackingField
+    IL_0019: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<CardPoolFilter>k__BackingField
+    IL_001E: ldarg.0
+    IL_001F: ldarg.1
+    IL_0020: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Source>k__BackingField
+    IL_0025: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Source>k__BackingField
+    IL_002A: ldarg.0
+    IL_002B: ldarg.1
+    IL_002C: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RarityOdds>k__BackingField
+    IL_0031: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RarityOdds>k__BackingField
+    IL_0036: ldarg.0
+    IL_0037: ldarg.1
+    IL_0038: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Flags>k__BackingField
+    IL_003D: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<Flags>k__BackingField
+    IL_0042: ldarg.0
+    IL_0043: ldarg.1
+    IL_0044: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RngOverride>k__BackingField
+    IL_0049: stfld MegaCrit.Sts2.Core.Runs.CardCreationOptions.<RngOverride>k__BackingField
+    IL_004E: ret
+
+==== TYPE MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c
+  FIELD <>9__35_0 : System.Func`2<MegaCrit.Sts2.Core.Models.CardPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+  METHOD [06009745] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c.<>9
+    IL_000A: ret
+  METHOD [06009746] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [06009747] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> <TryGetSingleRarityInPool>b__35_0(MegaCrit.Sts2.Core.Models.CardPoolModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardPoolModel.get_AllCards
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD player : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD <>4__this : MegaCrit.Sts2.Core.Runs.CardCreationOptions
+  METHOD [06009748] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [06009749] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> <GetPossibleCards>b__0(MegaCrit.Sts2.Core.Models.CardPoolModel)
+    locals: 
+    maxstack=8 codeSize=35
+    IL_0000: ldarg.1
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.player
+    IL_0007: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_UnlockState
+    IL_000C: ldarg.0
+    IL_000D: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.player
+    IL_0012: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0017: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CardMultiplayerConstraint
+    IL_001C: callvirt MegaCrit.Sts2.Core.Models.CardPoolModel.GetUnlockedCards
+    IL_0021: ret
+  METHOD [0600974A] Boolean <GetPossibleCards>b__1(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=34
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<>4__this
+    IL_0006: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPoolFilter
+    IL_000B: brfalse.s IL_001F
+    IL_000D: ldarg.0
+    IL_000E: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass29_0.<>4__this
+    IL_0013: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPoolFilter
+    IL_0018: ldarg.1
+    IL_0019: callvirt System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>.Invoke
+    IL_001E: ret
+    IL_001F: ldc.i4.1
+    IL_0020: ret
+
+==== TYPE MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>4__this : MegaCrit.Sts2.Core.Runs.CardCreationOptions
+  FIELD first : MegaCrit.Sts2.Core.Models.CardModel
+  METHOD [0600974B] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600974C] Boolean <TryGetSingleRarityInPool>b__1(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=19
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0.<>4__this
+    IL_0006: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.get_CardPoolFilter
+    IL_000B: ldarg.1
+    IL_000C: callvirt System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>.Invoke
+    IL_0011: ret
+  METHOD [0600974D] Boolean <TryGetSingleRarityInPool>b__2(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=21
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Rarity
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Runs.CardCreationOptions/<>c__DisplayClass35_0.first
+    IL_000C: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Rarity
+    IL_0011: ceq
+    IL_0013: ret

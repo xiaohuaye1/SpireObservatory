@@ -1,0 +1,457 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Events.CrystalSphere : MegaCrit.Sts2.Core.Models.EventModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD _uncoverFutureCostKey : String = "UncoverFutureCost"
+  FIELD _uncoverFutureProphesizeKey : String = "UncoverFutureProphesizeCount"
+  FIELD _paymentPlanKey : String = "PaymentPlanCount"
+  FIELD _uncoverFutureCost : Int32 = 50
+  FIELD _uncoverFutureRandomMin : Int32 = 1
+  FIELD _uncoverFutureRandomMax : Int32 = 50
+  FIELD _uncoverFutureProphesizeCount : Int32 = 3
+  FIELD _paymentPlanCount : Int32 = 6
+  PROP IsDeterministic : Boolean
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  METHOD [06003528] virtual Boolean get_IsDeterministic()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.0
+    IL_0001: ret
+  METHOD [06003529] virtual Void CalculateVars()
+    locals: 
+    maxstack=8 codeSize=53
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_0006: ldstr "UncoverFutureCost"
+    IL_000B: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Item
+    IL_0010: dup
+    IL_0011: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.get_BaseValue
+    IL_0016: ldarg.0
+    IL_0017: call MegaCrit.Sts2.Core.Models.EventModel.get_Rng
+    IL_001C: ldc.i4.1
+    IL_001D: ldc.i4.s 50
+    IL_001F: callvirt MegaCrit.Sts2.Core.Random.Rng.NextInt
+    IL_0024: call System.Decimal.op_Implicit
+    IL_0029: call System.Decimal.op_Addition
+    IL_002E: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.set_BaseValue
+    IL_0033: ret
+  METHOD [0600352A] virtual Boolean IsAllowed(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 
+    maxstack=8 codeSize=57
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.get_Players
+    IL_0006: ldsfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<>c.<>9__11_0
+    IL_000B: dup
+    IL_000C: brtrue.s IL_0025
+    IL_000E: pop
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<>c.<>9
+    IL_0014: ldftn MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<>c.<IsAllowed>b__11_0
+    IL_001A: newobj System.Func`2<MegaCrit.Sts2.Core.Entities.Players.Player, Boolean>..ctor
+    IL_001F: dup
+    IL_0020: stsfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<>c.<>9__11_0
+    IL_0025: call System.Linq.Enumerable.All<MegaCrit.Sts2.Core.Entities.Players.Player>
+    IL_002A: brfalse.s IL_0036
+    IL_002C: ldarg.1
+    IL_002D: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentActIndex
+    IL_0032: ldc.i4.0
+    IL_0033: cgt
+    IL_0035: ret
+    IL_0036: ldc.i4.0
+    IL_0037: ret
+  METHOD [0600352B] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+    locals: 
+    maxstack=5 codeSize=105
+    IL_0000: ldc.i4.4
+    IL_0001: newarr MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldstr "UncoverFutureCost"
+    IL_000D: ldc.i4.s 50
+    IL_000F: newobj System.Decimal..ctor
+    IL_0014: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar..ctor
+    IL_0019: stelem.ref
+    IL_001A: dup
+    IL_001B: ldc.i4.1
+    IL_001C: ldstr "UncoverFutureProphesizeCount"
+    IL_0021: ldc.i4.3
+    IL_0022: newobj System.Decimal..ctor
+    IL_0027: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar..ctor
+    IL_002C: stelem.ref
+    IL_002D: dup
+    IL_002E: ldc.i4.2
+    IL_002F: ldstr "PaymentPlanCount"
+    IL_0034: ldc.i4.6
+    IL_0035: newobj System.Decimal..ctor
+    IL_003A: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar..ctor
+    IL_003F: stelem.ref
+    IL_0040: dup
+    IL_0041: ldc.i4.3
+    IL_0042: ldstr "CurseTitle"
+    IL_0047: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Debt>
+    IL_004C: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Title
+    IL_0051: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar..ctor
+    IL_0056: stelem.ref
+    IL_0057: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>..ctor
+    IL_005C: ret
+  METHOD [0600352C] virtual System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> GenerateInitialOptions()
+    locals: 
+    maxstack=7 codeSize=87
+    IL_0000: ldc.i4.2
+    IL_0001: newarr MegaCrit.Sts2.Core.Events.EventOption
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldarg.0
+    IL_0009: ldarg.0
+    IL_000A: ldftn MegaCrit.Sts2.Core.Models.Events.CrystalSphere.UncoverFuture
+    IL_0010: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_0015: ldstr "CRYSTAL_SPHERE.pages.INITIAL.options.UNCOVER_FUTURE"
+    IL_001A: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_001F: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0024: stelem.ref
+    IL_0025: dup
+    IL_0026: ldc.i4.1
+    IL_0027: ldarg.0
+    IL_0028: ldarg.0
+    IL_0029: ldftn MegaCrit.Sts2.Core.Models.Events.CrystalSphere.PaymentPlan
+    IL_002F: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_0034: ldstr "CRYSTAL_SPHERE.pages.INITIAL.options.PAYMENT_PLAN"
+    IL_0039: ldc.i4.0
+    IL_003A: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromCardWithCardHoverTips<MegaCrit.Sts2.Core.Models.Cards.Debt>
+    IL_003F: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0044: stelem.ref
+    IL_0045: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_004A: ret
+  METHOD [0600352D] System.Threading.Tasks.Task UncoverFuture()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600352E] System.Threading.Tasks.Task PaymentPlan()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600352F] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel..ctor
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<>c
+  FIELD <>9__11_0 : System.Func`2<MegaCrit.Sts2.Core.Entities.Players.Player, Boolean>
+  METHOD [0600A5A2] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<>c.<>9
+    IL_000A: ret
+  METHOD [0600A5A3] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600A5A4] Boolean <IsAllowed>b__11_0(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Gold
+    IL_0006: ldc.i4.s 100
+    IL_0008: clt
+    IL_000A: ldc.i4.0
+    IL_000B: ceq
+    IL_000D: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.CrystalSphere
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.CardModel>
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A5A5] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.CrystalSphere, 2:MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereMinigame, 3:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.CardModel>, 4:System.Runtime.CompilerServices.TaskAwaiter, 5:System.Exception
+    maxstack=3 codeSize=324
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0055
+    IL_0011: ldloc.0
+    IL_0012: ldc.i4.1
+    IL_0013: beq IL_00C3
+    IL_0018: ldloc.1
+    IL_0019: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_001E: call MegaCrit.Sts2.Core.Commands.CardPileCmd.AddCurseToDeck<MegaCrit.Sts2.Core.Models.Cards.Debt>
+    IL_0023: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Models.CardModel>.GetAwaiter
+    IL_0028: stloc.3
+    IL_0029: ldloca.s 3
+    IL_002B: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.CardModel>.get_IsCompleted
+    IL_0030: brtrue.s IL_0071
+    IL_0032: ldarg.0
+    IL_0033: ldc.i4.0
+    IL_0034: dup
+    IL_0035: stloc.0
+    IL_0036: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>1__state
+    IL_003B: ldarg.0
+    IL_003C: ldloc.3
+    IL_003D: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>u__1
+    IL_0042: ldarg.0
+    IL_0043: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>t__builder
+    IL_0048: ldloca.s 3
+    IL_004A: ldarg.0
+    IL_004B: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.CardModel>, MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16>
+    IL_0050: leave IL_0126
+    IL_0055: ldarg.0
+    IL_0056: ldfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>u__1
+    IL_005B: stloc.3
+    IL_005C: ldarg.0
+    IL_005D: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>u__1
+    IL_0062: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0068: ldarg.0
+    IL_0069: ldc.i4.m1
+    IL_006A: dup
+    IL_006B: stloc.0
+    IL_006C: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>1__state
+    IL_0071: ldloca.s 3
+    IL_0073: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.CardModel>.GetResult
+    IL_0078: pop
+    IL_0079: ldloc.1
+    IL_007A: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_007F: ldloc.1
+    IL_0080: call MegaCrit.Sts2.Core.Models.EventModel.get_Rng
+    IL_0085: ldc.i4.6
+    IL_0086: newobj MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereMinigame..ctor
+    IL_008B: stloc.2
+    IL_008C: ldloc.2
+    IL_008D: callvirt MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereMinigame.PlayMinigame
+    IL_0092: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0097: stloc.s 4
+    IL_0099: ldloca.s 4
+    IL_009B: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_00A0: brtrue.s IL_00E0
+    IL_00A2: ldarg.0
+    IL_00A3: ldc.i4.1
+    IL_00A4: dup
+    IL_00A5: stloc.0
+    IL_00A6: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>1__state
+    IL_00AB: ldarg.0
+    IL_00AC: ldloc.s 4
+    IL_00AE: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>u__2
+    IL_00B3: ldarg.0
+    IL_00B4: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>t__builder
+    IL_00B9: ldloca.s 4
+    IL_00BB: ldarg.0
+    IL_00BC: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16>
+    IL_00C1: leave.s IL_0126
+    IL_00C3: ldarg.0
+    IL_00C4: ldfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>u__2
+    IL_00C9: stloc.s 4
+    IL_00CB: ldarg.0
+    IL_00CC: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>u__2
+    IL_00D1: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_00D7: ldarg.0
+    IL_00D8: ldc.i4.m1
+    IL_00D9: dup
+    IL_00DA: stloc.0
+    IL_00DB: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>1__state
+    IL_00E0: ldloca.s 4
+    IL_00E2: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00E7: ldloc.1
+    IL_00E8: ldloc.1
+    IL_00E9: ldstr "CRYSTAL_SPHERE.pages.FINISH.description"
+    IL_00EE: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_00F3: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_00F8: leave.s IL_0113
+    IL_00FA: stloc.s 5
+    IL_00FC: ldarg.0
+    IL_00FD: ldc.i4.s -2
+    IL_00FF: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>1__state
+    IL_0104: ldarg.0
+    IL_0105: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>t__builder
+    IL_010A: ldloc.s 5
+    IL_010C: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0111: leave.s IL_0126
+    IL_0113: ldarg.0
+    IL_0114: ldc.i4.s -2
+    IL_0116: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>1__state
+    IL_011B: ldarg.0
+    IL_011C: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>t__builder
+    IL_0121: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_0126: ret
+  METHOD [0600A5A6] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<PaymentPlan>d__16.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.CrystalSphere
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A5A7] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.CrystalSphere, 2:MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereMinigame, 3:System.Runtime.CompilerServices.TaskAwaiter, 4:System.Runtime.CompilerServices.TaskAwaiter, 5:System.Exception
+    maxstack=3 codeSize=356
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_006B
+    IL_0011: ldloc.0
+    IL_0012: ldc.i4.1
+    IL_0013: beq IL_00D8
+    IL_0018: ldloc.1
+    IL_0019: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_001E: ldstr "UncoverFutureCost"
+    IL_0023: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Item
+    IL_0028: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.get_BaseValue
+    IL_002D: ldloc.1
+    IL_002E: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0033: ldc.i4.1
+    IL_0034: call MegaCrit.Sts2.Core.Commands.PlayerCmd.LoseGold
+    IL_0039: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_003E: stloc.3
+    IL_003F: ldloca.s 3
+    IL_0041: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0046: brtrue.s IL_0087
+    IL_0048: ldarg.0
+    IL_0049: ldc.i4.0
+    IL_004A: dup
+    IL_004B: stloc.0
+    IL_004C: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>1__state
+    IL_0051: ldarg.0
+    IL_0052: ldloc.3
+    IL_0053: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>u__1
+    IL_0058: ldarg.0
+    IL_0059: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>t__builder
+    IL_005E: ldloca.s 3
+    IL_0060: ldarg.0
+    IL_0061: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15>
+    IL_0066: leave IL_013B
+    IL_006B: ldarg.0
+    IL_006C: ldfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>u__1
+    IL_0071: stloc.3
+    IL_0072: ldarg.0
+    IL_0073: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>u__1
+    IL_0078: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_007E: ldarg.0
+    IL_007F: ldc.i4.m1
+    IL_0080: dup
+    IL_0081: stloc.0
+    IL_0082: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>1__state
+    IL_0087: ldloca.s 3
+    IL_0089: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_008E: ldloc.1
+    IL_008F: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0094: ldloc.1
+    IL_0095: call MegaCrit.Sts2.Core.Models.EventModel.get_Rng
+    IL_009A: ldc.i4.3
+    IL_009B: newobj MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereMinigame..ctor
+    IL_00A0: stloc.2
+    IL_00A1: ldloc.2
+    IL_00A2: callvirt MegaCrit.Sts2.Core.Events.Custom.CrystalSphereEvent.CrystalSphereMinigame.PlayMinigame
+    IL_00A7: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_00AC: stloc.s 4
+    IL_00AE: ldloca.s 4
+    IL_00B0: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_00B5: brtrue.s IL_00F5
+    IL_00B7: ldarg.0
+    IL_00B8: ldc.i4.1
+    IL_00B9: dup
+    IL_00BA: stloc.0
+    IL_00BB: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>1__state
+    IL_00C0: ldarg.0
+    IL_00C1: ldloc.s 4
+    IL_00C3: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>u__1
+    IL_00C8: ldarg.0
+    IL_00C9: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>t__builder
+    IL_00CE: ldloca.s 4
+    IL_00D0: ldarg.0
+    IL_00D1: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15>
+    IL_00D6: leave.s IL_013B
+    IL_00D8: ldarg.0
+    IL_00D9: ldfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>u__1
+    IL_00DE: stloc.s 4
+    IL_00E0: ldarg.0
+    IL_00E1: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>u__1
+    IL_00E6: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_00EC: ldarg.0
+    IL_00ED: ldc.i4.m1
+    IL_00EE: dup
+    IL_00EF: stloc.0
+    IL_00F0: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>1__state
+    IL_00F5: ldloca.s 4
+    IL_00F7: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00FC: ldloc.1
+    IL_00FD: ldloc.1
+    IL_00FE: ldstr "CRYSTAL_SPHERE.pages.FINISH.description"
+    IL_0103: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_0108: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_010D: leave.s IL_0128
+    IL_010F: stloc.s 5
+    IL_0111: ldarg.0
+    IL_0112: ldc.i4.s -2
+    IL_0114: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>1__state
+    IL_0119: ldarg.0
+    IL_011A: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>t__builder
+    IL_011F: ldloc.s 5
+    IL_0121: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0126: leave.s IL_013B
+    IL_0128: ldarg.0
+    IL_0129: ldc.i4.s -2
+    IL_012B: stfld MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>1__state
+    IL_0130: ldarg.0
+    IL_0131: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>t__builder
+    IL_0136: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_013B: ret
+  METHOD [0600A5A8] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.CrystalSphere/<UncoverFuture>d__15.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

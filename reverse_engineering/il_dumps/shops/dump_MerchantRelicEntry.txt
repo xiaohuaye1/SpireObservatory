@@ -1,0 +1,388 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry : MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD <Model>k__BackingField : MegaCrit.Sts2.Core.Models.RelicModel
+  PROP Model : MegaCrit.Sts2.Core.Models.RelicModel
+  PROP IsStocked : Boolean
+  METHOD [06005188] MegaCrit.Sts2.Core.Models.RelicModel get_Model()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.<Model>k__BackingField
+    IL_0006: ret
+  METHOD [06005189] Void set_Model(MegaCrit.Sts2.Core.Models.RelicModel)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.<Model>k__BackingField
+    IL_0007: ret
+  METHOD [0600518A] virtual Boolean get_IsStocked()
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.get_Model
+    IL_0006: ldnull
+    IL_0007: cgt.un
+    IL_0009: ret
+  METHOD [0600518B] Void .ctor(MegaCrit.Sts2.Core.Entities.Relics.RelicRarity, MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldarg.0
+    IL_0001: ldarg.2
+    IL_0002: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry..ctor
+    IL_0007: ldarg.0
+    IL_0008: ldarg.1
+    IL_0009: ldnull
+    IL_000A: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.FillSlot
+    IL_000F: ret
+  METHOD [0600518C] Void .ctor(MegaCrit.Sts2.Core.Models.RelicModel, MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=16
+    IL_0000: ldarg.0
+    IL_0001: ldarg.2
+    IL_0002: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry..ctor
+    IL_0007: ldarg.0
+    IL_0008: ldarg.1
+    IL_0009: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.SetModel
+    IL_000E: ret
+  METHOD [0600518D] Void FillSlot(MegaCrit.Sts2.Core.Entities.Relics.RelicRarity, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c__DisplayClass8_0
+    maxstack=5 codeSize=61
+    IL_0000: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c__DisplayClass8_0..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.2
+    IL_0008: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c__DisplayClass8_0.blacklist
+    IL_000D: ldarg.0
+    IL_000E: ldarg.0
+    IL_000F: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_0014: ldarg.1
+    IL_0015: ldloc.0
+    IL_0016: ldftn MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c__DisplayClass8_0.<FillSlot>b__0
+    IL_001C: newobj System.Func`2<MegaCrit.Sts2.Core.Models.RelicModel, Boolean>..ctor
+    IL_0021: call MegaCrit.Sts2.Core.Factories.RelicFactory.PullNextRelicFromBack
+    IL_0026: callvirt MegaCrit.Sts2.Core.Models.RelicModel.ToMutable
+    IL_002B: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.SetModel
+    IL_0030: ret
+  METHOD [0600518E] virtual Void CalcCost()
+    locals: 
+    maxstack=8 codeSize=59
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.get_Model
+    IL_0007: callvirt MegaCrit.Sts2.Core.Models.RelicModel.get_MerchantCost
+    IL_000C: conv.r4
+    IL_000D: ldarg.0
+    IL_000E: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_0013: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_PlayerRng
+    IL_0018: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Shops
+    IL_001D: ldc.r4 0.85
+    IL_0022: ldc.r4 1.15
+    IL_0027: callvirt MegaCrit.Sts2.Core.Random.Rng.NextFloat
+    IL_002C: mul
+    IL_002D: conv.r8
+    IL_002E: call System.Math.Round
+    IL_0033: conv.i4
+    IL_0034: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._cost
+    IL_0039: ret
+  METHOD [0600518F] Void SetModel(MegaCrit.Sts2.Core.Models.RelicModel)
+    locals: 
+    maxstack=8 codeSize=37
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.set_Model
+    IL_000D: ldarg.0
+    IL_000E: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.CalcCost
+    IL_0013: call MegaCrit.Sts2.Core.Saves.SaveManager.get_Instance
+    IL_0018: ldarg.0
+    IL_0019: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.get_Model
+    IL_001E: callvirt MegaCrit.Sts2.Core.Saves.SaveManager.MarkRelicAsSeen
+    IL_0023: ret
+  METHOD [06005190] virtual System.Threading.Tasks.Task`1<System.ValueTuple`2<Boolean, Int32>> OnTryPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11
+    maxstack=2 codeSize=75
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.2
+    IL_0017: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.ignoreCost
+    IL_001C: ldloca.s 0
+    IL_001E: ldc.i4.m1
+    IL_001F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>1__state
+    IL_0024: ldloca.s 0
+    IL_0026: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_002B: ldloca.s 0
+    IL_002D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.Start<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11>
+    IL_0032: ldloca.s 0
+    IL_0034: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.get_Task
+    IL_003E: ret
+  METHOD [06005191] virtual Void ClearAfterPurchase()
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldnull
+    IL_0002: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.set_Model
+    IL_0007: ret
+  METHOD [06005192] virtual Void RestockAfterPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory)
+    locals: 0:System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.RelicModel>
+    maxstack=3 codeSize=99
+    IL_0000: ldarg.1
+    IL_0001: brtrue.s IL_0006
+    IL_0003: ldnull
+    IL_0004: br.s IL_003A
+    IL_0006: ldarg.1
+    IL_0007: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_RelicEntries
+    IL_000C: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c.<>9__13_0
+    IL_0011: dup
+    IL_0012: brtrue.s IL_002B
+    IL_0014: pop
+    IL_0015: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c.<>9
+    IL_001A: ldftn MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c.<RestockAfterPurchase>b__13_0
+    IL_0020: newobj System.Func`2<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry, MegaCrit.Sts2.Core.Models.RelicModel>..ctor
+    IL_0025: dup
+    IL_0026: stsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c.<>9__13_0
+    IL_002B: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry, MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_0030: call System.Linq.Enumerable.OfType<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_0035: call System.Linq.Enumerable.ToHashSet<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_003A: dup
+    IL_003B: brtrue.s IL_0043
+    IL_003D: pop
+    IL_003E: newobj System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.RelicModel>..ctor
+    IL_0043: stloc.0
+    IL_0044: ldarg.0
+    IL_0045: ldarg.0
+    IL_0046: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_004B: call MegaCrit.Sts2.Core.Factories.RelicFactory.RollRarity
+    IL_0050: ldloc.0
+    IL_0051: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.FillSlot
+    IL_0056: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c
+  FIELD <>9__13_0 : System.Func`2<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry, MegaCrit.Sts2.Core.Models.RelicModel>
+  METHOD [0600B0A0] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c.<>9
+    IL_000A: ret
+  METHOD [0600B0A1] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600B0A2] MegaCrit.Sts2.Core.Models.RelicModel <RestockAfterPurchase>b__13_0(MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry)
+    locals: 
+    maxstack=8 codeSize=19
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.get_Model
+    IL_0006: dup
+    IL_0007: brtrue.s IL_000C
+    IL_0009: pop
+    IL_000A: ldnull
+    IL_000B: ret
+    IL_000C: call MegaCrit.Sts2.Core.Models.RelicModel.get_CanonicalInstance
+    IL_0011: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c__DisplayClass8_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD blacklist : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>
+  METHOD [0600B0A3] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600B0A4] Boolean <FillSlot>b__0(MegaCrit.Sts2.Core.Models.RelicModel)
+    locals: 
+    maxstack=8 codeSize=32
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c__DisplayClass8_0.blacklist
+    IL_0006: brfalse.s IL_0018
+    IL_0008: ldarg.0
+    IL_0009: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<>c__DisplayClass8_0.blacklist
+    IL_000E: ldarg.1
+    IL_000F: call System.Linq.Enumerable.Contains<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_0014: brfalse.s IL_0018
+    IL_0016: ldc.i4.0
+    IL_0017: ret
+    IL_0018: ldarg.1
+    IL_0019: callvirt MegaCrit.Sts2.Core.Models.RelicModel.get_IsAllowedInShops
+    IL_001E: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>
+  FIELD ignoreCost : Boolean
+  FIELD <>4__this : MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>
+  METHOD [0600B0A5] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry, 2:System.ValueTuple`2<Boolean, Int32>, 3:System.Runtime.CompilerServices.TaskAwaiter, 4:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>, 5:System.Exception
+    maxstack=3 codeSize=460
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0069
+    IL_0011: ldloc.0
+    IL_0012: ldc.i4.1
+    IL_0013: beq IL_010D
+    IL_0018: ldarg.0
+    IL_0019: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.ignoreCost
+    IL_001E: brtrue.s IL_008C
+    IL_0020: ldloc.1
+    IL_0021: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_Cost
+    IL_0026: call System.Decimal.op_Implicit
+    IL_002B: ldloc.1
+    IL_002C: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_0031: ldc.i4.1
+    IL_0032: call MegaCrit.Sts2.Core.Commands.PlayerCmd.LoseGold
+    IL_0037: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_003C: stloc.3
+    IL_003D: ldloca.s 3
+    IL_003F: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0044: brtrue.s IL_0085
+    IL_0046: ldarg.0
+    IL_0047: ldc.i4.0
+    IL_0048: dup
+    IL_0049: stloc.0
+    IL_004A: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>1__state
+    IL_004F: ldarg.0
+    IL_0050: ldloc.3
+    IL_0051: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>u__1
+    IL_0056: ldarg.0
+    IL_0057: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_005C: ldloca.s 3
+    IL_005E: ldarg.0
+    IL_005F: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11>
+    IL_0064: leave IL_01A3
+    IL_0069: ldarg.0
+    IL_006A: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>u__1
+    IL_006F: stloc.3
+    IL_0070: ldarg.0
+    IL_0071: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>u__1
+    IL_0076: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_007C: ldarg.0
+    IL_007D: ldc.i4.m1
+    IL_007E: dup
+    IL_007F: stloc.0
+    IL_0080: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>1__state
+    IL_0085: ldloca.s 3
+    IL_0087: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_008C: ldloc.1
+    IL_008D: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_0092: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0097: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_009C: dup
+    IL_009D: brtrue.s IL_00A2
+    IL_009F: pop
+    IL_00A0: br.s IL_00C7
+    IL_00A2: ldloc.1
+    IL_00A3: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_00A8: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_00AD: call MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_00B2: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.get_BoughtRelics
+    IL_00B7: ldloc.1
+    IL_00B8: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.get_Model
+    IL_00BD: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_00C2: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.ModelId>.Add
+    IL_00C7: ldloc.1
+    IL_00C8: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.get_Model
+    IL_00CD: ldloc.1
+    IL_00CE: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_00D3: ldc.i4.m1
+    IL_00D4: call MegaCrit.Sts2.Core.Commands.RelicCmd.Obtain
+    IL_00D9: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Models.RelicModel>.GetAwaiter
+    IL_00DE: stloc.s 4
+    IL_00E0: ldloca.s 4
+    IL_00E2: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>.get_IsCompleted
+    IL_00E7: brtrue.s IL_012A
+    IL_00E9: ldarg.0
+    IL_00EA: ldc.i4.1
+    IL_00EB: dup
+    IL_00EC: stloc.0
+    IL_00ED: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>1__state
+    IL_00F2: ldarg.0
+    IL_00F3: ldloc.s 4
+    IL_00F5: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>u__2
+    IL_00FA: ldarg.0
+    IL_00FB: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_0100: ldloca.s 4
+    IL_0102: ldarg.0
+    IL_0103: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>, MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11>
+    IL_0108: leave IL_01A3
+    IL_010D: ldarg.0
+    IL_010E: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>u__2
+    IL_0113: stloc.s 4
+    IL_0115: ldarg.0
+    IL_0116: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>u__2
+    IL_011B: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_0121: ldarg.0
+    IL_0122: ldc.i4.m1
+    IL_0123: dup
+    IL_0124: stloc.0
+    IL_0125: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>1__state
+    IL_012A: ldloca.s 4
+    IL_012C: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.RelicModel>.GetResult
+    IL_0131: pop
+    IL_0132: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0137: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_RewardSynchronizer
+    IL_013C: ldloc.1
+    IL_013D: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_Cost
+    IL_0142: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RewardSynchronizer.SyncLocalGoldLost
+    IL_0147: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_014C: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_RewardSynchronizer
+    IL_0151: ldloc.1
+    IL_0152: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.get_Model
+    IL_0157: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RewardSynchronizer.SyncLocalObtainedRelic
+    IL_015C: ldc.i4.1
+    IL_015D: ldarg.0
+    IL_015E: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.ignoreCost
+    IL_0163: brtrue.s IL_016D
+    IL_0165: ldloc.1
+    IL_0166: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_Cost
+    IL_016B: br.s IL_016E
+    IL_016D: ldc.i4.0
+    IL_016E: newobj System.ValueTuple`2<Boolean, Int32>..ctor
+    IL_0173: stloc.2
+    IL_0174: leave.s IL_018F
+    IL_0176: stloc.s 5
+    IL_0178: ldarg.0
+    IL_0179: ldc.i4.s -2
+    IL_017B: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>1__state
+    IL_0180: ldarg.0
+    IL_0181: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_0186: ldloc.s 5
+    IL_0188: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetException
+    IL_018D: leave.s IL_01A3
+    IL_018F: ldarg.0
+    IL_0190: ldc.i4.s -2
+    IL_0192: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>1__state
+    IL_0197: ldarg.0
+    IL_0198: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_019D: ldloc.2
+    IL_019E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetResult
+    IL_01A3: ret
+  METHOD [0600B0A6] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetStateMachine
+    IL_000C: ret

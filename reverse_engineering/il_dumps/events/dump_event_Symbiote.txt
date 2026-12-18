@@ -1,0 +1,453 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Events.Symbiote : MegaCrit.Sts2.Core.Models.EventModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD _enchantmentKey : String = "Enchantment"
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  METHOD [06003679] virtual Boolean IsAllowed(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentActIndex
+    IL_0006: ldc.i4.0
+    IL_0007: cgt
+    IL_0009: ret
+  METHOD [0600367A] virtual System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> GenerateInitialOptions()
+    locals: 0:MegaCrit.Sts2.Core.Events.EventOption, 1:MegaCrit.Sts2.Core.Entities.Cards.CardPile, 2:MegaCrit.Sts2.Core.Events.EventOption, 3:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>, 4:Int32, 5:System.Span`1<MegaCrit.Sts2.Core.Events.EventOption>, 6:Int32
+    maxstack=8 codeSize=219
+    IL_0000: ldc.i4.6
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0007: call MegaCrit.Sts2.Core.Entities.Cards.PileTypeExtensions.GetPile
+    IL_000C: stloc.1
+    IL_000D: ldloc.1
+    IL_000E: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPile.get_Cards
+    IL_0013: ldsfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<>O.<0>__CanEnchant
+    IL_0018: dup
+    IL_0019: brtrue.s IL_002E
+    IL_001B: pop
+    IL_001C: ldnull
+    IL_001D: ldftn MegaCrit.Sts2.Core.Models.Events.Symbiote.CanEnchant
+    IL_0023: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_0028: dup
+    IL_0029: stsfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<>O.<0>__CanEnchant
+    IL_002E: call System.Linq.Enumerable.Any<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0033: brfalse.s IL_0055
+    IL_0035: ldarg.0
+    IL_0036: ldarg.0
+    IL_0037: ldftn MegaCrit.Sts2.Core.Models.Events.Symbiote.Approach
+    IL_003D: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_0042: ldstr "SYMBIOTE.pages.INITIAL.options.APPROACH"
+    IL_0047: ldc.i4.1
+    IL_0048: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromEnchantment<MegaCrit.Sts2.Core.Models.Enchantments.Corrupted>
+    IL_004D: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0052: stloc.0
+    IL_0053: br.s IL_0067
+    IL_0055: ldarg.0
+    IL_0056: ldnull
+    IL_0057: ldstr "SYMBIOTE.pages.INITIAL.options.APPROACH_LOCKED"
+    IL_005C: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_0061: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0066: stloc.0
+    IL_0067: ldarg.0
+    IL_0068: ldarg.0
+    IL_0069: ldftn MegaCrit.Sts2.Core.Models.Events.Symbiote.KillWithFire
+    IL_006F: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_0074: ldstr "SYMBIOTE.pages.INITIAL.options.KILL_WITH_FIRE"
+    IL_0079: ldc.i4.1
+    IL_007A: newarr MegaCrit.Sts2.Core.HoverTips.IHoverTip
+    IL_007F: dup
+    IL_0080: ldc.i4.0
+    IL_0081: ldc.i4.4
+    IL_0082: call System.Array.Empty<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+    IL_0087: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.Static
+    IL_008C: stelem.ref
+    IL_008D: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0092: stloc.2
+    IL_0093: ldc.i4.2
+    IL_0094: stloc.s 4
+    IL_0096: ldloc.s 4
+    IL_0098: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_009D: dup
+    IL_009E: ldloc.s 4
+    IL_00A0: call System.Runtime.InteropServices.CollectionsMarshal.SetCount<MegaCrit.Sts2.Core.Events.EventOption>
+    IL_00A5: dup
+    IL_00A6: call System.Runtime.InteropServices.CollectionsMarshal.AsSpan<MegaCrit.Sts2.Core.Events.EventOption>
+    IL_00AB: stloc.s 5
+    IL_00AD: ldc.i4.0
+    IL_00AE: stloc.s 6
+    IL_00B0: ldloca.s 5
+    IL_00B2: ldloc.s 6
+    IL_00B4: call System.Span`1<MegaCrit.Sts2.Core.Events.EventOption>.get_Item
+    IL_00B9: ldloc.0
+    IL_00BA: stind.ref
+    IL_00BB: ldloc.s 6
+    IL_00BD: ldc.i4.1
+    IL_00BE: add
+    IL_00BF: stloc.s 6
+    IL_00C1: ldloca.s 5
+    IL_00C3: ldloc.s 6
+    IL_00C5: call System.Span`1<MegaCrit.Sts2.Core.Events.EventOption>.get_Item
+    IL_00CA: ldloc.2
+    IL_00CB: stind.ref
+    IL_00CC: stloc.3
+    IL_00CD: ldloc.3
+    IL_00CE: ret
+  METHOD [0600367B] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+    locals: 
+    maxstack=8 codeSize=50
+    IL_0000: ldc.i4.2
+    IL_0001: newarr MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldstr "Enchantment"
+    IL_000D: call MegaCrit.Sts2.Core.Models.ModelDb.Enchantment<MegaCrit.Sts2.Core.Models.Enchantments.Corrupted>
+    IL_0012: callvirt MegaCrit.Sts2.Core.Models.EnchantmentModel.get_Title
+    IL_0017: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_001C: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.StringVar..ctor
+    IL_0021: stelem.ref
+    IL_0022: dup
+    IL_0023: ldc.i4.1
+    IL_0024: ldc.i4.1
+    IL_0025: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.CardsVar..ctor
+    IL_002A: stelem.ref
+    IL_002B: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>..ctor
+    IL_0030: ret
+  METHOD [0600367C] System.Threading.Tasks.Task Approach()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600367D] System.Threading.Tasks.Task KillWithFire()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600367E] static Boolean CanEnchant(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=13
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Enchantment<MegaCrit.Sts2.Core.Models.Enchantments.Corrupted>
+    IL_0005: ldarg.0
+    IL_0006: callvirt MegaCrit.Sts2.Core.Models.EnchantmentModel.CanEnchant
+    IL_000B: ret
+  METHOD [0600367F] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel..ctor
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.Symbiote/<>O : System.Object ====
+attrs: NestedPrivate, Abstract, Sealed, BeforeFieldInit
+  FIELD <0>__CanEnchant : System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.Symbiote
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+  METHOD [0600A6A7] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.Symbiote, 2:MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs, 3:MegaCrit.Sts2.Core.Models.CardModel, 4:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>, 5:System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, 6:MegaCrit.Sts2.Core.Nodes.Vfx.NCardEnchantVfx, 7:System.Exception
+    maxstack=4 codeSize=296
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0064
+    IL_0011: ldloca.s 2
+    IL_0013: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs.get_EnchantSelectionPrompt
+    IL_0018: ldc.i4.1
+    IL_0019: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs..ctor
+    IL_001E: ldloc.1
+    IL_001F: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0024: call MegaCrit.Sts2.Core.Models.ModelDb.Enchantment<MegaCrit.Sts2.Core.Models.Enchantments.Corrupted>
+    IL_0029: ldc.i4.1
+    IL_002A: ldloc.2
+    IL_002B: call MegaCrit.Sts2.Core.Commands.CardSelectCmd.FromDeckForEnchantment
+    IL_0030: callvirt System.Threading.Tasks.Task`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetAwaiter
+    IL_0035: stloc.s 5
+    IL_0037: ldloca.s 5
+    IL_0039: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.get_IsCompleted
+    IL_003E: brtrue.s IL_0081
+    IL_0040: ldarg.0
+    IL_0041: ldc.i4.0
+    IL_0042: dup
+    IL_0043: stloc.0
+    IL_0044: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>1__state
+    IL_0049: ldarg.0
+    IL_004A: ldloc.s 5
+    IL_004C: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>u__1
+    IL_0051: ldarg.0
+    IL_0052: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>t__builder
+    IL_0057: ldloca.s 5
+    IL_0059: ldarg.0
+    IL_005A: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5>
+    IL_005F: leave IL_0108
+    IL_0064: ldarg.0
+    IL_0065: ldfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>u__1
+    IL_006A: stloc.s 5
+    IL_006C: ldarg.0
+    IL_006D: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>u__1
+    IL_0072: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+    IL_0078: ldarg.0
+    IL_0079: ldc.i4.m1
+    IL_007A: dup
+    IL_007B: stloc.0
+    IL_007C: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>1__state
+    IL_0081: ldloca.s 5
+    IL_0083: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetResult
+    IL_0088: stloc.s 4
+    IL_008A: ldloc.s 4
+    IL_008C: call System.Linq.Enumerable.FirstOrDefault<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0091: stloc.3
+    IL_0092: ldloc.3
+    IL_0093: brfalse.s IL_00C9
+    IL_0095: ldloc.3
+    IL_0096: ldsfld System.Decimal.One
+    IL_009B: call MegaCrit.Sts2.Core.Commands.CardCmd.Enchant<MegaCrit.Sts2.Core.Models.Enchantments.Corrupted>
+    IL_00A0: pop
+    IL_00A1: ldloc.3
+    IL_00A2: call MegaCrit.Sts2.Core.Nodes.Vfx.NCardEnchantVfx.Create
+    IL_00A7: stloc.s 6
+    IL_00A9: ldloc.s 6
+    IL_00AB: brfalse.s IL_00C9
+    IL_00AD: call MegaCrit.Sts2.Core.Nodes.NRun.get_Instance
+    IL_00B2: dup
+    IL_00B3: brtrue.s IL_00B8
+    IL_00B5: pop
+    IL_00B6: br.s IL_00C9
+    IL_00B8: call MegaCrit.Sts2.Core.Nodes.NRun.get_GlobalUi
+    IL_00BD: callvirt MegaCrit.Sts2.Core.Nodes.CommonUi.NGlobalUi.get_CardPreviewContainer
+    IL_00C2: ldloc.s 6
+    IL_00C4: call MegaCrit.Sts2.Core.Helpers.GodotTreeExtensions.AddChildSafely
+    IL_00C9: ldloc.1
+    IL_00CA: ldloc.1
+    IL_00CB: ldstr "SYMBIOTE.pages.APPROACH.description"
+    IL_00D0: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_00D5: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_00DA: leave.s IL_00F5
+    IL_00DC: stloc.s 7
+    IL_00DE: ldarg.0
+    IL_00DF: ldc.i4.s -2
+    IL_00E1: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>1__state
+    IL_00E6: ldarg.0
+    IL_00E7: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>t__builder
+    IL_00EC: ldloc.s 7
+    IL_00EE: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_00F3: leave.s IL_0108
+    IL_00F5: ldarg.0
+    IL_00F6: ldc.i4.s -2
+    IL_00F8: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>1__state
+    IL_00FD: ldarg.0
+    IL_00FE: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>t__builder
+    IL_0103: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_0108: ret
+  METHOD [0600A6A8] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<Approach>d__5.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.Symbiote
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+  FIELD <>7__wrap1 : System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.CardModel>
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>
+  METHOD [0600A6A9] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.Symbiote, 2:MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs, 3:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>, 4:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>, 5:System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, 6:MegaCrit.Sts2.Core.Models.CardModel, 7:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>, 8:System.Exception
+    maxstack=3 codeSize=480
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0075
+    IL_0011: ldloc.0
+    IL_0012: ldc.i4.1
+    IL_0013: beq IL_00AF
+    IL_0018: ldloca.s 2
+    IL_001A: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs.get_TransformSelectionPrompt
+    IL_001F: ldloc.1
+    IL_0020: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_0025: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Cards
+    IL_002A: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.get_IntValue
+    IL_002F: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs..ctor
+    IL_0034: ldloc.1
+    IL_0035: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_003A: ldloc.2
+    IL_003B: ldnull
+    IL_003C: call MegaCrit.Sts2.Core.Commands.CardSelectCmd.FromDeckForTransformation
+    IL_0041: callvirt System.Threading.Tasks.Task`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetAwaiter
+    IL_0046: stloc.s 5
+    IL_0048: ldloca.s 5
+    IL_004A: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.get_IsCompleted
+    IL_004F: brtrue.s IL_0092
+    IL_0051: ldarg.0
+    IL_0052: ldc.i4.0
+    IL_0053: dup
+    IL_0054: stloc.0
+    IL_0055: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>1__state
+    IL_005A: ldarg.0
+    IL_005B: ldloc.s 5
+    IL_005D: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>u__1
+    IL_0062: ldarg.0
+    IL_0063: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>t__builder
+    IL_0068: ldloca.s 5
+    IL_006A: ldarg.0
+    IL_006B: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6>
+    IL_0070: leave IL_019D
+    IL_0075: ldarg.0
+    IL_0076: ldfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>u__1
+    IL_007B: stloc.s 5
+    IL_007D: ldarg.0
+    IL_007E: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>u__1
+    IL_0083: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+    IL_0089: ldarg.0
+    IL_008A: ldc.i4.m1
+    IL_008B: dup
+    IL_008C: stloc.0
+    IL_008D: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>1__state
+    IL_0092: ldloca.s 5
+    IL_0094: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetResult
+    IL_0099: stloc.s 4
+    IL_009B: ldloc.s 4
+    IL_009D: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_00A2: stloc.3
+    IL_00A3: ldarg.0
+    IL_00A4: ldloc.3
+    IL_00A5: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>.GetEnumerator
+    IL_00AA: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>7__wrap1
+    IL_00AF: nop
+    IL_00B0: ldloc.0
+    IL_00B1: ldc.i4.1
+    IL_00B2: beq.s IL_0105
+    IL_00B4: br.s IL_012A
+    IL_00B6: ldarg.0
+    IL_00B7: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>7__wrap1
+    IL_00BC: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.CardModel>.get_Current
+    IL_00C1: stloc.s 6
+    IL_00C3: ldloc.s 6
+    IL_00C5: ldloc.1
+    IL_00C6: call MegaCrit.Sts2.Core.Models.EventModel.get_Rng
+    IL_00CB: ldc.i4.3
+    IL_00CC: call MegaCrit.Sts2.Core.Commands.CardCmd.TransformToRandom
+    IL_00D1: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>.GetAwaiter
+    IL_00D6: stloc.s 7
+    IL_00D8: ldloca.s 7
+    IL_00DA: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>.get_IsCompleted
+    IL_00DF: brtrue.s IL_0122
+    IL_00E1: ldarg.0
+    IL_00E2: ldc.i4.1
+    IL_00E3: dup
+    IL_00E4: stloc.0
+    IL_00E5: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>1__state
+    IL_00EA: ldarg.0
+    IL_00EB: ldloc.s 7
+    IL_00ED: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>u__2
+    IL_00F2: ldarg.0
+    IL_00F3: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>t__builder
+    IL_00F8: ldloca.s 7
+    IL_00FA: ldarg.0
+    IL_00FB: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>, MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6>
+    IL_0100: leave IL_019D
+    IL_0105: ldarg.0
+    IL_0106: ldfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>u__2
+    IL_010B: stloc.s 7
+    IL_010D: ldarg.0
+    IL_010E: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>u__2
+    IL_0113: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>
+    IL_0119: ldarg.0
+    IL_011A: ldc.i4.m1
+    IL_011B: dup
+    IL_011C: stloc.0
+    IL_011D: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>1__state
+    IL_0122: ldloca.s 7
+    IL_0124: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>.GetResult
+    IL_0129: pop
+    IL_012A: ldarg.0
+    IL_012B: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>7__wrap1
+    IL_0130: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.CardModel>.MoveNext
+    IL_0135: brtrue IL_00B6
+    IL_013A: leave.s IL_0152
+    IL_013C: ldloc.0
+    IL_013D: ldc.i4.0
+    IL_013E: bge.s IL_0151
+    IL_0140: ldarg.0
+    IL_0141: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>7__wrap1
+    IL_0146: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_014C: callvirt System.IDisposable.Dispose
+    IL_0151: endfinally
+    IL_0152: ldarg.0
+    IL_0153: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>7__wrap1
+    IL_0158: initobj System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_015E: ldloc.1
+    IL_015F: ldloc.1
+    IL_0160: ldstr "SYMBIOTE.pages.KILL_WITH_FIRE.description"
+    IL_0165: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_016A: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_016F: leave.s IL_018A
+    IL_0171: stloc.s 8
+    IL_0173: ldarg.0
+    IL_0174: ldc.i4.s -2
+    IL_0176: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>1__state
+    IL_017B: ldarg.0
+    IL_017C: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>t__builder
+    IL_0181: ldloc.s 8
+    IL_0183: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0188: leave.s IL_019D
+    IL_018A: ldarg.0
+    IL_018B: ldc.i4.s -2
+    IL_018D: stfld MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>1__state
+    IL_0192: ldarg.0
+    IL_0193: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>t__builder
+    IL_0198: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_019D: ret
+  METHOD [0600A6AA] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.Symbiote/<KillWithFire>d__6.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

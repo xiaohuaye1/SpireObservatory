@@ -1,0 +1,103 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Odds.PlayerOddsSet : System.Object ====
+attrs: Public, BeforeFieldInit
+  FIELD <CardRarity>k__BackingField : MegaCrit.Sts2.Core.Odds.CardRarityOdds
+  FIELD <PotionReward>k__BackingField : MegaCrit.Sts2.Core.Odds.PotionRewardOdds
+  PROP CardRarity : MegaCrit.Sts2.Core.Odds.CardRarityOdds
+  PROP PotionReward : MegaCrit.Sts2.Core.Odds.PotionRewardOdds
+  METHOD [060010D7] MegaCrit.Sts2.Core.Odds.CardRarityOdds get_CardRarity()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Odds.PlayerOddsSet.<CardRarity>k__BackingField
+    IL_0006: ret
+  METHOD [060010D8] Void set_CardRarity(MegaCrit.Sts2.Core.Odds.CardRarityOdds)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Odds.PlayerOddsSet.<CardRarity>k__BackingField
+    IL_0007: ret
+  METHOD [060010D9] MegaCrit.Sts2.Core.Odds.PotionRewardOdds get_PotionReward()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Odds.PlayerOddsSet.<PotionReward>k__BackingField
+    IL_0006: ret
+  METHOD [060010DA] Void set_PotionReward(MegaCrit.Sts2.Core.Odds.PotionRewardOdds)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Odds.PlayerOddsSet.<PotionReward>k__BackingField
+    IL_0007: ret
+  METHOD [060010DB] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [060010DC] Void .ctor(MegaCrit.Sts2.Core.Random.PlayerRngSet)
+    locals: 
+    maxstack=8 codeSize=42
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Rewards
+    IL_000D: newobj MegaCrit.Sts2.Core.Odds.CardRarityOdds..ctor
+    IL_0012: call MegaCrit.Sts2.Core.Odds.PlayerOddsSet.set_CardRarity
+    IL_0017: ldarg.0
+    IL_0018: ldarg.1
+    IL_0019: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Rewards
+    IL_001E: newobj MegaCrit.Sts2.Core.Odds.PotionRewardOdds..ctor
+    IL_0023: call MegaCrit.Sts2.Core.Odds.PlayerOddsSet.set_PotionReward
+    IL_0028: ret
+  METHOD [060010DD] MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet ToSerializable()
+    locals: 
+    maxstack=8 codeSize=41
+    IL_0000: newobj MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet..ctor
+    IL_0005: dup
+    IL_0006: ldarg.0
+    IL_0007: call MegaCrit.Sts2.Core.Odds.PlayerOddsSet.get_CardRarity
+    IL_000C: callvirt MegaCrit.Sts2.Core.Odds.AbstractOdds.get_CurrentValue
+    IL_0011: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet.set_CardRarityOddsValue
+    IL_0016: dup
+    IL_0017: ldarg.0
+    IL_0018: call MegaCrit.Sts2.Core.Odds.PlayerOddsSet.get_PotionReward
+    IL_001D: callvirt MegaCrit.Sts2.Core.Odds.AbstractOdds.get_CurrentValue
+    IL_0022: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet.set_PotionRewardOddsValue
+    IL_0027: ret
+  METHOD [060010DE] static MegaCrit.Sts2.Core.Odds.PlayerOddsSet FromSerializable(MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet, MegaCrit.Sts2.Core.Random.PlayerRngSet)
+    locals: 
+    maxstack=8 codeSize=53
+    IL_0000: newobj MegaCrit.Sts2.Core.Odds.PlayerOddsSet..ctor
+    IL_0005: dup
+    IL_0006: ldarg.0
+    IL_0007: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet.get_CardRarityOddsValue
+    IL_000C: ldarg.1
+    IL_000D: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Rewards
+    IL_0012: newobj MegaCrit.Sts2.Core.Odds.CardRarityOdds..ctor
+    IL_0017: callvirt MegaCrit.Sts2.Core.Odds.PlayerOddsSet.set_CardRarity
+    IL_001C: dup
+    IL_001D: ldarg.0
+    IL_001E: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet.get_PotionRewardOddsValue
+    IL_0023: ldarg.1
+    IL_0024: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Rewards
+    IL_0029: newobj MegaCrit.Sts2.Core.Odds.PotionRewardOdds..ctor
+    IL_002E: callvirt MegaCrit.Sts2.Core.Odds.PlayerOddsSet.set_PotionReward
+    IL_0033: ret
+  METHOD [060010DF] Void LoadFromSerializable(MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet)
+    locals: 
+    maxstack=8 codeSize=36
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Odds.PlayerOddsSet.get_CardRarity
+    IL_0006: ldarg.1
+    IL_0007: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet.get_CardRarityOddsValue
+    IL_000C: callvirt MegaCrit.Sts2.Core.Odds.AbstractOdds.OverrideCurrentValue
+    IL_0011: ldarg.0
+    IL_0012: call MegaCrit.Sts2.Core.Odds.PlayerOddsSet.get_PotionReward
+    IL_0017: ldarg.1
+    IL_0018: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayerOddsSet.get_PotionRewardOddsValue
+    IL_001D: callvirt MegaCrit.Sts2.Core.Odds.AbstractOdds.OverrideCurrentValue
+    IL_0022: ret

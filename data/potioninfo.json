@@ -1,0 +1,705 @@
+{
+ "potions": [
+  {
+   "id": "POTION.AMBERGRIS",
+   "class_name": "Ambergris",
+   "entry": "AMBERGRIS",
+   "rarity": "Event",
+   "title": "龙涎香",
+   "description": "回复你最大生命值的[green]{HealPercent}%[/green]。在战斗中使用时，额外进行一个回合。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.ASHWATER",
+   "class_name": "Ashwater",
+   "entry": "ASHWATER",
+   "rarity": "Uncommon",
+   "title": "灰水",
+   "description": "[gold]消耗[/gold]你[gold]手牌[/gold]中的任意张牌。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.ATTACK_POTION",
+   "class_name": "AttackPotion",
+   "entry": "ATTACK_POTION",
+   "rarity": "Common",
+   "title": "攻击药水",
+   "description": "从[blue]3[/blue]张随机攻击牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.BEETLE_JUICE",
+   "class_name": "BeetleJuice",
+   "entry": "BEETLE_JUICE",
+   "rarity": "Rare",
+   "title": "甲虫汁",
+   "description": "敌人的攻击在下[blue]{Repeat}[/blue]个回合中造成的伤害减少[blue]{DamageDecrease}%[/blue]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.BLESSING_OF_THE_FORGE",
+   "class_name": "BlessingOfTheForge",
+   "entry": "BLESSING_OF_THE_FORGE",
+   "rarity": "Uncommon",
+   "title": "熔炉的祝福",
+   "description": "在本场战斗中[gold]升级[/gold]你[gold]手牌[/gold]中的所有牌。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.BLOCK_POTION",
+   "class_name": "BlockPotion",
+   "entry": "BLOCK_POTION",
+   "rarity": "Common",
+   "title": "格挡药水",
+   "description": "获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.BLOOD_POTION",
+   "class_name": "BloodPotion",
+   "entry": "BLOOD_POTION",
+   "rarity": "Common",
+   "title": "鲜血药水",
+   "description": "回复你最大生命值的[green]{HealPercent}%[/green]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.BONE_BREW",
+   "class_name": "BoneBrew",
+   "entry": "BONE_BREW",
+   "rarity": "Uncommon",
+   "title": "骨头酿",
+   "description": "[gold]召唤[/gold][blue]{Summon}[/blue]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.BOTTLED_POTENTIAL",
+   "class_name": "BottledPotential",
+   "entry": "BOTTLED_POTENTIAL",
+   "rarity": "Rare",
+   "title": "瓶装潜能",
+   "description": "将你的所有牌洗入你的[gold]抽牌堆[/gold]。抽[blue]{Cards}[/blue]张牌。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.CLARITY",
+   "class_name": "Clarity",
+   "entry": "CLARITY",
+   "rarity": "Uncommon",
+   "title": "明晰提取物",
+   "description": "抽[blue]{Cards}[/blue]张牌。在你的下[blue]{ClarityPower}[/blue]个回合开始时，额外抽[blue]1[/blue]张牌。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.COLORLESS_POTION",
+   "class_name": "ColorlessPotion",
+   "entry": "COLORLESS_POTION",
+   "rarity": "Common",
+   "title": "无色药水",
+   "description": "从[blue]3[/blue]张随机无色牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.COSMIC_CONCOCTION",
+   "class_name": "CosmicConcoction",
+   "entry": "COSMIC_CONCOCTION",
+   "rarity": "Rare",
+   "title": "宇宙药剂",
+   "description": "将[blue]{Cards}[/blue]张[gold]升级[/gold]的无色牌加入你的[gold]手牌[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.CUNNING_POTION",
+   "class_name": "CunningPotion",
+   "entry": "CUNNING_POTION",
+   "rarity": "Uncommon",
+   "title": "狡诈药水",
+   "description": "将[blue]{Cards}[/blue]张[gold]小刀+[/gold]加入你的[gold]手牌[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.CURE_ALL",
+   "class_name": "CureAll",
+   "entry": "CURE_ALL",
+   "rarity": "Uncommon",
+   "title": "痊愈药水",
+   "description": "获得{Energy:energyIcons()}。抽[blue]{Cards}[/blue]张牌。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.DEPRECATED_POTION",
+   "class_name": "DeprecatedPotion",
+   "entry": "DEPRECATED_POTION",
+   "rarity": "None",
+   "title": "废弃药水",
+   "description": "这瓶药水已经从游戏中移除。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.DEXTERITY_POTION",
+   "class_name": "DexterityPotion",
+   "entry": "DEXTERITY_POTION",
+   "rarity": "Common",
+   "title": "敏捷药水",
+   "description": "获得[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.DISTILLED_CHAOS",
+   "class_name": "DistilledChaos",
+   "entry": "DISTILLED_CHAOS",
+   "rarity": "Rare",
+   "title": "精炼混沌",
+   "description": "打出你[gold]抽牌堆[/gold]顶部的[blue]{Repeat}[/blue]张牌。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.DROPLET_OF_PRECOGNITION",
+   "class_name": "DropletOfPrecognition",
+   "entry": "DROPLET_OF_PRECOGNITION",
+   "rarity": "Rare",
+   "title": "预知之滴",
+   "description": "选择你[gold]抽牌堆[/gold]中的一张牌加入你的[gold]手牌[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.DUPLICATOR",
+   "class_name": "Duplicator",
+   "entry": "DUPLICATOR",
+   "rarity": "Uncommon",
+   "title": "复制药水",
+   "description": "本回合，你打出的下一张牌会额外打出一次。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.ENERGY_POTION",
+   "class_name": "EnergyPotion",
+   "entry": "ENERGY_POTION",
+   "rarity": "Common",
+   "title": "能量药水",
+   "description": "获得{Energy:energyIcons()}。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.ENTROPIC_BREW",
+   "class_name": "EntropicBrew",
+   "entry": "ENTROPIC_BREW",
+   "rarity": "Rare",
+   "title": "混沌药水",
+   "description": "在所有空药水栏位中获得随机药水。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.ESSENCE_OF_DARKNESS",
+   "class_name": "EssenceOfDarkness",
+   "entry": "ESSENCE_OF_DARKNESS",
+   "rarity": "Rare",
+   "title": "黑暗精华",
+   "description": "[gold]生成[/gold]你[gold]充能球栏位[/gold]数量个[gold]黑暗[/gold]充能球。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.EXPLOSIVE_AMPOULE",
+   "class_name": "ExplosiveAmpoule",
+   "entry": "EXPLOSIVE_AMPOULE",
+   "rarity": "Common",
+   "title": "爆炸安瓿",
+   "description": "对所有敌人造成[blue]{Damage}[/blue]点伤害。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.FAIRY_IN_A_BOTTLE",
+   "class_name": "FairyInABottle",
+   "entry": "FAIRY_IN_A_BOTTLE",
+   "rarity": "Rare",
+   "title": "瓶中精灵",
+   "description": "当你的生命值将被减少至[blue]0[/blue]或以下时，改为丢弃这瓶药水，然后将你回复到你最大生命值的[blue]30%[/blue]。",
+   "can_be_generated_in_combat": false
+  },
+  {
+   "id": "POTION.FIRE_POTION",
+   "class_name": "FirePotion",
+   "entry": "FIRE_POTION",
+   "rarity": "Common",
+   "title": "火焰药水",
+   "description": "造成[blue]{Damage}[/blue]点伤害。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.FLEX_POTION",
+   "class_name": "FlexPotion",
+   "entry": "FLEX_POTION",
+   "rarity": "Common",
+   "title": "肌肉药水",
+   "description": "获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。在你的这个回合结束时，失去[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.FOCUS_POTION",
+   "class_name": "FocusPotion",
+   "entry": "FOCUS_POTION",
+   "rarity": "Common",
+   "title": "集中药水",
+   "description": "获得[blue]{FocusPower}[/blue]点[gold]集中[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.FORTIFIER",
+   "class_name": "Fortifier",
+   "entry": "FORTIFIER",
+   "rarity": "Uncommon",
+   "title": "固化药水",
+   "description": "将你的[gold]格挡[/gold]变为三倍。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.FOUL_POTION",
+   "class_name": "FoulPotion",
+   "entry": "FOUL_POTION",
+   "rarity": "Event",
+   "title": "污浊药水",
+   "description": "对所有玩家和敌人造成[blue]{Damage}[/blue]点伤害。\n也可以投掷给[gold]商人[/gold]换取[blue]{Gold}[/blue][gold]金币[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.FRUIT_JUICE",
+   "class_name": "FruitJuice",
+   "entry": "FRUIT_JUICE",
+   "rarity": "Rare",
+   "title": "果汁",
+   "description": "获得[blue]{MaxHp}[/blue]点最大生命值。",
+   "can_be_generated_in_combat": false
+  },
+  {
+   "id": "POTION.FYSH_OIL",
+   "class_name": "FyshOil",
+   "entry": "FYSH_OIL",
+   "rarity": "Uncommon",
+   "title": "异鱼之油",
+   "description": "获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]和[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.GAMBLERS_BREW",
+   "class_name": "GamblersBrew",
+   "entry": "GAMBLERS_BREW",
+   "rarity": "Uncommon",
+   "title": "赌徒特酿",
+   "description": "丢弃任意张牌，然后抽相同数量的牌。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.GHOST_IN_A_JAR",
+   "class_name": "GhostInAJar",
+   "entry": "GHOST_IN_A_JAR",
+   "rarity": "Rare",
+   "title": "罐装幽灵",
+   "description": "获得[blue]1[/blue]层[gold]无实体[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.GIGANTIFICATION_POTION",
+   "class_name": "GigantificationPotion",
+   "entry": "GIGANTIFICATION_POTION",
+   "rarity": "Rare",
+   "title": "超巨化药水",
+   "description": "你打出的下一张攻击牌将会造成三倍伤害。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.GLOWWATER_POTION",
+   "class_name": "GlowwaterPotion",
+   "entry": "GLOWWATER_POTION",
+   "rarity": "Event",
+   "title": "发光水",
+   "description": "[gold]消耗[/gold]你的[gold]手牌[/gold]。抽[blue]{Cards}[/blue]张牌。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.HEART_OF_IRON",
+   "class_name": "HeartOfIron",
+   "entry": "HEART_OF_IRON",
+   "rarity": "Uncommon",
+   "title": "铁心药水",
+   "description": "获得[blue]{PlatingPower}[/blue]层[gold]覆甲[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.KINGS_COURAGE",
+   "class_name": "KingsCourage",
+   "entry": "KINGS_COURAGE",
+   "rarity": "Uncommon",
+   "title": "王之勇气",
+   "description": "[gold]铸造[/gold][blue]{Forge}[/blue]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.LIQUID_BRONZE",
+   "class_name": "LiquidBronze",
+   "entry": "LIQUID_BRONZE",
+   "rarity": "Uncommon",
+   "title": "流动铜液",
+   "description": "获得[blue]{ThornsPower}[/blue]点[gold]荆棘[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.LIQUID_MEMORIES",
+   "class_name": "LiquidMemories",
+   "entry": "LIQUID_MEMORIES",
+   "rarity": "Rare",
+   "title": "液态记忆",
+   "description": "将你[gold]弃牌堆[/gold]中的一张牌放入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.LUCKY_TONIC",
+   "class_name": "LuckyTonic",
+   "entry": "LUCKY_TONIC",
+   "rarity": "Rare",
+   "title": "幸运补剂",
+   "description": "获得[blue]{BufferPower}[/blue]层[gold]缓冲[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.MAZALETHS_GIFT",
+   "class_name": "MazalethsGift",
+   "entry": "MAZALETHS_GIFT",
+   "rarity": "Rare",
+   "title": "马萨雷斯的赠礼",
+   "description": "获得[blue]{RitualPower}[/blue]层[gold]仪式[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.OROBIC_ACID",
+   "class_name": "OrobicAcid",
+   "entry": "OROBIC_ACID",
+   "rarity": "Rare",
+   "title": "欧洛巴斯之酸",
+   "description": "往你的[gold]手牌[/gold]中加入一张随机攻击牌、一张随机技能牌和一张随机能力牌。这些牌在本回合免费。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.POISON_POTION",
+   "class_name": "PoisonPotion",
+   "entry": "POISON_POTION",
+   "rarity": "Common",
+   "title": "毒药水",
+   "description": "给予[blue]{PoisonPower}[/blue]层[gold]中毒[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.POTION_OF_BINDING",
+   "class_name": "PotionOfBinding",
+   "entry": "POTION_OF_BINDING",
+   "rarity": "Uncommon",
+   "title": "缚魂药水",
+   "description": "给予所有敌人[blue]{WeakPower:diff()}[/blue]层[gold]虚弱[/gold]和[blue]{VulnerablePower:diff()}[/blue]层[gold]易伤[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.POTION_OF_CAPACITY",
+   "class_name": "PotionOfCapacity",
+   "entry": "POTION_OF_CAPACITY",
+   "rarity": "Uncommon",
+   "title": "扩容药水",
+   "description": "获得[blue]{Repeat}[/blue]个[gold]充能球栏位[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.POTION_OF_DOOM",
+   "class_name": "PotionOfDoom",
+   "entry": "POTION_OF_DOOM",
+   "rarity": "Common",
+   "title": "灾厄药水",
+   "description": "给予[blue]{DoomPower}[/blue]层[gold]灾厄[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.POTION_SHAPED_ROCK",
+   "class_name": "PotionShapedRock",
+   "entry": "POTION_SHAPED_ROCK",
+   "rarity": "Token",
+   "title": "药水形状的石头",
+   "description": "造成[blue]{Damage}[/blue]点伤害。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.POT_OF_GHOULS",
+   "class_name": "PotOfGhouls",
+   "entry": "POT_OF_GHOULS",
+   "rarity": "Rare",
+   "title": "尸鬼瓮",
+   "description": "将[blue]{Cards}[/blue]张[gold]灵魂[/gold]加入你的[gold]手牌[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.POWDERED_DEMISE",
+   "class_name": "PowderedDemise",
+   "entry": "POWDERED_DEMISE",
+   "rarity": "Uncommon",
+   "title": "消亡粉末",
+   "description": "敌人在自身的每个回合结束时，失去[blue]{Demise}[/blue]点生命。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.POWER_POTION",
+   "class_name": "PowerPotion",
+   "entry": "POWER_POTION",
+   "rarity": "Common",
+   "title": "能力药水",
+   "description": "从[blue]3[/blue]张随机能力牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.RADIANT_TINCTURE",
+   "class_name": "RadiantTincture",
+   "entry": "RADIANT_TINCTURE",
+   "rarity": "Uncommon",
+   "title": "明耀酊剂",
+   "description": "获得{Energy:energyIcons()}。在你的下[blue]{RadiancePower}[/blue]个回合开始时，额外获得{energyPrefix:energyIcons(1)}。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.REGEN_POTION",
+   "class_name": "RegenPotion",
+   "entry": "REGEN_POTION",
+   "rarity": "Uncommon",
+   "title": "再生药水",
+   "description": "获得[green]{RegenPower}[/green]层[gold]再生[/gold]。",
+   "can_be_generated_in_combat": false
+  },
+  {
+   "id": "POTION.SHACKLING_POTION",
+   "class_name": "ShacklingPotion",
+   "entry": "SHACKLING_POTION",
+   "rarity": "Rare",
+   "title": "镣铐药水",
+   "description": "所有敌人在这个回合失去[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.SHIP_IN_A_BOTTLE",
+   "class_name": "ShipInABottle",
+   "entry": "SHIP_IN_A_BOTTLE",
+   "rarity": "Rare",
+   "title": "瓶中船",
+   "description": "获得[blue]{Block:diff()}[/blue]点[gold]格挡[/gold]。在下个回合开始时获得[blue]{Block:diff()}[/blue]点[gold]格挡[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.SKILL_POTION",
+   "class_name": "SkillPotion",
+   "entry": "SKILL_POTION",
+   "rarity": "Common",
+   "title": "技能药水",
+   "description": "从[blue]3[/blue]张随机技能牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.SNECKO_OIL",
+   "class_name": "SneckoOil",
+   "entry": "SNECKO_OIL",
+   "rarity": "Rare",
+   "title": "异蛇之油",
+   "description": "抽[blue]{Cards}[/blue]张牌。在本回合随机化你[gold]手牌[/gold]中所有牌的耗能。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.SOLDIERS_STEW",
+   "class_name": "SoldiersStew",
+   "entry": "SOLDIERS_STEW",
+   "rarity": "Rare",
+   "title": "士兵炖汤",
+   "description": "在本场战斗中，所有名字中有“[gold]打击[/gold]”的牌获得[gold]重放[/gold]：[blue]1[/blue]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.SPEED_POTION",
+   "class_name": "SpeedPotion",
+   "entry": "SPEED_POTION",
+   "rarity": "Common",
+   "title": "速度药水",
+   "description": "获得[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。在你的这个回合结束时，失去[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.STABLE_SERUM",
+   "class_name": "StableSerum",
+   "entry": "STABLE_SERUM",
+   "rarity": "Uncommon",
+   "title": "稳定血清",
+   "description": "[gold]保留[/gold]你的[gold]手牌[/gold][blue]{Repeat}[/blue]回合。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.STAR_POTION",
+   "class_name": "StarPotion",
+   "entry": "STAR_POTION",
+   "rarity": "Common",
+   "title": "星星药水",
+   "description": "获得{Stars:starIcons()}。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.STRENGTH_POTION",
+   "class_name": "StrengthPotion",
+   "entry": "STRENGTH_POTION",
+   "rarity": "Common",
+   "title": "力量药水",
+   "description": "获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.SWIFT_POTION",
+   "class_name": "SwiftPotion",
+   "entry": "SWIFT_POTION",
+   "rarity": "Common",
+   "title": "迅捷药水",
+   "description": "抽[blue]{Cards}[/blue]张牌。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.TOUCH_OF_INSANITY",
+   "class_name": "TouchOfInsanity",
+   "entry": "TOUCH_OF_INSANITY",
+   "rarity": "Uncommon",
+   "title": "癫狂之触",
+   "description": "选择你[gold]手牌[/gold]中的一张牌，使其在本场战斗可以免费打出。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.VULNERABLE_POTION",
+   "class_name": "VulnerablePotion",
+   "entry": "VULNERABLE_POTION",
+   "rarity": "Common",
+   "title": "易伤药水",
+   "description": "给予[blue]{VulnerablePower}[/blue]层[gold]易伤[/gold]。",
+   "can_be_generated_in_combat": true
+  },
+  {
+   "id": "POTION.WEAK_POTION",
+   "class_name": "WeakPotion",
+   "entry": "WEAK_POTION",
+   "rarity": "Common",
+   "title": "虚弱药水",
+   "description": "给予[blue]{WeakPower}[/blue]层[gold]虚弱[/gold]。",
+   "can_be_generated_in_combat": true
+  }
+ ],
+ "character_pools": {
+  "Ironclad": {
+   "unlock_epoch": "IRONCLAD4_EPOCH",
+   "epoch_class": "Ironclad4Epoch",
+   "potions": [
+    "POTION.BLOOD_POTION",
+    "POTION.SOLDIERS_STEW",
+    "POTION.ASHWATER"
+   ]
+  },
+  "Silent": {
+   "unlock_epoch": "SILENT4_EPOCH",
+   "epoch_class": "Silent4Epoch",
+   "potions": [
+    "POTION.POISON_POTION",
+    "POTION.GHOST_IN_A_JAR",
+    "POTION.CUNNING_POTION"
+   ]
+  },
+  "Defect": {
+   "unlock_epoch": "DEFECT4_EPOCH",
+   "epoch_class": "Defect4Epoch",
+   "potions": [
+    "POTION.FOCUS_POTION",
+    "POTION.ESSENCE_OF_DARKNESS",
+    "POTION.POTION_OF_CAPACITY"
+   ]
+  },
+  "Regent": {
+   "unlock_epoch": "REGENT4_EPOCH",
+   "epoch_class": "Regent4Epoch",
+   "potions": [
+    "POTION.STAR_POTION",
+    "POTION.COSMIC_CONCOCTION",
+    "POTION.KINGS_COURAGE"
+   ]
+  },
+  "Necrobinder": {
+   "unlock_epoch": "NECROBINDER4_EPOCH",
+   "epoch_class": "Necrobinder4Epoch",
+   "potions": [
+    "POTION.POTION_OF_DOOM",
+    "POTION.POT_OF_GHOULS",
+    "POTION.BONE_BREW"
+   ]
+  }
+ },
+ "shared_pool": {
+  "potions": [
+   "POTION.ATTACK_POTION",
+   "POTION.BEETLE_JUICE",
+   "POTION.BLESSING_OF_THE_FORGE",
+   "POTION.BLOCK_POTION",
+   "POTION.BOTTLED_POTENTIAL",
+   "POTION.CLARITY",
+   "POTION.COLORLESS_POTION",
+   "POTION.CURE_ALL",
+   "POTION.DEXTERITY_POTION",
+   "POTION.DISTILLED_CHAOS",
+   "POTION.DROPLET_OF_PRECOGNITION",
+   "POTION.DUPLICATOR",
+   "POTION.ENERGY_POTION",
+   "POTION.ENTROPIC_BREW",
+   "POTION.EXPLOSIVE_AMPOULE",
+   "POTION.FAIRY_IN_A_BOTTLE",
+   "POTION.FIRE_POTION",
+   "POTION.FLEX_POTION",
+   "POTION.FORTIFIER",
+   "POTION.FRUIT_JUICE",
+   "POTION.FYSH_OIL",
+   "POTION.GAMBLERS_BREW",
+   "POTION.GIGANTIFICATION_POTION",
+   "POTION.HEART_OF_IRON",
+   "POTION.LIQUID_BRONZE",
+   "POTION.LIQUID_MEMORIES",
+   "POTION.LUCKY_TONIC",
+   "POTION.MAZALETHS_GIFT",
+   "POTION.OROBIC_ACID",
+   "POTION.POTION_OF_BINDING",
+   "POTION.POWDERED_DEMISE",
+   "POTION.POWER_POTION",
+   "POTION.RADIANT_TINCTURE",
+   "POTION.REGEN_POTION",
+   "POTION.SHACKLING_POTION",
+   "POTION.SHIP_IN_A_BOTTLE",
+   "POTION.SKILL_POTION",
+   "POTION.SNECKO_OIL",
+   "POTION.SPEED_POTION",
+   "POTION.STABLE_SERUM",
+   "POTION.STRENGTH_POTION",
+   "POTION.SWIFT_POTION",
+   "POTION.TOUCH_OF_INSANITY",
+   "POTION.VULNERABLE_POTION",
+   "POTION.WEAK_POTION"
+  ],
+  "gates": [
+   {
+    "unlock_epoch": "POTION1_EPOCH",
+    "epoch_class": "Potion1Epoch",
+    "potions": [
+     "POTION.BEETLE_JUICE",
+     "POTION.MAZALETHS_GIFT",
+     "POTION.DROPLET_OF_PRECOGNITION"
+    ]
+   },
+   {
+    "unlock_epoch": "POTION2_EPOCH",
+    "epoch_class": "Potion2Epoch",
+    "potions": [
+     "POTION.POWDERED_DEMISE",
+     "POTION.SHIP_IN_A_BOTTLE",
+     "POTION.TOUCH_OF_INSANITY"
+    ]
+   }
+  ]
+ }
+}

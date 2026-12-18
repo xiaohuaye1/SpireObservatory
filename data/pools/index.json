@@ -1,0 +1,92 @@
+{
+  "characters": {
+    "Ironclad": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.IroncladCardPool",
+      "file": "pools/characters/Ironclad.txt",
+      "cards": 90,
+      "epochs": [
+        "IRONCLAD2_EPOCH",
+        "IRONCLAD5_EPOCH",
+        "IRONCLAD7_EPOCH"
+      ]
+    },
+    "Silent": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.SilentCardPool",
+      "file": "pools/characters/Silent.txt",
+      "cards": 91,
+      "epochs": [
+        "SILENT2_EPOCH",
+        "SILENT5_EPOCH",
+        "SILENT7_EPOCH"
+      ]
+    },
+    "Defect": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.DefectCardPool",
+      "file": "pools/characters/Defect.txt",
+      "cards": 91,
+      "epochs": [
+        "DEFECT2_EPOCH",
+        "DEFECT5_EPOCH",
+        "DEFECT7_EPOCH"
+      ]
+    },
+    "Regent": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool",
+      "file": "pools/characters/Regent.txt",
+      "cards": 91,
+      "epochs": [
+        "REGENT2_EPOCH",
+        "REGENT5_EPOCH",
+        "REGENT7_EPOCH"
+      ]
+    },
+    "Necrobinder": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.NecrobinderCardPool",
+      "file": "pools/characters/Necrobinder.txt",
+      "cards": 91,
+      "epochs": [
+        "NECROBINDER2_EPOCH",
+        "NECROBINDER5_EPOCH",
+        "NECROBINDER7_EPOCH"
+      ]
+    }
+  },
+  "auxiliary": {
+    "Colorless": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.ColorlessCardPool",
+      "file": "pools/auxiliary/Colorless.txt",
+      "cards": 65,
+      "epochs": [
+        "COLORLESS1_EPOCH",
+        "COLORLESS2_EPOCH",
+        "COLORLESS3_EPOCH",
+        "COLORLESS4_EPOCH",
+        "COLORLESS5_EPOCH"
+      ]
+    },
+    "Curse": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.CurseCardPool",
+      "file": "pools/auxiliary/Curse.txt",
+      "cards": 18,
+      "epochs": []
+    },
+    "Status": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.StatusCardPool",
+      "file": "pools/auxiliary/Status.txt",
+      "cards": 12,
+      "epochs": []
+    },
+    "Event": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.EventCardPool",
+      "file": "pools/auxiliary/Event.txt",
+      "cards": 28,
+      "epochs": []
+    },
+    "Token": {
+      "pool_class": "MegaCrit.Sts2.Core.Models.CardPools.TokenCardPool",
+      "file": "pools/auxiliary/Token.txt",
+      "cards": 14,
+      "epochs": []
+    }
+  }
+}

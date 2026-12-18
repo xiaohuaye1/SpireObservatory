@@ -1,0 +1,480 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Events.FakeMerchant : MegaCrit.Sts2.Core.Models.EventModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD relicCost : Int32 = 50
+  FIELD _inventoryRelics : MegaCrit.Sts2.Core.Models.RelicModel[]
+  FIELD _dialogue : MegaCrit.Sts2.Core.Entities.Merchant.MerchantDialogueSet
+  FIELD _inventory : MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory
+  FIELD _startedFight : Boolean
+  PROP Dialogue : MegaCrit.Sts2.Core.Entities.Merchant.MerchantDialogueSet
+  PROP LayoutType : MegaCrit.Sts2.Core.Events.EventLayoutType
+  PROP IsShared : Boolean
+  PROP Inventory : MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory
+  PROP StartedFight : Boolean
+  PROP GameInfoOptions : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.LocString>
+  METHOD [06003579] static MegaCrit.Sts2.Core.Entities.Merchant.MerchantDialogueSet get_Dialogue()
+    locals: 0:MegaCrit.Sts2.Core.Localization.LocTable, 1:String, 2:System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Localization.LocString>
+    maxstack=2 codeSize=87
+    IL_0000: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._dialogue
+    IL_0005: brfalse.s IL_000D
+    IL_0007: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._dialogue
+    IL_000C: ret
+    IL_000D: call MegaCrit.Sts2.Core.Localization.LocManager.get_Instance
+    IL_0012: ldstr "events"
+    IL_0017: callvirt MegaCrit.Sts2.Core.Localization.LocManager.GetTable
+    IL_001C: stloc.0
+    IL_001D: ldstr "FakeMerchant"
+    IL_0022: call MegaCrit.Sts2.Core.Helpers.StringHelper.Slugify
+    IL_0027: ldstr ".talk."
+    IL_002C: call System.String.Concat
+    IL_0031: stloc.1
+    IL_0032: ldloc.0
+    IL_0033: ldloc.1
+    IL_0034: callvirt MegaCrit.Sts2.Core.Localization.LocTable.GetLocStringsWithPrefix
+    IL_0039: stloc.2
+    IL_003A: ldloc.2
+    IL_003B: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantDialogueSet.CreateFromLocStrings
+    IL_0040: stsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._dialogue
+    IL_0045: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._dialogue
+    IL_004A: ret
+  METHOD [0600357A] virtual MegaCrit.Sts2.Core.Events.EventLayoutType get_LayoutType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.3
+    IL_0001: ret
+  METHOD [0600357B] virtual Boolean get_IsShared()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [0600357C] MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory get_Inventory()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._inventory
+    IL_0006: ret
+  METHOD [0600357D] Void set_Inventory(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._inventory
+    IL_000D: ret
+  METHOD [0600357E] Boolean get_StartedFight()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._startedFight
+    IL_0006: ret
+  METHOD [0600357F] Void set_StartedFight(Boolean)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._startedFight
+    IL_000D: ret
+  METHOD [06003580] virtual System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> GenerateInitialOptions()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: call System.Array.Empty<MegaCrit.Sts2.Core.Events.EventOption>
+    IL_0005: ret
+  METHOD [06003581] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.LocString> get_GameInfoOptions()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: call System.Array.Empty<MegaCrit.Sts2.Core.Localization.LocString>
+    IL_0005: ret
+  METHOD [06003582] virtual Boolean IsAllowed(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 
+    maxstack=3 codeSize=82
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentActIndex
+    IL_0006: ldc.i4.1
+    IL_0007: bge.s IL_000B
+    IL_0009: ldc.i4.0
+    IL_000A: ret
+    IL_000B: ldarg.1
+    IL_000C: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.get_Players
+    IL_0011: callvirt System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Entities.Players.Player>.get_Count
+    IL_0016: ldc.i4.1
+    IL_0017: ble.s IL_001B
+    IL_0019: ldc.i4.0
+    IL_001A: ret
+    IL_001B: ldarg.1
+    IL_001C: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.get_Players
+    IL_0021: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9__20_0
+    IL_0026: dup
+    IL_0027: brtrue.s IL_0040
+    IL_0029: pop
+    IL_002A: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9
+    IL_002F: ldftn MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<IsAllowed>b__20_0
+    IL_0035: newobj System.Func`2<MegaCrit.Sts2.Core.Entities.Players.Player, Boolean>..ctor
+    IL_003A: dup
+    IL_003B: stsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9__20_0
+    IL_0040: call System.Linq.Enumerable.All<MegaCrit.Sts2.Core.Entities.Players.Player>
+    IL_0045: ret
+  METHOD [06003583] virtual System.Threading.Tasks.Task BeforeEventStarted(Boolean)
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.RelicModel>, 1:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.RelicModel>, 2:MegaCrit.Sts2.Core.Models.RelicModel, 3:MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry
+    maxstack=2 codeSize=156
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0007: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory..ctor
+    IL_000C: call MegaCrit.Sts2.Core.Models.Events.FakeMerchant.set_Inventory
+    IL_0011: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._inventoryRelics
+    IL_0016: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_001B: ldarg.0
+    IL_001C: call MegaCrit.Sts2.Core.Models.EventModel.get_Rng
+    IL_0021: call MegaCrit.Sts2.Core.Extensions.ListExtensions.UnstableShuffle<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_0026: ldc.i4.6
+    IL_0027: call System.Linq.Enumerable.Take<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_002C: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_0031: stloc.0
+    IL_0032: ldloc.0
+    IL_0033: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.RelicModel>.GetEnumerator
+    IL_0038: stloc.1
+    IL_0039: br.s IL_0061
+    IL_003B: ldloca.s 1
+    IL_003D: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.RelicModel>.get_Current
+    IL_0042: stloc.2
+    IL_0043: ldloc.2
+    IL_0044: callvirt MegaCrit.Sts2.Core.Models.RelicModel.ToMutable
+    IL_0049: ldarg.0
+    IL_004A: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_004F: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry..ctor
+    IL_0054: stloc.3
+    IL_0055: ldarg.0
+    IL_0056: call MegaCrit.Sts2.Core.Models.Events.FakeMerchant.get_Inventory
+    IL_005B: ldloc.3
+    IL_005C: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.AddRelicEntry
+    IL_0061: ldloca.s 1
+    IL_0063: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.RelicModel>.MoveNext
+    IL_0068: brtrue.s IL_003B
+    IL_006A: leave.s IL_007A
+    IL_006C: ldloca.s 1
+    IL_006E: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_0074: callvirt System.IDisposable.Dispose
+    IL_0079: endfinally
+    IL_007A: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_007F: ret
+  METHOD [06003584] virtual Void OnEventFinished()
+    locals: 0:MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry, 1:System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>, 2:MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry
+    maxstack=3 codeSize=164
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.Events.FakeMerchant.get_StartedFight
+    IL_0006: brfalse.s IL_0009
+    IL_0008: ret
+    IL_0009: ldarg.0
+    IL_000A: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_000F: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0014: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_0019: dup
+    IL_001A: brtrue.s IL_0020
+    IL_001C: pop
+    IL_001D: ldnull
+    IL_001E: br.s IL_0030
+    IL_0020: ldarg.0
+    IL_0021: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0026: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_002B: call MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_0030: stloc.0
+    IL_0031: ldloc.0
+    IL_0032: brtrue.s IL_0035
+    IL_0034: ret
+    IL_0035: ldarg.0
+    IL_0036: call MegaCrit.Sts2.Core.Models.Events.FakeMerchant.get_Inventory
+    IL_003B: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_RelicEntries
+    IL_0040: callvirt System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>.GetEnumerator
+    IL_0045: stloc.1
+    IL_0046: br.s IL_0073
+    IL_0048: ldloc.1
+    IL_0049: callvirt System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>.get_Current
+    IL_004E: stloc.2
+    IL_004F: ldloc.2
+    IL_0050: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_IsStocked
+    IL_0055: brfalse.s IL_0073
+    IL_0057: ldloc.0
+    IL_0058: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.get_RelicChoices
+    IL_005D: ldloc.2
+    IL_005E: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.get_Model
+    IL_0063: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0068: ldc.i4.0
+    IL_0069: newobj MegaCrit.Sts2.Core.Runs.History.ModelChoiceHistoryEntry..ctor
+    IL_006E: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Runs.History.ModelChoiceHistoryEntry>.Add
+    IL_0073: ldloc.1
+    IL_0074: callvirt System.Collections.IEnumerator.MoveNext
+    IL_0079: brtrue.s IL_0048
+    IL_007B: leave.s IL_0087
+    IL_007D: ldloc.1
+    IL_007E: brfalse.s IL_0086
+    IL_0080: ldloc.1
+    IL_0081: callvirt System.IDisposable.Dispose
+    IL_0086: endfinally
+    IL_0087: ret
+  METHOD [06003585] System.Threading.Tasks.Task FoulPotionThrown(MegaCrit.Sts2.Core.Models.Potions.FoulPotion)
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [06003586] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel..ctor
+    IL_0006: ret
+  METHOD [06003587] static Void .cctor()
+    locals: 
+    maxstack=4 codeSize=97
+    IL_0000: ldc.i4.s 9
+    IL_0002: newarr MegaCrit.Sts2.Core.Models.RelicModel
+    IL_0007: dup
+    IL_0008: ldc.i4.0
+    IL_0009: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeAnchor>
+    IL_000E: stelem.ref
+    IL_000F: dup
+    IL_0010: ldc.i4.1
+    IL_0011: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeBloodVial>
+    IL_0016: stelem.ref
+    IL_0017: dup
+    IL_0018: ldc.i4.2
+    IL_0019: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeHappyFlower>
+    IL_001E: stelem.ref
+    IL_001F: dup
+    IL_0020: ldc.i4.3
+    IL_0021: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeLeesWaffle>
+    IL_0026: stelem.ref
+    IL_0027: dup
+    IL_0028: ldc.i4.4
+    IL_0029: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeMango>
+    IL_002E: stelem.ref
+    IL_002F: dup
+    IL_0030: ldc.i4.5
+    IL_0031: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeOrichalcum>
+    IL_0036: stelem.ref
+    IL_0037: dup
+    IL_0038: ldc.i4.6
+    IL_0039: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeSneckoEye>
+    IL_003E: stelem.ref
+    IL_003F: dup
+    IL_0040: ldc.i4.7
+    IL_0041: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeStrikeDummy>
+    IL_0046: stelem.ref
+    IL_0047: dup
+    IL_0048: ldc.i4.8
+    IL_0049: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeVenerableTeaSet>
+    IL_004E: stelem.ref
+    IL_004F: stsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant._inventoryRelics
+    IL_0054: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c
+  FIELD <>9__20_1 : System.Func`2<MegaCrit.Sts2.Core.Models.PotionModel, Boolean>
+  FIELD <>9__20_0 : System.Func`2<MegaCrit.Sts2.Core.Entities.Players.Player, Boolean>
+  METHOD [0600A5E9] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9
+    IL_000A: ret
+  METHOD [0600A5EA] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600A5EB] Boolean <IsAllowed>b__20_0(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=56
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Gold
+    IL_0006: ldc.i4.s 100
+    IL_0008: bge.s IL_0035
+    IL_000A: ldarg.1
+    IL_000B: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Potions
+    IL_0010: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9__20_1
+    IL_0015: dup
+    IL_0016: brtrue.s IL_002F
+    IL_0018: pop
+    IL_0019: ldsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9
+    IL_001E: ldftn MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<IsAllowed>b__20_1
+    IL_0024: newobj System.Func`2<MegaCrit.Sts2.Core.Models.PotionModel, Boolean>..ctor
+    IL_0029: dup
+    IL_002A: stsfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<>c.<>9__20_1
+    IL_002F: call System.Linq.Enumerable.Any<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0034: ret
+    IL_0035: ldc.i4.1
+    IL_0036: ret
+  METHOD [0600A5EC] Boolean <IsAllowed>b__20_1(MegaCrit.Sts2.Core.Models.PotionModel)
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.1
+    IL_0001: isinst MegaCrit.Sts2.Core.Models.Potions.FoulPotion
+    IL_0006: ldnull
+    IL_0007: cgt.un
+    IL_0009: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.FakeMerchant
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A5ED] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.FakeMerchant, 2:MegaCrit.Sts2.Core.Nodes.Events.Custom.NFakeMerchant, 3:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>, 4:MegaCrit.Sts2.Core.Models.Events.FakeMerchant, 5:System.Runtime.CompilerServices.TaskAwaiter, 6:System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>, 7:MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry, 8:System.Exception
+    maxstack=3 codeSize=436
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0062
+    IL_0011: ldloc.1
+    IL_0012: call MegaCrit.Sts2.Core.Context.LocalContext.IsMine
+    IL_0017: brfalse.s IL_0086
+    IL_0019: ldloc.1
+    IL_001A: call MegaCrit.Sts2.Core.Models.EventModel.get_Node
+    IL_001F: isinst MegaCrit.Sts2.Core.Nodes.Events.Custom.NFakeMerchant
+    IL_0024: stloc.2
+    IL_0025: ldloc.2
+    IL_0026: brfalse.s IL_0086
+    IL_0028: ldloc.2
+    IL_0029: callvirt MegaCrit.Sts2.Core.Nodes.Events.Custom.NFakeMerchant.FoulPotionThrown
+    IL_002E: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0033: stloc.s 5
+    IL_0035: ldloca.s 5
+    IL_0037: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_003C: brtrue.s IL_007F
+    IL_003E: ldarg.0
+    IL_003F: ldc.i4.0
+    IL_0040: dup
+    IL_0041: stloc.0
+    IL_0042: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>1__state
+    IL_0047: ldarg.0
+    IL_0048: ldloc.s 5
+    IL_004A: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>u__1
+    IL_004F: ldarg.0
+    IL_0050: ldflda MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>t__builder
+    IL_0055: ldloca.s 5
+    IL_0057: ldarg.0
+    IL_0058: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23>
+    IL_005D: leave IL_0172
+    IL_0062: ldarg.0
+    IL_0063: ldfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>u__1
+    IL_0068: stloc.s 5
+    IL_006A: ldarg.0
+    IL_006B: ldflda MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>u__1
+    IL_0070: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0076: ldarg.0
+    IL_0077: ldc.i4.m1
+    IL_0078: dup
+    IL_0079: stloc.0
+    IL_007A: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>1__state
+    IL_007F: ldloca.s 5
+    IL_0081: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0086: ldloc.1
+    IL_0087: ldc.i4.1
+    IL_0088: call MegaCrit.Sts2.Core.Models.Events.FakeMerchant.set_StartedFight
+    IL_008D: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>..ctor
+    IL_0092: stloc.3
+    IL_0093: ldloc.3
+    IL_0094: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<MegaCrit.Sts2.Core.Models.Relics.FakeMerchantsRug>
+    IL_0099: callvirt MegaCrit.Sts2.Core.Models.RelicModel.ToMutable
+    IL_009E: ldloc.1
+    IL_009F: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_00A4: newobj MegaCrit.Sts2.Core.Rewards.RelicReward..ctor
+    IL_00A9: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>.Add
+    IL_00AE: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_00B3: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_00B8: ldloc.1
+    IL_00B9: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_00BE: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.GetEventForPlayer
+    IL_00C3: castclass MegaCrit.Sts2.Core.Models.Events.FakeMerchant
+    IL_00C8: stloc.s 4
+    IL_00CA: ldloc.s 4
+    IL_00CC: callvirt MegaCrit.Sts2.Core.Models.Events.FakeMerchant.get_Inventory
+    IL_00D1: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_RelicEntries
+    IL_00D6: callvirt System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>.GetEnumerator
+    IL_00DB: stloc.s 6
+    IL_00DD: br.s IL_0121
+    IL_00DF: ldloc.s 6
+    IL_00E1: callvirt System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry>.get_Current
+    IL_00E6: stloc.s 7
+    IL_00E8: ldloc.s 7
+    IL_00EA: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_IsStocked
+    IL_00EF: brtrue.s IL_0109
+    IL_00F1: ldloc.1
+    IL_00F2: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_00F7: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_00FC: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.get_Players
+    IL_0101: callvirt System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Entities.Players.Player>.get_Count
+    IL_0106: ldc.i4.1
+    IL_0107: ble.s IL_0121
+    IL_0109: ldloc.3
+    IL_010A: ldloc.s 7
+    IL_010C: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantRelicEntry.get_Model
+    IL_0111: ldloc.1
+    IL_0112: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0117: newobj MegaCrit.Sts2.Core.Rewards.RelicReward..ctor
+    IL_011C: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>.Add
+    IL_0121: ldloc.s 6
+    IL_0123: callvirt System.Collections.IEnumerator.MoveNext
+    IL_0128: brtrue.s IL_00DF
+    IL_012A: leave.s IL_013C
+    IL_012C: ldloc.0
+    IL_012D: ldc.i4.0
+    IL_012E: bge.s IL_013B
+    IL_0130: ldloc.s 6
+    IL_0132: brfalse.s IL_013B
+    IL_0134: ldloc.s 6
+    IL_0136: callvirt System.IDisposable.Dispose
+    IL_013B: endfinally
+    IL_013C: ldloc.1
+    IL_013D: ldloc.3
+    IL_013E: ldc.i4.0
+    IL_013F: call MegaCrit.Sts2.Core.Models.EventModel.EnterCombatWithoutExitingEvent<MegaCrit.Sts2.Core.Models.Encounters.FakeMerchantEventEncounter>
+    IL_0144: leave.s IL_015F
+    IL_0146: stloc.s 8
+    IL_0148: ldarg.0
+    IL_0149: ldc.i4.s -2
+    IL_014B: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>1__state
+    IL_0150: ldarg.0
+    IL_0151: ldflda MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>t__builder
+    IL_0156: ldloc.s 8
+    IL_0158: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_015D: leave.s IL_0172
+    IL_015F: ldarg.0
+    IL_0160: ldc.i4.s -2
+    IL_0162: stfld MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>1__state
+    IL_0167: ldarg.0
+    IL_0168: ldflda MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>t__builder
+    IL_016D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_0172: ret
+  METHOD [0600A5EE] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.FakeMerchant/<FoulPotionThrown>d__23.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

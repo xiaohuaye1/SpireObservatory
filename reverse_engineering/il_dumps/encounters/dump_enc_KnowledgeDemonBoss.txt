@@ -1,0 +1,73 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Encounters.KnowledgeDemonBoss : MegaCrit.Sts2.Core.Models.EncounterModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  PROP RoomType : MegaCrit.Sts2.Core.Rooms.RoomType
+  PROP CustomBgm : String
+  PROP BossNodePath : String
+  PROP BossNodeSpineResource : MegaCrit.Sts2.Core.Bindings.MegaSpine.MegaSkeletonDataResource
+  PROP AllPossibleMonsters : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel>
+  PROP HasCustomBackground : Boolean
+  METHOD [0600385C] virtual MegaCrit.Sts2.Core.Rooms.RoomType get_RoomType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.3
+    IL_0001: ret
+  METHOD [0600385D] virtual Single GetCameraScaling()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: ldc.r4 0.85
+    IL_0005: ret
+  METHOD [0600385E] virtual Godot.Vector2 GetCameraOffset()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: call Godot.Vector2.get_Down
+    IL_0005: ldc.r4 70
+    IL_000A: call Godot.Vector2.op_Multiply
+    IL_000F: ret
+  METHOD [0600385F] virtual String get_CustomBgm()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: ldstr "event:/music/act2_boss_knowledge_demon"
+    IL_0005: ret
+  METHOD [06003860] virtual String get_BossNodePath()
+    locals: 
+    maxstack=8 codeSize=33
+    IL_0000: ldstr "res://images/map/placeholder/"
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_000B: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0010: callvirt System.String.ToLowerInvariant
+    IL_0015: ldstr "_icon"
+    IL_001A: call System.String.Concat
+    IL_001F: ret
+  METHOD [06003861] virtual MegaCrit.Sts2.Core.Bindings.MegaSpine.MegaSkeletonDataResource get_BossNodeSpineResource()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldnull
+    IL_0001: ret
+  METHOD [06003862] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.MonsterModel> get_AllPossibleMonsters()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.KnowledgeDemon>
+    IL_0005: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Models.MonsterModel>..ctor
+    IL_000A: ret
+  METHOD [06003863] virtual System.Collections.Generic.IReadOnlyList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>> GenerateMonsters()
+    locals: 
+    maxstack=8 codeSize=23
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.KnowledgeDemon>
+    IL_0005: callvirt MegaCrit.Sts2.Core.Models.MonsterModel.ToMutable
+    IL_000A: ldnull
+    IL_000B: newobj System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>..ctor
+    IL_0010: newobj <>z__ReadOnlySingleElementList`1<System.ValueTuple`2<MegaCrit.Sts2.Core.Models.MonsterModel, String>>..ctor
+    IL_0015: ret
+  METHOD [06003864] virtual Boolean get_HasCustomBackground()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06003865] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EncounterModel..ctor
+    IL_0006: ret

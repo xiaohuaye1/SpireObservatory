@@ -1,0 +1,21 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Cards.Bodyguard : MegaCrit.Sts2.Core.Models.CardModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  PROP ExtraHoverTips : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+  METHOD [06003BF3] Void .ctor()
+  METHOD [06003BF4] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+  METHOD [06003BF5] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.HoverTips.IHoverTip> get_ExtraHoverTips()
+  METHOD [06003BF6] virtual System.Threading.Tasks.Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext, MegaCrit.Sts2.Core.Entities.Cards.CardPlay)
+  METHOD [06003BF7] virtual Void OnUpgrade()
+
+==== TYPE MegaCrit.Sts2.Core.Models.Cards.Bodyguard/<OnPlay>d__5 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Cards.Bodyguard
+  FIELD choiceContext : MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Creatures.SummonResult>
+  METHOD [0600A803] virtual Void MoveNext()
+  METHOD [0600A804] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)

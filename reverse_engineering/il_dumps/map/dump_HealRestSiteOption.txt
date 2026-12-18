@@ -1,0 +1,593 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption : MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption ====
+attrs: Public, Sealed, BeforeFieldInit
+  PROP OptionId : String
+  PROP AssetPaths : System.Collections.Generic.IEnumerable`1<String>
+  PROP Description : MegaCrit.Sts2.Core.Localization.LocString
+  METHOD [06004FF2] virtual String get_OptionId()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: ldstr "HEAL"
+    IL_0005: ret
+  METHOD [06004FF3] virtual System.Collections.Generic.IEnumerable`1<String> get_AssetPaths()
+    locals: 
+    maxstack=8 codeSize=46
+    IL_0000: newobj System.Collections.Generic.List`1<String>..ctor
+    IL_0005: dup
+    IL_0006: ldarg.0
+    IL_0007: call MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption.get_AssetPaths
+    IL_000C: callvirt System.Collections.Generic.List`1<String>.AddRange
+    IL_0011: dup
+    IL_0012: call MegaCrit.Sts2.Core.Nodes.Vfx.NRestSmokeVfx.get_AssetPaths
+    IL_0017: callvirt System.Collections.Generic.List`1<String>.AddRange
+    IL_001C: dup
+    IL_001D: call MegaCrit.Sts2.Core.Nodes.Vfx.NDesaturateTransitionVfx.get_AssetPaths
+    IL_0022: callvirt System.Collections.Generic.List`1<String>.AddRange
+    IL_0027: newobj <>z__ReadOnlyList`1<String>..ctor
+    IL_002C: ret
+  METHOD [06004FF4] static System.Decimal GetHealAmount(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=30
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0006: ldarg.0
+    IL_0007: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Creature
+    IL_000C: ldarg.0
+    IL_000D: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Creature
+    IL_0012: call MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption.GetBaseHealAmount
+    IL_0017: call MegaCrit.Sts2.Core.Hooks.Hook.ModifyRestSiteHealAmount
+    IL_001C: ret
+  METHOD [06004FF5] virtual MegaCrit.Sts2.Core.Localization.LocString get_Description()
+    locals: 0:MegaCrit.Sts2.Core.Localization.LocString, 1:MegaCrit.Sts2.Core.Localization.DynamicVars.HealVar, 2:System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Localization.LocString>
+    maxstack=7 codeSize=221
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption.get_Description
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: call MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption.get_Owner
+    IL_000D: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Creature
+    IL_0012: call MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption.GetBaseHealAmount
+    IL_0017: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.HealVar..ctor
+    IL_001C: dup
+    IL_001D: ldarg.0
+    IL_001E: call MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption.get_Owner
+    IL_0023: call MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption.GetHealAmount
+    IL_0028: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.set_PreviewValue
+    IL_002D: stloc.1
+    IL_002E: ldloc.0
+    IL_002F: ldstr "Character"
+    IL_0034: ldarg.0
+    IL_0035: call MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption.get_Owner
+    IL_003A: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Character
+    IL_003F: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0044: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0049: callvirt MegaCrit.Sts2.Core.Localization.LocString.Add
+    IL_004E: ldloc.0
+    IL_004F: ldloc.1
+    IL_0050: callvirt MegaCrit.Sts2.Core.Localization.LocString.Add
+    IL_0055: ldarg.0
+    IL_0056: call MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption.get_Owner
+    IL_005B: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0060: ldarg.0
+    IL_0061: call MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption.get_Owner
+    IL_0066: call System.Array.Empty<MegaCrit.Sts2.Core.Localization.LocString>
+    IL_006B: call MegaCrit.Sts2.Core.Hooks.Hook.ModifyExtraRestSiteHealText
+    IL_0070: stloc.2
+    IL_0071: ldloc.2
+    IL_0072: call System.Linq.Enumerable.Any<MegaCrit.Sts2.Core.Localization.LocString>
+    IL_0077: brfalse.s IL_00BF
+    IL_0079: ldloc.0
+    IL_007A: ldstr "ExtraText"
+    IL_007F: ldstr "\n"
+    IL_0084: ldstr "\n"
+    IL_0089: ldloc.2
+    IL_008A: ldsfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<>c.<>9__6_0
+    IL_008F: dup
+    IL_0090: brtrue.s IL_00A9
+    IL_0092: pop
+    IL_0093: ldsfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<>c.<>9
+    IL_0098: ldftn MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<>c.<get_Description>b__6_0
+    IL_009E: newobj System.Func`2<MegaCrit.Sts2.Core.Localization.LocString, String>..ctor
+    IL_00A3: dup
+    IL_00A4: stsfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<>c.<>9__6_0
+    IL_00A9: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Localization.LocString, String>
+    IL_00AE: call System.String.Join
+    IL_00B3: call System.String.Concat
+    IL_00B8: callvirt MegaCrit.Sts2.Core.Localization.LocString.Add
+    IL_00BD: br.s IL_00CF
+    IL_00BF: ldloc.0
+    IL_00C0: ldstr "ExtraText"
+    IL_00C5: ldsfld System.String.Empty
+    IL_00CA: callvirt MegaCrit.Sts2.Core.Localization.LocString.Add
+    IL_00CF: ldloc.0
+    IL_00D0: ret
+  METHOD [06004FF6] Void .ctor(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption..ctor
+    IL_0007: ret
+  METHOD [06004FF7] virtual System.Threading.Tasks.Task`1<Boolean> OnSelect()
+    locals: 0:MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Start<MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.get_Task
+    IL_0036: ret
+  METHOD [06004FF8] virtual System.Threading.Tasks.Task DoLocalPostSelectVfx(System.Threading.CancellationToken)
+    locals: 0:MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.1
+    IL_000F: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.ct
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [06004FF9] virtual System.Threading.Tasks.Task DoRemotePostSelectVfx()
+    locals: 
+    maxstack=8 codeSize=35
+    IL_0000: call MegaCrit.Sts2.Core.Audio.Debug.NDebugAudioManager.get_Instance
+    IL_0005: dup
+    IL_0006: brtrue.s IL_000B
+    IL_0008: pop
+    IL_0009: br.s IL_001C
+    IL_000B: ldstr "SOTE_SFX_SleepBlanket_v1.mp3"
+    IL_0010: ldc.r4 0.5
+    IL_0015: ldc.i4.1
+    IL_0016: call MegaCrit.Sts2.Core.Audio.Debug.NDebugAudioManager.Play
+    IL_001B: pop
+    IL_001C: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_0021: ret
+  METHOD [06004FFA] static System.Decimal GetBaseHealAmount(MegaCrit.Sts2.Core.Entities.Creatures.Creature)
+    locals: 
+    maxstack=8 codeSize=28
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Creatures.Creature.get_MaxHp
+    IL_0006: call System.Decimal.op_Implicit
+    IL_000B: ldc.i4.3
+    IL_000C: ldc.i4.0
+    IL_000D: ldc.i4.0
+    IL_000E: ldc.i4.0
+    IL_000F: ldc.i4.1
+    IL_0010: newobj System.Decimal..ctor
+    IL_0015: call System.Decimal.op_Multiply
+    IL_001A: ret
+  METHOD [06004FFB] static Void PlayRestSiteHealSfx()
+    locals: 
+    maxstack=8 codeSize=57
+    IL_0000: call MegaCrit.Sts2.Core.Audio.Debug.NDebugAudioManager.get_Instance
+    IL_0005: dup
+    IL_0006: brtrue.s IL_000B
+    IL_0008: pop
+    IL_0009: br.s IL_001C
+    IL_000B: ldstr "sleep.tres"
+    IL_0010: ldc.r4 1
+    IL_0015: ldc.i4.0
+    IL_0016: call MegaCrit.Sts2.Core.Audio.Debug.NDebugAudioManager.Play
+    IL_001B: pop
+    IL_001C: call MegaCrit.Sts2.Core.Audio.Debug.NDebugAudioManager.get_Instance
+    IL_0021: dup
+    IL_0022: brtrue.s IL_0026
+    IL_0024: pop
+    IL_0025: ret
+    IL_0026: ldstr "SOTE_SFX_SleepBlanket_v1.mp3"
+    IL_002B: ldc.r4 1
+    IL_0030: ldc.i4.1
+    IL_0031: call MegaCrit.Sts2.Core.Audio.Debug.NDebugAudioManager.Play
+    IL_0036: pop
+    IL_0037: ret
+  METHOD [06004FFC] static System.Threading.Tasks.Task ExecuteRestSiteHeal(MegaCrit.Sts2.Core.Entities.Players.Player, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13
+    maxstack=2 codeSize=75
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.player
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.isMimicked
+    IL_001C: ldloca.s 0
+    IL_001E: ldc.i4.m1
+    IL_001F: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_0024: ldloca.s 0
+    IL_0026: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>t__builder
+    IL_002B: ldloca.s 0
+    IL_002D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13>
+    IL_0032: ldloca.s 0
+    IL_0034: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>t__builder
+    IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_003E: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<>c
+  FIELD <>9__6_0 : System.Func`2<MegaCrit.Sts2.Core.Localization.LocString, String>
+  METHOD [0600B03F] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<>c.<>9
+    IL_000A: ret
+  METHOD [0600B040] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600B041] String <get_Description>b__6_0(MegaCrit.Sts2.Core.Localization.LocString)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Localization.LocString.GetFormattedText
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD ct : System.Threading.CancellationToken
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600B042] virtual Void MoveNext()
+    locals: 0:Int32, 1:System.Runtime.CompilerServices.TaskAwaiter, 2:System.Exception
+    maxstack=4 codeSize=236
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: brfalse.s IL_007E
+    IL_000A: call MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption.PlayRestSiteHealSfx
+    IL_000F: call MegaCrit.Sts2.Core.Nodes.Rooms.NRestSiteRoom.get_Instance
+    IL_0014: dup
+    IL_0015: brtrue.s IL_001A
+    IL_0017: pop
+    IL_0018: br.s IL_0024
+    IL_001A: call MegaCrit.Sts2.Core.Nodes.Vfx.NRestSmokeVfx.Create
+    IL_001F: call MegaCrit.Sts2.Core.Helpers.GodotTreeExtensions.AddChildSafely
+    IL_0024: call MegaCrit.Sts2.Core.Nodes.Rooms.NRestSiteRoom.get_Instance
+    IL_0029: dup
+    IL_002A: brtrue.s IL_002F
+    IL_002C: pop
+    IL_002D: br.s IL_0039
+    IL_002F: call MegaCrit.Sts2.Core.Nodes.Vfx.NDesaturateTransitionVfx.Create
+    IL_0034: call MegaCrit.Sts2.Core.Helpers.GodotTreeExtensions.AddChildSafely
+    IL_0039: ldc.r4 1.5
+    IL_003E: ldc.r4 2.5
+    IL_0043: ldc.i4.0
+    IL_0044: ldarg.0
+    IL_0045: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.ct
+    IL_004A: call MegaCrit.Sts2.Core.Commands.Cmd.CustomScaledWait
+    IL_004F: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0054: stloc.1
+    IL_0055: ldloca.s 1
+    IL_0057: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_005C: brtrue.s IL_009A
+    IL_005E: ldarg.0
+    IL_005F: ldc.i4.0
+    IL_0060: dup
+    IL_0061: stloc.0
+    IL_0062: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>1__state
+    IL_0067: ldarg.0
+    IL_0068: ldloc.1
+    IL_0069: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>u__1
+    IL_006E: ldarg.0
+    IL_006F: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>t__builder
+    IL_0074: ldloca.s 1
+    IL_0076: ldarg.0
+    IL_0077: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9>
+    IL_007C: leave.s IL_00CD
+    IL_007E: ldarg.0
+    IL_007F: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>u__1
+    IL_0084: stloc.1
+    IL_0085: ldarg.0
+    IL_0086: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>u__1
+    IL_008B: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0091: ldarg.0
+    IL_0092: ldc.i4.m1
+    IL_0093: dup
+    IL_0094: stloc.0
+    IL_0095: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>1__state
+    IL_009A: ldloca.s 1
+    IL_009C: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00A1: leave.s IL_00BA
+    IL_00A3: stloc.2
+    IL_00A4: ldarg.0
+    IL_00A5: ldc.i4.s -2
+    IL_00A7: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>1__state
+    IL_00AC: ldarg.0
+    IL_00AD: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>t__builder
+    IL_00B2: ldloc.2
+    IL_00B3: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_00B8: leave.s IL_00CD
+    IL_00BA: ldarg.0
+    IL_00BB: ldc.i4.s -2
+    IL_00BD: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>1__state
+    IL_00C2: ldarg.0
+    IL_00C3: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>t__builder
+    IL_00C8: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_00CD: ret
+  METHOD [0600B043] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<DoLocalPostSelectVfx>d__9.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD player : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD isMimicked : Boolean
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600B044] virtual Void MoveNext()
+    locals: 0:Int32, 1:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Runtime.CompilerServices.TaskAwaiter, 4:System.Runtime.CompilerServices.TaskAwaiter, 5:System.Exception
+    maxstack=4 codeSize=472
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: switch (IL_0067, IL_00D8, IL_015C)
+    IL_0019: ldarg.0
+    IL_001A: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.player
+    IL_001F: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Creature
+    IL_0024: ldarg.0
+    IL_0025: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.player
+    IL_002A: call MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption.GetHealAmount
+    IL_002F: ldc.i4.1
+    IL_0030: call MegaCrit.Sts2.Core.Commands.CreatureCmd.Heal
+    IL_0035: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_003A: stloc.2
+    IL_003B: ldloca.s 2
+    IL_003D: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0042: brtrue.s IL_0083
+    IL_0044: ldarg.0
+    IL_0045: ldc.i4.0
+    IL_0046: dup
+    IL_0047: stloc.0
+    IL_0048: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_004D: ldarg.0
+    IL_004E: ldloc.2
+    IL_004F: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>u__1
+    IL_0054: ldarg.0
+    IL_0055: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>t__builder
+    IL_005A: ldloca.s 2
+    IL_005C: ldarg.0
+    IL_005D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13>
+    IL_0062: leave IL_01AE
+    IL_0067: ldarg.0
+    IL_0068: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>u__1
+    IL_006D: stloc.2
+    IL_006E: ldarg.0
+    IL_006F: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>u__1
+    IL_0074: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_007A: ldarg.0
+    IL_007B: ldc.i4.m1
+    IL_007C: dup
+    IL_007D: stloc.0
+    IL_007E: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_0083: ldloca.s 2
+    IL_0085: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_008A: ldarg.0
+    IL_008B: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.player
+    IL_0090: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0095: ldarg.0
+    IL_0096: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.player
+    IL_009B: ldarg.0
+    IL_009C: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.isMimicked
+    IL_00A1: call MegaCrit.Sts2.Core.Hooks.Hook.AfterRestSiteHeal
+    IL_00A6: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_00AB: stloc.3
+    IL_00AC: ldloca.s 3
+    IL_00AE: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_00B3: brtrue.s IL_00F4
+    IL_00B5: ldarg.0
+    IL_00B6: ldc.i4.1
+    IL_00B7: dup
+    IL_00B8: stloc.0
+    IL_00B9: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_00BE: ldarg.0
+    IL_00BF: ldloc.3
+    IL_00C0: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>u__1
+    IL_00C5: ldarg.0
+    IL_00C6: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>t__builder
+    IL_00CB: ldloca.s 3
+    IL_00CD: ldarg.0
+    IL_00CE: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13>
+    IL_00D3: leave IL_01AE
+    IL_00D8: ldarg.0
+    IL_00D9: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>u__1
+    IL_00DE: stloc.3
+    IL_00DF: ldarg.0
+    IL_00E0: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>u__1
+    IL_00E5: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_00EB: ldarg.0
+    IL_00EC: ldc.i4.m1
+    IL_00ED: dup
+    IL_00EE: stloc.0
+    IL_00EF: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_00F4: ldloca.s 3
+    IL_00F6: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00FB: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Rewards.Reward>..ctor
+    IL_0100: stloc.1
+    IL_0101: ldarg.0
+    IL_0102: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.player
+    IL_0107: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_010C: ldarg.0
+    IL_010D: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.player
+    IL_0112: ldloc.1
+    IL_0113: ldarg.0
+    IL_0114: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.isMimicked
+    IL_0119: call MegaCrit.Sts2.Core.Hooks.Hook.ModifyRestSiteHealRewards
+    IL_011E: pop
+    IL_011F: ldarg.0
+    IL_0120: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.player
+    IL_0125: ldloc.1
+    IL_0126: call MegaCrit.Sts2.Core.Commands.RewardsCmd.OfferCustom
+    IL_012B: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0130: stloc.s 4
+    IL_0132: ldloca.s 4
+    IL_0134: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0139: brtrue.s IL_0179
+    IL_013B: ldarg.0
+    IL_013C: ldc.i4.2
+    IL_013D: dup
+    IL_013E: stloc.0
+    IL_013F: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_0144: ldarg.0
+    IL_0145: ldloc.s 4
+    IL_0147: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>u__1
+    IL_014C: ldarg.0
+    IL_014D: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>t__builder
+    IL_0152: ldloca.s 4
+    IL_0154: ldarg.0
+    IL_0155: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13>
+    IL_015A: leave.s IL_01AE
+    IL_015C: ldarg.0
+    IL_015D: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>u__1
+    IL_0162: stloc.s 4
+    IL_0164: ldarg.0
+    IL_0165: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>u__1
+    IL_016A: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0170: ldarg.0
+    IL_0171: ldc.i4.m1
+    IL_0172: dup
+    IL_0173: stloc.0
+    IL_0174: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_0179: ldloca.s 4
+    IL_017B: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0180: leave.s IL_019B
+    IL_0182: stloc.s 5
+    IL_0184: ldarg.0
+    IL_0185: ldc.i4.s -2
+    IL_0187: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_018C: ldarg.0
+    IL_018D: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>t__builder
+    IL_0192: ldloc.s 5
+    IL_0194: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0199: leave.s IL_01AE
+    IL_019B: ldarg.0
+    IL_019C: ldc.i4.s -2
+    IL_019E: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>1__state
+    IL_01A3: ldarg.0
+    IL_01A4: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>t__builder
+    IL_01A9: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_01AE: ret
+  METHOD [0600B045] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<ExecuteRestSiteHeal>d__13.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600B046] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption, 2:Boolean, 3:System.Runtime.CompilerServices.TaskAwaiter, 4:System.Exception
+    maxstack=3 codeSize=192
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_004C
+    IL_0011: ldloc.1
+    IL_0012: call MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption.get_Owner
+    IL_0017: ldc.i4.0
+    IL_0018: call MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption.ExecuteRestSiteHeal
+    IL_001D: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0022: stloc.3
+    IL_0023: ldloca.s 3
+    IL_0025: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_002A: brtrue.s IL_0068
+    IL_002C: ldarg.0
+    IL_002D: ldc.i4.0
+    IL_002E: dup
+    IL_002F: stloc.0
+    IL_0030: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>1__state
+    IL_0035: ldarg.0
+    IL_0036: ldloc.3
+    IL_0037: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>u__1
+    IL_003C: ldarg.0
+    IL_003D: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>t__builder
+    IL_0042: ldloca.s 3
+    IL_0044: ldarg.0
+    IL_0045: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8>
+    IL_004A: leave.s IL_00A0
+    IL_004C: ldarg.0
+    IL_004D: ldfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>u__1
+    IL_0052: stloc.3
+    IL_0053: ldarg.0
+    IL_0054: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>u__1
+    IL_0059: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_005F: ldarg.0
+    IL_0060: ldc.i4.m1
+    IL_0061: dup
+    IL_0062: stloc.0
+    IL_0063: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>1__state
+    IL_0068: ldloca.s 3
+    IL_006A: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_006F: ldc.i4.1
+    IL_0070: stloc.2
+    IL_0071: leave.s IL_008C
+    IL_0073: stloc.s 4
+    IL_0075: ldarg.0
+    IL_0076: ldc.i4.s -2
+    IL_0078: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>1__state
+    IL_007D: ldarg.0
+    IL_007E: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>t__builder
+    IL_0083: ldloc.s 4
+    IL_0085: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetException
+    IL_008A: leave.s IL_00A0
+    IL_008C: ldarg.0
+    IL_008D: ldc.i4.s -2
+    IL_008F: stfld MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>1__state
+    IL_0094: ldarg.0
+    IL_0095: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>t__builder
+    IL_009A: ldloc.2
+    IL_009B: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetResult
+    IL_00A0: ret
+  METHOD [0600B047] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Entities.RestSite.HealRestSiteOption/<OnSelect>d__8.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetStateMachine
+    IL_000C: ret

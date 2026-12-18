@@ -1,0 +1,409 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry : MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry ====
+attrs: Public, Sealed, BeforeFieldInit
+  FIELD <Model>k__BackingField : MegaCrit.Sts2.Core.Models.PotionModel
+  PROP Model : MegaCrit.Sts2.Core.Models.PotionModel
+  PROP IsStocked : Boolean
+  METHOD [0600517D] MegaCrit.Sts2.Core.Models.PotionModel get_Model()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.<Model>k__BackingField
+    IL_0006: ret
+  METHOD [0600517E] Void set_Model(MegaCrit.Sts2.Core.Models.PotionModel)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.<Model>k__BackingField
+    IL_0007: ret
+  METHOD [0600517F] virtual Boolean get_IsStocked()
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_0006: ldnull
+    IL_0007: cgt.un
+    IL_0009: ret
+  METHOD [06005180] Void .ctor(MegaCrit.Sts2.Core.Models.PotionModel, MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=44
+    IL_0000: ldarg.0
+    IL_0001: ldarg.2
+    IL_0002: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry..ctor
+    IL_0007: ldarg.1
+    IL_0008: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_000D: ldarg.0
+    IL_000E: ldarg.1
+    IL_000F: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.set_Model
+    IL_0014: ldarg.0
+    IL_0015: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.CalcCost
+    IL_001A: call MegaCrit.Sts2.Core.Saves.SaveManager.get_Instance
+    IL_001F: ldarg.0
+    IL_0020: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_0025: callvirt MegaCrit.Sts2.Core.Saves.SaveManager.MarkPotionAsSeen
+    IL_002A: ret
+  METHOD [06005181] Void .ctor(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=20
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry..ctor
+    IL_0007: ldarg.0
+    IL_0008: call System.Array.Empty<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_000D: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.FillSlot
+    IL_0012: ret
+  METHOD [06005182] Void FillSlot(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>)
+    locals: 
+    maxstack=8 codeSize=63
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_000D: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_PlayerRng
+    IL_0012: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Shops
+    IL_0017: ldarg.1
+    IL_0018: call MegaCrit.Sts2.Core.Factories.PotionFactory.CreateRandomPotionOutOfCombat
+    IL_001D: callvirt MegaCrit.Sts2.Core.Models.PotionModel.ToMutable
+    IL_0022: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.set_Model
+    IL_0027: ldarg.0
+    IL_0028: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.CalcCost
+    IL_002D: call MegaCrit.Sts2.Core.Saves.SaveManager.get_Instance
+    IL_0032: ldarg.0
+    IL_0033: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_0038: callvirt MegaCrit.Sts2.Core.Saves.SaveManager.MarkPotionAsSeen
+    IL_003D: ret
+  METHOD [06005183] static Int32 GetCost(MegaCrit.Sts2.Core.Entities.Potions.PotionRarity)
+    locals: 0:Int32
+    maxstack=2 codeSize=35
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.2
+    IL_0002: beq.s IL_000D
+    IL_0004: ldarg.0
+    IL_0005: ldc.i4.3
+    IL_0006: bne.un.s IL_0012
+    IL_0008: ldc.i4.s 100
+    IL_000A: stloc.0
+    IL_000B: br.s IL_0015
+    IL_000D: ldc.i4.s 75
+    IL_000F: stloc.0
+    IL_0010: br.s IL_0015
+    IL_0012: ldc.i4.s 50
+    IL_0014: stloc.0
+    IL_0015: ldloc.0
+    IL_0016: ret
+  METHOD [06005184] virtual Void CalcCost()
+    locals: 
+    maxstack=5 codeSize=112
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_0006: brtrue.s IL_0013
+    IL_0008: ldstr "There is no item to purchase."
+    IL_000D: newobj System.InvalidOperationException..ctor
+    IL_0012: throw
+    IL_0013: ldarg.0
+    IL_0014: ldarg.0
+    IL_0015: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_001A: callvirt MegaCrit.Sts2.Core.Models.PotionModel.get_Rarity
+    IL_001F: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.GetCost
+    IL_0024: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._cost
+    IL_0029: call MegaCrit.Sts2.Core.TestSupport.TestMode.get_IsOff
+    IL_002E: brfalse.s IL_0063
+    IL_0030: ldarg.0
+    IL_0031: ldarg.0
+    IL_0032: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._cost
+    IL_0037: conv.r4
+    IL_0038: ldarg.0
+    IL_0039: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_003E: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_PlayerRng
+    IL_0043: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Shops
+    IL_0048: ldc.r4 0.95
+    IL_004D: ldc.r4 1.05
+    IL_0052: callvirt MegaCrit.Sts2.Core.Random.Rng.NextFloat
+    IL_0057: mul
+    IL_0058: call Godot.Mathf.Round
+    IL_005D: conv.i4
+    IL_005E: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._cost
+    IL_0063: ret
+  METHOD [06005185] virtual System.Threading.Tasks.Task`1<System.ValueTuple`2<Boolean, Int32>> OnTryPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11
+    maxstack=2 codeSize=75
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.2
+    IL_0017: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.ignoreCost
+    IL_001C: ldloca.s 0
+    IL_001E: ldc.i4.m1
+    IL_001F: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>1__state
+    IL_0024: ldloca.s 0
+    IL_0026: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_002B: ldloca.s 0
+    IL_002D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.Start<MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11>
+    IL_0032: ldloca.s 0
+    IL_0034: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.get_Task
+    IL_003E: ret
+  METHOD [06005186] virtual Void ClearAfterPurchase()
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldnull
+    IL_0002: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.set_Model
+    IL_0007: ret
+  METHOD [06005187] virtual Void RestockAfterPurchase(MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory)
+    locals: 0:System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.PotionModel>
+    maxstack=3 codeSize=92
+    IL_0000: ldarg.1
+    IL_0001: brtrue.s IL_0006
+    IL_0003: ldnull
+    IL_0004: br.s IL_003A
+    IL_0006: ldarg.1
+    IL_0007: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantInventory.get_PotionEntries
+    IL_000C: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<>c.<>9__13_0
+    IL_0011: dup
+    IL_0012: brtrue.s IL_002B
+    IL_0014: pop
+    IL_0015: ldsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<>c.<>9
+    IL_001A: ldftn MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<>c.<RestockAfterPurchase>b__13_0
+    IL_0020: newobj System.Func`2<MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry, MegaCrit.Sts2.Core.Models.PotionModel>..ctor
+    IL_0025: dup
+    IL_0026: stsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<>c.<>9__13_0
+    IL_002B: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry, MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0030: call System.Linq.Enumerable.OfType<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_0035: call System.Linq.Enumerable.ToHashSet<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_003A: dup
+    IL_003B: brtrue.s IL_0043
+    IL_003D: pop
+    IL_003E: newobj System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.PotionModel>..ctor
+    IL_0043: stloc.0
+    IL_0044: ldarg.0
+    IL_0045: call System.Array.Empty<MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_004A: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.FillSlot
+    IL_004F: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<>c
+  FIELD <>9__13_0 : System.Func`2<MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry, MegaCrit.Sts2.Core.Models.PotionModel>
+  METHOD [0600B09B] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<>c.<>9
+    IL_000A: ret
+  METHOD [0600B09C] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600B09D] MegaCrit.Sts2.Core.Models.PotionModel <RestockAfterPurchase>b__13_0(MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry)
+    locals: 
+    maxstack=8 codeSize=19
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_0006: dup
+    IL_0007: brtrue.s IL_000C
+    IL_0009: pop
+    IL_000A: ldnull
+    IL_000B: ret
+    IL_000C: call MegaCrit.Sts2.Core.Models.PotionModel.get_CanonicalInstance
+    IL_0011: ret
+
+==== TYPE MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry
+  FIELD ignoreCost : Boolean
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult>
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600B09E] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry, 2:System.ValueTuple`2<Boolean, Int32>, 3:MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult, 4:MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult, 5:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult>, 6:System.Runtime.CompilerServices.TaskAwaiter, 7:System.Exception
+    maxstack=3 codeSize=528
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0071
+    IL_0011: ldloc.0
+    IL_0012: ldc.i4.1
+    IL_0013: beq IL_0115
+    IL_0018: ldloc.1
+    IL_0019: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_001E: brtrue.s IL_002B
+    IL_0020: ldstr "There is no item to purchase."
+    IL_0025: newobj System.InvalidOperationException..ctor
+    IL_002A: throw
+    IL_002B: ldloc.1
+    IL_002C: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_0031: ldloc.1
+    IL_0032: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_0037: ldc.i4.m1
+    IL_0038: call MegaCrit.Sts2.Core.Commands.PotionCmd.TryToProcure
+    IL_003D: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult>.GetAwaiter
+    IL_0042: stloc.s 5
+    IL_0044: ldloca.s 5
+    IL_0046: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult>.get_IsCompleted
+    IL_004B: brtrue.s IL_008E
+    IL_004D: ldarg.0
+    IL_004E: ldc.i4.0
+    IL_004F: dup
+    IL_0050: stloc.0
+    IL_0051: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>1__state
+    IL_0056: ldarg.0
+    IL_0057: ldloc.s 5
+    IL_0059: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>u__1
+    IL_005E: ldarg.0
+    IL_005F: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_0064: ldloca.s 5
+    IL_0066: ldarg.0
+    IL_0067: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult>, MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11>
+    IL_006C: leave IL_01E5
+    IL_0071: ldarg.0
+    IL_0072: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>u__1
+    IL_0077: stloc.s 5
+    IL_0079: ldarg.0
+    IL_007A: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>u__1
+    IL_007F: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult>
+    IL_0085: ldarg.0
+    IL_0086: ldc.i4.m1
+    IL_0087: dup
+    IL_0088: stloc.0
+    IL_0089: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>1__state
+    IL_008E: ldloca.s 5
+    IL_0090: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult>.GetResult
+    IL_0095: stloc.s 4
+    IL_0097: ldloc.s 4
+    IL_0099: stloc.3
+    IL_009A: ldloc.3
+    IL_009B: ldfld MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult.success
+    IL_00A0: brtrue.s IL_00C2
+    IL_00A2: ldloc.1
+    IL_00A3: ldloc.3
+    IL_00A4: ldfld MegaCrit.Sts2.Core.Entities.Potions.PotionProcureResult.failureReason
+    IL_00A9: ldc.i4.2
+    IL_00AA: beq.s IL_00AF
+    IL_00AC: ldc.i4.2
+    IL_00AD: br.s IL_00B0
+    IL_00AF: ldc.i4.3
+    IL_00B0: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.InvokePurchaseFailed
+    IL_00B5: ldc.i4.0
+    IL_00B6: ldc.i4.0
+    IL_00B7: newobj System.ValueTuple`2<Boolean, Int32>..ctor
+    IL_00BC: stloc.2
+    IL_00BD: leave IL_01D1
+    IL_00C2: ldarg.0
+    IL_00C3: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.ignoreCost
+    IL_00C8: brtrue.s IL_0139
+    IL_00CA: ldloc.1
+    IL_00CB: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_Cost
+    IL_00D0: call System.Decimal.op_Implicit
+    IL_00D5: ldloc.1
+    IL_00D6: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_00DB: ldc.i4.1
+    IL_00DC: call MegaCrit.Sts2.Core.Commands.PlayerCmd.LoseGold
+    IL_00E1: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_00E6: stloc.s 6
+    IL_00E8: ldloca.s 6
+    IL_00EA: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_00EF: brtrue.s IL_0132
+    IL_00F1: ldarg.0
+    IL_00F2: ldc.i4.1
+    IL_00F3: dup
+    IL_00F4: stloc.0
+    IL_00F5: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>1__state
+    IL_00FA: ldarg.0
+    IL_00FB: ldloc.s 6
+    IL_00FD: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>u__2
+    IL_0102: ldarg.0
+    IL_0103: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_0108: ldloca.s 6
+    IL_010A: ldarg.0
+    IL_010B: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11>
+    IL_0110: leave IL_01E5
+    IL_0115: ldarg.0
+    IL_0116: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>u__2
+    IL_011B: stloc.s 6
+    IL_011D: ldarg.0
+    IL_011E: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>u__2
+    IL_0123: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0129: ldarg.0
+    IL_012A: ldc.i4.m1
+    IL_012B: dup
+    IL_012C: stloc.0
+    IL_012D: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>1__state
+    IL_0132: ldloca.s 6
+    IL_0134: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0139: ldloc.1
+    IL_013A: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_013F: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0144: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_0149: dup
+    IL_014A: brtrue.s IL_014F
+    IL_014C: pop
+    IL_014D: br.s IL_0174
+    IL_014F: ldloc.1
+    IL_0150: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry._player
+    IL_0155: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_015A: call MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_015F: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.get_BoughtPotions
+    IL_0164: ldloc.1
+    IL_0165: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_016A: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_016F: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.ModelId>.Add
+    IL_0174: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0179: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_RewardSynchronizer
+    IL_017E: ldloc.1
+    IL_017F: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_Cost
+    IL_0184: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RewardSynchronizer.SyncLocalGoldLost
+    IL_0189: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_018E: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_RewardSynchronizer
+    IL_0193: ldloc.1
+    IL_0194: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry.get_Model
+    IL_0199: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.RewardSynchronizer.SyncLocalObtainedPotion
+    IL_019E: ldc.i4.1
+    IL_019F: ldarg.0
+    IL_01A0: ldfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.ignoreCost
+    IL_01A5: brtrue.s IL_01AF
+    IL_01A7: ldloc.1
+    IL_01A8: call MegaCrit.Sts2.Core.Entities.Merchant.MerchantEntry.get_Cost
+    IL_01AD: br.s IL_01B0
+    IL_01AF: ldc.i4.0
+    IL_01B0: newobj System.ValueTuple`2<Boolean, Int32>..ctor
+    IL_01B5: stloc.2
+    IL_01B6: leave.s IL_01D1
+    IL_01B8: stloc.s 7
+    IL_01BA: ldarg.0
+    IL_01BB: ldc.i4.s -2
+    IL_01BD: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>1__state
+    IL_01C2: ldarg.0
+    IL_01C3: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_01C8: ldloc.s 7
+    IL_01CA: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetException
+    IL_01CF: leave.s IL_01E5
+    IL_01D1: ldarg.0
+    IL_01D2: ldc.i4.s -2
+    IL_01D4: stfld MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>1__state
+    IL_01D9: ldarg.0
+    IL_01DA: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_01DF: ldloc.2
+    IL_01E0: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetResult
+    IL_01E5: ret
+  METHOD [0600B09F] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Entities.Merchant.MerchantPotionEntry/<OnTryPurchase>d__11.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.ValueTuple`2<Boolean, Int32>>.SetStateMachine
+    IL_000C: ret

@@ -1,0 +1,118 @@
+  METHOD [060047F0] virtual MegaCrit.Sts2.Core.Models.CardModel[] GenerateAllCards()
+    locals: 
+    maxstack=4 codeSize=263
+    IL_0000: ldc.i4.s 28
+    IL_0002: newarr MegaCrit.Sts2.Core.Models.CardModel
+    IL_0007: dup
+    IL_0008: ldc.i4.0
+    IL_0009: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Abundance>
+    IL_000E: stelem.ref
+    IL_000F: dup
+    IL_0010: ldc.i4.1
+    IL_0011: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Apotheosis>
+    IL_0016: stelem.ref
+    IL_0017: dup
+    IL_0018: ldc.i4.2
+    IL_0019: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Apparition>
+    IL_001E: stelem.ref
+    IL_001F: dup
+    IL_0020: ldc.i4.3
+    IL_0021: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.BrightestFlame>
+    IL_0026: stelem.ref
+    IL_0027: dup
+    IL_0028: ldc.i4.4
+    IL_0029: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.ByrdSwoop>
+    IL_002E: stelem.ref
+    IL_002F: dup
+    IL_0030: ldc.i4.5
+    IL_0031: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Caltrops>
+    IL_0036: stelem.ref
+    IL_0037: dup
+    IL_0038: ldc.i4.6
+    IL_0039: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Clash>
+    IL_003E: stelem.ref
+    IL_003F: dup
+    IL_0040: ldc.i4.7
+    IL_0041: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Distraction>
+    IL_0046: stelem.ref
+    IL_0047: dup
+    IL_0048: ldc.i4.8
+    IL_0049: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.DualWield>
+    IL_004E: stelem.ref
+    IL_004F: dup
+    IL_0050: ldc.i4.s 9
+    IL_0052: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Enlightenment>
+    IL_0057: stelem.ref
+    IL_0058: dup
+    IL_0059: ldc.i4.s 10
+    IL_005B: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Entrench>
+    IL_0060: stelem.ref
+    IL_0061: dup
+    IL_0062: ldc.i4.s 11
+    IL_0064: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Exterminate>
+    IL_0069: stelem.ref
+    IL_006A: dup
+    IL_006B: ldc.i4.s 12
+    IL_006D: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.FeedingFrenzy>
+    IL_0072: stelem.ref
+    IL_0073: dup
+    IL_0074: ldc.i4.s 13
+    IL_0076: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.HelloWorld>
+    IL_007B: stelem.ref
+    IL_007C: dup
+    IL_007D: ldc.i4.s 14
+    IL_007F: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.MadScience>
+    IL_0084: stelem.ref
+    IL_0085: dup
+    IL_0086: ldc.i4.s 15
+    IL_0088: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Maul>
+    IL_008D: stelem.ref
+    IL_008E: dup
+    IL_008F: ldc.i4.s 16
+    IL_0091: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Metamorphosis>
+    IL_0096: stelem.ref
+    IL_0097: dup
+    IL_0098: ldc.i4.s 17
+    IL_009A: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.NeowsFury>
+    IL_009F: stelem.ref
+    IL_00A0: dup
+    IL_00A1: ldc.i4.s 18
+    IL_00A3: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Outmaneuver>
+    IL_00A8: stelem.ref
+    IL_00A9: dup
+    IL_00AA: ldc.i4.s 19
+    IL_00AC: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Peck>
+    IL_00B1: stelem.ref
+    IL_00B2: dup
+    IL_00B3: ldc.i4.s 20
+    IL_00B5: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Rebound>
+    IL_00BA: stelem.ref
+    IL_00BB: dup
+    IL_00BC: ldc.i4.s 21
+    IL_00BE: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Relax>
+    IL_00C3: stelem.ref
+    IL_00C4: dup
+    IL_00C5: ldc.i4.s 22
+    IL_00C7: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.RipAndTear>
+    IL_00CC: stelem.ref
+    IL_00CD: dup
+    IL_00CE: ldc.i4.s 23
+    IL_00D0: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Squash>
+    IL_00D5: stelem.ref
+    IL_00D6: dup
+    IL_00D7: ldc.i4.s 24
+    IL_00D9: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Stack>
+    IL_00DE: stelem.ref
+    IL_00DF: dup
+    IL_00E0: ldc.i4.s 25
+    IL_00E2: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.ToricToughness>
+    IL_00E7: stelem.ref
+    IL_00E8: dup
+    IL_00E9: ldc.i4.s 26
+    IL_00EB: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Wish>
+    IL_00F0: stelem.ref
+    IL_00F1: dup
+    IL_00F2: ldc.i4.s 27
+    IL_00F4: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Whistle>
+    IL_00F9: stelem.ref
+    IL_00FA: ret

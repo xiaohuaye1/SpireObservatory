@@ -1,0 +1,47 @@
+﻿  METHOD [06000C40] static System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Rooms.RoomType> BuildRoomTypeBlacklist(MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry, System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Map.MapPoint>)
+    locals: 0:System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Rooms.RoomType>, 1:Boolean
+    maxstack=3 codeSize=96
+    IL_0000: newobj System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Rooms.RoomType>..ctor
+    IL_0005: stloc.0
+    IL_0006: ldarg.0
+    IL_0007: brfalse.s IL_0012
+    IL_0009: ldarg.0
+    IL_000A: ldc.i4.5
+    IL_000B: call MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.HasRoomOfType
+    IL_0010: brtrue.s IL_0045
+    IL_0012: ldarg.1
+    IL_0013: callvirt System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Map.MapPoint>.get_Count
+    IL_0018: ldc.i4.0
+    IL_0019: ble.s IL_0042
+    IL_001B: ldarg.1
+    IL_001C: ldsfld MegaCrit.Sts2.Core.Runs.RunManager/<>c.<>9__182_0
+    IL_0021: dup
+    IL_0022: brtrue.s IL_003B
+    IL_0024: pop
+    IL_0025: ldsfld MegaCrit.Sts2.Core.Runs.RunManager/<>c.<>9
+    IL_002A: ldftn MegaCrit.Sts2.Core.Runs.RunManager/<>c.<BuildRoomTypeBlacklist>b__182_0
+    IL_0030: newobj System.Func`2<MegaCrit.Sts2.Core.Map.MapPoint, Boolean>..ctor
+    IL_0035: dup
+    IL_0036: stsfld MegaCrit.Sts2.Core.Runs.RunManager/<>c.<>9__182_0
+    IL_003B: call System.Linq.Enumerable.All<MegaCrit.Sts2.Core.Map.MapPoint>
+    IL_0040: br.s IL_0046
+    IL_0042: ldc.i4.0
+    IL_0043: br.s IL_0046
+    IL_0045: ldc.i4.1
+    IL_0046: stloc.1
+    IL_0047: ldloc.1
+    IL_0048: brfalse.s IL_0052
+    IL_004A: ldloc.0
+    IL_004B: ldc.i4.5
+    IL_004C: callvirt System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Rooms.RoomType>.Add
+    IL_0051: pop
+    IL_0052: ldloc.0
+    IL_0053: ret
+  METHOD [0600976E] Boolean <BuildRoomTypeBlacklist>b__182_0(MegaCrit.Sts2.Core.Map.MapPoint)
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Map.MapPoint.get_PointType
+    IL_0006: ldc.i4.2
+    IL_0007: ceq
+    IL_0009: ret

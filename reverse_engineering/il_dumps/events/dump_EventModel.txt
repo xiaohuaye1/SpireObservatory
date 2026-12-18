@@ -1,0 +1,1582 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.EventModel : MegaCrit.Sts2.Core.Models.AbstractModel ====
+attrs: Public, Abstract, BeforeFieldInit
+  FIELD _initialPageKey : String = "INITIAL"
+  FIELD <Owner>k__BackingField : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD <Description>k__BackingField : MegaCrit.Sts2.Core.Localization.LocString
+  FIELD _combatSynchronizer : MegaCrit.Sts2.Core.Multiplayer.Game.EventCombatSynchronizer
+  FIELD _currentOptions : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>
+  FIELD _isFinished : Boolean
+  FIELD _cleanupCalled : Boolean
+  FIELD StateChanged : System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>
+  FIELD EnteringEventCombat : System.Action
+  FIELD _dynamicVars : MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet
+  FIELD <Rng>k__BackingField : MegaCrit.Sts2.Core.Random.Rng
+  FIELD <Node>k__BackingField : Godot.Control
+  FIELD _canonicalInstance : MegaCrit.Sts2.Core.Models.EventModel
+  PROP ButtonColor : Godot.Color
+  PROP IsDeterministic : Boolean
+  PROP ShouldReceiveCombatHooks : Boolean
+  PROP LocTable : String
+  PROP Title : MegaCrit.Sts2.Core.Localization.LocString
+  PROP InitialDescription : MegaCrit.Sts2.Core.Localization.LocString
+  PROP Owner : MegaCrit.Sts2.Core.Entities.Players.Player
+  PROP IsShared : Boolean
+  PROP Description : MegaCrit.Sts2.Core.Localization.LocString
+  PROP CanonicalEncounter : MegaCrit.Sts2.Core.Models.EncounterModel
+  PROP IsFinished : Boolean
+  PROP CurrentOptions : System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption>
+  PROP DynamicVars : MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  PROP Rng : MegaCrit.Sts2.Core.Random.Rng
+  PROP GameInfoOptions : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.LocString>
+  PROP LayoutType : MegaCrit.Sts2.Core.Events.EventLayoutType
+  PROP Node : Godot.Control
+  PROP LayoutScenePath : String
+  PROP CanonicalInstance : MegaCrit.Sts2.Core.Models.EventModel
+  PROP InitialPortraitPath : String
+  PROP InitialPhobiaModePortraitPath : String
+  PROP HasPhobiaModePortrait : Boolean
+  PROP BackgroundScenePath : String
+  PROP VfxPath : String
+  PROP HasVfx : Boolean
+  PROP VfxOffset : Godot.Vector2
+  METHOD [060019D7] virtual Godot.Color get_ButtonColor()
+    locals: 
+    maxstack=8 codeSize=27
+    IL_0000: ldc.r4 1
+    IL_0005: ldc.r4 1
+    IL_000A: ldc.r4 1
+    IL_000F: ldc.r4 0.9
+    IL_0014: newobj Godot.Color..ctor
+    IL_0019: ret
+  METHOD [060019D8] virtual Boolean get_IsDeterministic()
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_IsShared
+    IL_0006: ldc.i4.0
+    IL_0007: ceq
+    IL_0009: ret
+  METHOD [060019D9] virtual Boolean get_ShouldReceiveCombatHooks()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.0
+    IL_0001: ret
+  METHOD [060019DA] virtual String get_LocTable()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: ldstr "events"
+    IL_0005: ret
+  METHOD [060019DB] MegaCrit.Sts2.Core.Localization.LocString get_Title()
+    locals: 
+    maxstack=8 codeSize=29
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0007: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_000C: ldstr ".title"
+    IL_0011: call System.String.Concat
+    IL_0016: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_001B: ret
+  METHOD [060019DC] virtual MegaCrit.Sts2.Core.Localization.LocString get_InitialDescription()
+    locals: 
+    maxstack=8 codeSize=29
+    IL_0000: ldarg.0
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0007: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_000C: ldstr ".pages.INITIAL.description"
+    IL_0011: call System.String.Concat
+    IL_0016: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_001B: ret
+  METHOD [060019DD] MegaCrit.Sts2.Core.Localization.LocString GetOptionTitle(String)
+    locals: 
+    maxstack=8 codeSize=24
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LocTable
+    IL_0006: ldarg.1
+    IL_0007: ldstr ".title"
+    IL_000C: call System.String.Concat
+    IL_0011: call MegaCrit.Sts2.Core.Localization.LocString.GetIfExists
+    IL_0016: ret
+  METHOD [060019DE] MegaCrit.Sts2.Core.Localization.LocString GetOptionDescription(String)
+    locals: 
+    maxstack=8 codeSize=24
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LocTable
+    IL_0006: ldarg.1
+    IL_0007: ldstr ".description"
+    IL_000C: call System.String.Concat
+    IL_0011: call MegaCrit.Sts2.Core.Localization.LocString.GetIfExists
+    IL_0016: ret
+  METHOD [060019DF] MegaCrit.Sts2.Core.Entities.Players.Player get_Owner()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel.<Owner>k__BackingField
+    IL_0006: ret
+  METHOD [060019E0] Void set_Owner(MegaCrit.Sts2.Core.Entities.Players.Player)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Models.EventModel.<Owner>k__BackingField
+    IL_0007: ret
+  METHOD [060019E1] virtual Boolean get_IsShared()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.0
+    IL_0001: ret
+  METHOD [060019E2] MegaCrit.Sts2.Core.Localization.LocString get_Description()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel.<Description>k__BackingField
+    IL_0006: ret
+  METHOD [060019E3] Void set_Description(MegaCrit.Sts2.Core.Localization.LocString)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Models.EventModel.<Description>k__BackingField
+    IL_0007: ret
+  METHOD [060019E4] virtual MegaCrit.Sts2.Core.Models.EncounterModel get_CanonicalEncounter()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldnull
+    IL_0001: ret
+  METHOD [060019E5] System.Threading.Tasks.Task BeginEvent(MegaCrit.Sts2.Core.Entities.Players.Player, MegaCrit.Sts2.Core.Multiplayer.Game.EventCombatSynchronizer, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28
+    maxstack=2 codeSize=91
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.player
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.2
+    IL_001F: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.combatSynchronizer
+    IL_0024: ldloca.s 0
+    IL_0026: ldarg.3
+    IL_0027: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.isPreFinished
+    IL_002C: ldloca.s 0
+    IL_002E: ldc.i4.m1
+    IL_002F: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>1__state
+    IL_0034: ldloca.s 0
+    IL_0036: ldflda MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>t__builder
+    IL_003B: ldloca.s 0
+    IL_003D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28>
+    IL_0042: ldloca.s 0
+    IL_0044: ldflda MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>t__builder
+    IL_0049: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_004E: ret
+  METHOD [060019E6] virtual Void SetInitialEventState(Boolean)
+    locals: 0:System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption>, 1:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+    maxstack=3 codeSize=99
+    IL_0000: ldarg.1
+    IL_0001: brfalse.s IL_0042
+    IL_0003: ldarg.0
+    IL_0004: isinst MegaCrit.Sts2.Core.Models.AncientEventModel
+    IL_0009: brtrue.s IL_0042
+    IL_000B: ldloca.s 1
+    IL_000D: ldc.i4.s 80
+    IL_000F: ldc.i4.1
+    IL_0010: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_0015: ldloca.s 1
+    IL_0017: ldstr "Tried to load into pre-finished event "
+    IL_001C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0021: ldloca.s 1
+    IL_0023: ldarg.0
+    IL_0024: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<MegaCrit.Sts2.Core.Models.EventModel>
+    IL_0029: ldloca.s 1
+    IL_002B: ldstr "! Only ancient events can be pre-finished."
+    IL_0030: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0035: ldloca.s 1
+    IL_0037: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_003C: newobj System.InvalidOperationException..ctor
+    IL_0041: throw
+    IL_0042: ldarg.0
+    IL_0043: callvirt MegaCrit.Sts2.Core.Models.EventModel.GenerateInitialOptionsWrapper
+    IL_0048: stloc.0
+    IL_0049: ldarg.0
+    IL_004A: ldarg.0
+    IL_004B: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_InitialDescription
+    IL_0050: ldloc.0
+    IL_0051: callvirt MegaCrit.Sts2.Core.Models.EventModel.SetEventState
+    IL_0056: ret
+  METHOD [060019E7] virtual System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> GenerateInitialOptionsWrapper()
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>
+    maxstack=2 codeSize=39
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: callvirt MegaCrit.Sts2.Core.Models.EventModel.GenerateInitialOptions
+    IL_000C: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Events.EventOption>
+    IL_0011: stloc.0
+    IL_0012: ldarg.0
+    IL_0013: ldloc.0
+    IL_0014: call MegaCrit.Sts2.Core.Models.EventModel.ReplaceNullOptions
+    IL_0019: ldloc.0
+    IL_001A: ret
+  METHOD [060019E8] Void ReplaceNullOptions(System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>)
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Events.EventOption, 2:String, 3:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+    maxstack=4 codeSize=171
+    IL_0000: ldc.i4.0
+    IL_0001: stloc.0
+    IL_0002: br IL_0092
+    IL_0007: ldarg.1
+    IL_0008: ldloc.0
+    IL_0009: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.get_Item
+    IL_000E: stloc.1
+    IL_000F: ldloc.1
+    IL_0010: brtrue.s IL_008E
+    IL_0012: ldloca.s 3
+    IL_0014: ldc.i4.s 35
+    IL_0016: ldc.i4.2
+    IL_0017: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_001C: ldloca.s 3
+    IL_001E: ldstr "Event "
+    IL_0023: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0028: ldloca.s 3
+    IL_002A: ldarg.0
+    IL_002B: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0030: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0035: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+    IL_003A: ldloca.s 3
+    IL_003C: ldstr " has a null option at index "
+    IL_0041: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0046: ldloca.s 3
+    IL_0048: ldloc.0
+    IL_0049: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<Int32>
+    IL_004E: ldloca.s 3
+    IL_0050: ldstr "!"
+    IL_0055: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_005A: ldloca.s 3
+    IL_005C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_0061: stloc.2
+    IL_0062: ldloc.2
+    IL_0063: ldc.i4.2
+    IL_0064: call MegaCrit.Sts2.Core.Logging.Log.Error
+    IL_0069: ldloc.2
+    IL_006A: newobj System.NullReferenceException..ctor
+    IL_006F: call MegaCrit.Sts2.Core.Debug.SentryService.CaptureException
+    IL_0074: ldarg.0
+    IL_0075: ldnull
+    IL_0076: ldstr "ERROR"
+    IL_007B: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_0080: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0085: stloc.1
+    IL_0086: ldarg.1
+    IL_0087: ldloc.0
+    IL_0088: ldloc.1
+    IL_0089: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.set_Item
+    IL_008E: ldloc.0
+    IL_008F: ldc.i4.1
+    IL_0090: add
+    IL_0091: stloc.0
+    IL_0092: ldloc.0
+    IL_0093: ldarg.1
+    IL_0094: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.get_Count
+    IL_0099: blt IL_0007
+    IL_009E: ret
+  METHOD [060019E9] virtual System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> GenerateInitialOptions()
+    <no body: Invalid relative virtual address (RVA): 0x00000000>
+  METHOD [060019EA] Boolean get_IsFinished()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel._isFinished
+    IL_0006: ret
+  METHOD [060019EB] Void set_IsFinished(Boolean)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.EventModel._isFinished
+    IL_000D: ret
+  METHOD [060019EC] System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> get_CurrentOptions()
+    locals: 
+    maxstack=8 codeSize=33
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_000C: brtrue.s IL_0019
+    IL_000E: ldarg.0
+    IL_000F: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_0014: stfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_0019: ldarg.0
+    IL_001A: ldfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_001F: ret
+  METHOD [060019ED] Void ClearCurrentOptions()
+    locals: 
+    maxstack=8 codeSize=38
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_000C: brtrue.s IL_0019
+    IL_000E: ldarg.0
+    IL_000F: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_0014: stfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_0019: ldarg.0
+    IL_001A: ldfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_001F: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Clear
+    IL_0024: ret
+  METHOD [060019EE] Void add_StateChanged(System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>)
+    locals: 0:System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>, 1:System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>, 2:System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>
+    maxstack=3 codeSize=53
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel.StateChanged
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: stloc.1
+    IL_0009: ldloc.1
+    IL_000A: ldarg.1
+    IL_000B: call System.Delegate.Combine
+    IL_0010: castclass System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>
+    IL_0015: stloc.2
+    IL_0016: ldarg.0
+    IL_0017: ldflda MegaCrit.Sts2.Core.Models.EventModel.StateChanged
+    IL_001C: ldloc.2
+    IL_001D: ldloc.1
+    IL_001E: call System.Threading.Interlocked.CompareExchange<System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>>
+    IL_0023: stloc.0
+    IL_0024: ldloc.0
+    IL_0025: ldloc.1
+    IL_0026: bne.un.s IL_0007
+    IL_0028: ret
+  METHOD [060019EF] Void remove_StateChanged(System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>)
+    locals: 0:System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>, 1:System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>, 2:System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>
+    maxstack=3 codeSize=53
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel.StateChanged
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: stloc.1
+    IL_0009: ldloc.1
+    IL_000A: ldarg.1
+    IL_000B: call System.Delegate.Remove
+    IL_0010: castclass System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>
+    IL_0015: stloc.2
+    IL_0016: ldarg.0
+    IL_0017: ldflda MegaCrit.Sts2.Core.Models.EventModel.StateChanged
+    IL_001C: ldloc.2
+    IL_001D: ldloc.1
+    IL_001E: call System.Threading.Interlocked.CompareExchange<System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>>
+    IL_0023: stloc.0
+    IL_0024: ldloc.0
+    IL_0025: ldloc.1
+    IL_0026: bne.un.s IL_0007
+    IL_0028: ret
+  METHOD [060019F0] Void add_EnteringEventCombat(System.Action)
+    locals: 0:System.Action, 1:System.Action, 2:System.Action
+    maxstack=3 codeSize=53
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel.EnteringEventCombat
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: stloc.1
+    IL_0009: ldloc.1
+    IL_000A: ldarg.1
+    IL_000B: call System.Delegate.Combine
+    IL_0010: castclass System.Action
+    IL_0015: stloc.2
+    IL_0016: ldarg.0
+    IL_0017: ldflda MegaCrit.Sts2.Core.Models.EventModel.EnteringEventCombat
+    IL_001C: ldloc.2
+    IL_001D: ldloc.1
+    IL_001E: call System.Threading.Interlocked.CompareExchange<System.Action>
+    IL_0023: stloc.0
+    IL_0024: ldloc.0
+    IL_0025: ldloc.1
+    IL_0026: bne.un.s IL_0007
+    IL_0028: ret
+  METHOD [060019F1] Void remove_EnteringEventCombat(System.Action)
+    locals: 0:System.Action, 1:System.Action, 2:System.Action
+    maxstack=3 codeSize=53
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel.EnteringEventCombat
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: stloc.1
+    IL_0009: ldloc.1
+    IL_000A: ldarg.1
+    IL_000B: call System.Delegate.Remove
+    IL_0010: castclass System.Action
+    IL_0015: stloc.2
+    IL_0016: ldarg.0
+    IL_0017: ldflda MegaCrit.Sts2.Core.Models.EventModel.EnteringEventCombat
+    IL_001C: ldloc.2
+    IL_001D: ldloc.1
+    IL_001E: call System.Threading.Interlocked.CompareExchange<System.Action>
+    IL_0023: stloc.0
+    IL_0024: ldloc.0
+    IL_0025: ldloc.1
+    IL_0026: bne.un.s IL_0007
+    IL_0028: ret
+  METHOD [060019F2] MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet get_DynamicVars()
+    locals: 
+    maxstack=8 codeSize=52
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel._dynamicVars
+    IL_0006: brfalse.s IL_000F
+    IL_0008: ldarg.0
+    IL_0009: ldfld MegaCrit.Sts2.Core.Models.EventModel._dynamicVars
+    IL_000E: ret
+    IL_000F: ldarg.0
+    IL_0010: ldarg.0
+    IL_0011: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_CanonicalVars
+    IL_0016: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet..ctor
+    IL_001B: stfld MegaCrit.Sts2.Core.Models.EventModel._dynamicVars
+    IL_0020: ldarg.0
+    IL_0021: ldfld MegaCrit.Sts2.Core.Models.EventModel._dynamicVars
+    IL_0026: ldarg.0
+    IL_0027: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.InitializeWithOwner
+    IL_002C: ldarg.0
+    IL_002D: ldfld MegaCrit.Sts2.Core.Models.EventModel._dynamicVars
+    IL_0032: ret
+  METHOD [060019F3] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: call System.Array.Empty<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+    IL_0005: ret
+  METHOD [060019F4] virtual Boolean IsAllowed(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [060019F5] MegaCrit.Sts2.Core.Random.Rng get_Rng()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel.<Rng>k__BackingField
+    IL_0006: ret
+  METHOD [060019F6] Void set_Rng(MegaCrit.Sts2.Core.Random.Rng)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Models.EventModel.<Rng>k__BackingField
+    IL_0007: ret
+  METHOD [060019F7] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.LocString> get_GameInfoOptions()
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Localization.LocString>, 1:System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Localization.LocString>, 2:MegaCrit.Sts2.Core.Localization.LocString
+    maxstack=3 codeSize=188
+    IL_0000: call MegaCrit.Sts2.Core.Localization.LocManager.get_Instance
+    IL_0005: ldarg.0
+    IL_0006: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LocTable
+    IL_000B: callvirt MegaCrit.Sts2.Core.Localization.LocManager.GetTable
+    IL_0010: callvirt MegaCrit.Sts2.Core.Localization.LocTable.get_Keys
+    IL_0015: ldarg.0
+    IL_0016: ldftn MegaCrit.Sts2.Core.Models.EventModel.<get_GameInfoOptions>b__59_0
+    IL_001C: newobj System.Func`2<String, Boolean>..ctor
+    IL_0021: call System.Linq.Enumerable.Where<String>
+    IL_0026: ldarg.0
+    IL_0027: ldftn MegaCrit.Sts2.Core.Models.EventModel.<get_GameInfoOptions>b__59_1
+    IL_002D: newobj System.Func`2<String, MegaCrit.Sts2.Core.Localization.LocString>..ctor
+    IL_0032: call System.Linq.Enumerable.Select<String, MegaCrit.Sts2.Core.Localization.LocString>
+    IL_0037: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Localization.LocString>
+    IL_003C: stloc.0
+    IL_003D: ldloc.0
+    IL_003E: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Localization.LocString>.get_Count
+    IL_0043: brtrue.s IL_0065
+    IL_0045: ldstr "Event Loc for "
+    IL_004A: ldarg.0
+    IL_004B: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0050: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0055: ldstr " does not conform to the common format"
+    IL_005A: call System.String.Concat
+    IL_005F: newobj MegaCrit.Sts2.Core.Localization.LocException..ctor
+    IL_0064: throw
+    IL_0065: ldloc.0
+    IL_0066: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Localization.LocString>.GetEnumerator
+    IL_006B: stloc.1
+    IL_006C: br.s IL_0082
+    IL_006E: ldloca.s 1
+    IL_0070: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Localization.LocString>.get_Current
+    IL_0075: stloc.2
+    IL_0076: ldarg.0
+    IL_0077: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_007C: ldloc.2
+    IL_007D: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.AddTo
+    IL_0082: ldloca.s 1
+    IL_0084: call System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Localization.LocString>.MoveNext
+    IL_0089: brtrue.s IL_006E
+    IL_008B: leave.s IL_009B
+    IL_008D: ldloca.s 1
+    IL_008F: constrained. System.Collections.Generic.List`1/Enumerator<MegaCrit.Sts2.Core.Localization.LocString>
+    IL_0095: callvirt System.IDisposable.Dispose
+    IL_009A: endfinally
+    IL_009B: ldloc.0
+    IL_009C: ret
+  METHOD [060019F8] virtual MegaCrit.Sts2.Core.Events.EventLayoutType get_LayoutType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.0
+    IL_0001: ret
+  METHOD [060019F9] Godot.PackedScene CreateScene()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: call MegaCrit.Sts2.Core.Assets.PreloadManager.get_Cache
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.EventModel.get_LayoutScenePath
+    IL_000B: callvirt MegaCrit.Sts2.Core.Assets.AssetCache.GetScene
+    IL_0010: ret
+  METHOD [060019FA] Godot.Control get_Node()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel.<Node>k__BackingField
+    IL_0006: ret
+  METHOD [060019FB] Void set_Node(Godot.Control)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Models.EventModel.<Node>k__BackingField
+    IL_0007: ret
+  METHOD [060019FC] Void SetNode(Godot.Control)
+    locals: 
+    maxstack=8 codeSize=60
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: call MegaCrit.Sts2.Core.Models.EventModel.get_Node
+    IL_000C: brfalse.s IL_0019
+    IL_000E: ldstr "Tried to set node, but it has already been set!"
+    IL_0013: newobj System.InvalidOperationException..ctor
+    IL_0018: throw
+    IL_0019: ldarg.0
+    IL_001A: ldarg.1
+    IL_001B: call MegaCrit.Sts2.Core.Models.EventModel.set_Node
+    IL_0020: ldarg.0
+    IL_0021: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LayoutType
+    IL_0026: ldc.i4.3
+    IL_0027: bne.un.s IL_003A
+    IL_0029: ldarg.0
+    IL_002A: call MegaCrit.Sts2.Core.Models.EventModel.get_Node
+    IL_002F: castclass MegaCrit.Sts2.Core.Nodes.Events.ICustomEventNode
+    IL_0034: ldarg.0
+    IL_0035: callvirt MegaCrit.Sts2.Core.Nodes.Events.ICustomEventNode.Initialize
+    IL_003A: ret
+  METHOD [060019FD] String get_LayoutScenePath()
+    locals: 0:String, 1:MegaCrit.Sts2.Core.Events.EventLayoutType
+    maxstack=2 codeSize=109
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LayoutType
+    IL_0006: stloc.1
+    IL_0007: ldloc.1
+    IL_0008: switch (IL_001F, IL_0027, IL_002F, IL_0037)
+    IL_001D: br.s IL_0059
+    IL_001F: ldstr "res://scenes/events/default_event_layout.tscn"
+    IL_0024: stloc.0
+    IL_0025: br.s IL_005F
+    IL_0027: ldstr "res://scenes/events/combat_event_layout.tscn"
+    IL_002C: stloc.0
+    IL_002D: br.s IL_005F
+    IL_002F: ldstr "res://scenes/events/ancient_event_layout.tscn"
+    IL_0034: stloc.0
+    IL_0035: br.s IL_005F
+    IL_0037: ldstr "events/custom/"
+    IL_003C: ldarg.0
+    IL_003D: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0042: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0047: callvirt System.String.ToLowerInvariant
+    IL_004C: call System.String.Concat
+    IL_0051: call MegaCrit.Sts2.Core.Helpers.SceneHelper.GetScenePath
+    IL_0056: stloc.0
+    IL_0057: br.s IL_005F
+    IL_0059: newobj System.ArgumentOutOfRangeException..ctor
+    IL_005E: throw
+    IL_005F: ldloc.0
+    IL_0060: ret
+  METHOD [060019FE] MegaCrit.Sts2.Core.Models.EventModel get_CanonicalInstance()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.get_IsMutable
+    IL_0006: brtrue.s IL_000A
+    IL_0008: ldarg.0
+    IL_0009: ret
+    IL_000A: ldarg.0
+    IL_000B: ldfld MegaCrit.Sts2.Core.Models.EventModel._canonicalInstance
+    IL_0010: ret
+  METHOD [060019FF] Void set_CanonicalInstance(MegaCrit.Sts2.Core.Models.EventModel)
+    locals: 
+    maxstack=8 codeSize=15
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.EventModel._canonicalInstance
+    IL_000D: ret
+  METHOD [06001A00] String get_InitialPortraitPath()
+    locals: 
+    maxstack=8 codeSize=38
+    IL_0000: ldstr "events/"
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_000B: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0010: callvirt System.String.ToLowerInvariant
+    IL_0015: ldstr ".png"
+    IL_001A: call System.String.Concat
+    IL_001F: call MegaCrit.Sts2.Core.Helpers.ImageHelper.GetImagePath
+    IL_0024: ret
+  METHOD [06001A01] String get_InitialPhobiaModePortraitPath()
+    locals: 
+    maxstack=8 codeSize=38
+    IL_0000: ldstr "events/"
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_000B: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0010: callvirt System.String.ToLowerInvariant
+    IL_0015: ldstr "_phobia_mode.png"
+    IL_001A: call System.String.Concat
+    IL_001F: call MegaCrit.Sts2.Core.Helpers.ImageHelper.GetImagePath
+    IL_0024: ret
+  METHOD [06001A02] Boolean get_HasPhobiaModePortrait()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel.get_InitialPhobiaModePortraitPath
+    IL_0006: ldstr ""
+    IL_000B: call Godot.ResourceLoader.Exists
+    IL_0010: ret
+  METHOD [06001A03] String get_BackgroundScenePath()
+    locals: 
+    maxstack=8 codeSize=33
+    IL_0000: ldstr "events/background_scenes/"
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_000B: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0010: callvirt System.String.ToLowerInvariant
+    IL_0015: call System.String.Concat
+    IL_001A: call MegaCrit.Sts2.Core.Helpers.SceneHelper.GetScenePath
+    IL_001F: ret
+  METHOD [06001A04] String get_VfxPath()
+    locals: 
+    maxstack=8 codeSize=38
+    IL_0000: ldstr "vfx/events/"
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_000B: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_0010: callvirt System.String.ToLowerInvariant
+    IL_0015: ldstr "_vfx"
+    IL_001A: call System.String.Concat
+    IL_001F: call MegaCrit.Sts2.Core.Helpers.SceneHelper.GetScenePath
+    IL_0024: ret
+  METHOD [06001A05] Boolean get_HasVfx()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel.get_VfxPath
+    IL_0006: ldstr ""
+    IL_000B: call Godot.ResourceLoader.Exists
+    IL_0010: ret
+  METHOD [06001A06] static Godot.Vector2 get_VfxOffset()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldc.r4 268
+    IL_0005: ldc.r4 49
+    IL_000A: newobj Godot.Vector2..ctor
+    IL_000F: ret
+  METHOD [06001A07] Godot.Texture2D CreateInitialPortrait()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: call MegaCrit.Sts2.Core.Assets.PreloadManager.get_Cache
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.EventModel.get_InitialPortraitPath
+    IL_000B: callvirt MegaCrit.Sts2.Core.Assets.AssetCache.GetTexture2D
+    IL_0010: ret
+  METHOD [06001A08] Godot.Texture2D CreateInitialPhobiaModePortrait()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: call MegaCrit.Sts2.Core.Assets.PreloadManager.get_Cache
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.EventModel.get_InitialPhobiaModePortraitPath
+    IL_000B: callvirt MegaCrit.Sts2.Core.Assets.AssetCache.GetTexture2D
+    IL_0010: ret
+  METHOD [06001A09] Godot.PackedScene CreateBackgroundScene()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: call MegaCrit.Sts2.Core.Assets.PreloadManager.get_Cache
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.EventModel.get_BackgroundScenePath
+    IL_000B: callvirt MegaCrit.Sts2.Core.Assets.AssetCache.GetScene
+    IL_0010: ret
+  METHOD [06001A0A] Godot.Node2D CreateVfx()
+    locals: 
+    maxstack=8 codeSize=25
+    IL_0000: call MegaCrit.Sts2.Core.Assets.PreloadManager.get_Cache
+    IL_0005: ldarg.0
+    IL_0006: call MegaCrit.Sts2.Core.Models.EventModel.get_VfxPath
+    IL_000B: callvirt MegaCrit.Sts2.Core.Assets.AssetCache.GetScene
+    IL_0010: ldc.i4.0
+    IL_0011: conv.i8
+    IL_0012: callvirt Godot.PackedScene.Instantiate<Godot.Node2D>
+    IL_0017: ret
+  METHOD [06001A0B] MegaCrit.Sts2.Core.Rooms.ICombatRoomVisuals CreateCombatRoomVisuals(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Players.Player>, MegaCrit.Sts2.Core.Models.ActModel)
+    locals: 
+    maxstack=8 codeSize=40
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LayoutType
+    IL_0006: ldc.i4.1
+    IL_0007: beq.s IL_0014
+    IL_0009: ldstr "Tried to create combat room visuals for non-combat event!"
+    IL_000E: newobj System.InvalidOperationException..ctor
+    IL_0013: throw
+    IL_0014: ldarg.0
+    IL_0015: ldfld MegaCrit.Sts2.Core.Models.EventModel._combatSynchronizer
+    IL_001A: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventCombatSynchronizer.get_MutableEncounterForLayout
+    IL_001F: ldarg.1
+    IL_0020: ldarg.2
+    IL_0021: newobj MegaCrit.Sts2.Core.Rooms.CombatEventVisuals..ctor
+    IL_0026: ret
+  METHOD [06001A0C] MegaCrit.Sts2.Core.Models.EventModel ToMutable()
+    locals: 0:MegaCrit.Sts2.Core.Models.EventModel
+    maxstack=2 codeSize=39
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertCanonical
+    IL_0006: ldarg.0
+    IL_0007: call MegaCrit.Sts2.Core.Models.AbstractModel.MutableClone
+    IL_000C: castclass MegaCrit.Sts2.Core.Models.EventModel
+    IL_0011: stloc.0
+    IL_0012: ldloc.0
+    IL_0013: ldarg.0
+    IL_0014: callvirt MegaCrit.Sts2.Core.Models.EventModel.set_CanonicalInstance
+    IL_0019: ldloc.0
+    IL_001A: ret
+  METHOD [06001A0D] virtual Void DeepCloneFields()
+    locals: 
+    maxstack=8 codeSize=26
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.DeepCloneFields
+    IL_0006: ldarg.0
+    IL_0007: ldarg.0
+    IL_0008: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_000D: ldarg.0
+    IL_000E: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.Clone
+    IL_0013: stfld MegaCrit.Sts2.Core.Models.EventModel._dynamicVars
+    IL_0018: ret
+  METHOD [06001A0E] virtual Void AfterCloned()
+    locals: 
+    maxstack=8 codeSize=29
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AfterCloned
+    IL_0006: ldarg.0
+    IL_0007: ldnull
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.EventModel.StateChanged
+    IL_000D: ldarg.0
+    IL_000E: ldnull
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.EventModel.EnteringEventCombat
+    IL_0014: ldarg.0
+    IL_0015: ldnull
+    IL_0016: stfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_001B: ret
+  METHOD [06001A0F] virtual Void CalculateVars()
+    locals: 
+    maxstack=8 codeSize=2
+    IL_0000: ret
+  METHOD [06001A10] MegaCrit.Sts2.Core.Localization.LocString L10NLookup(String)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LocTable
+    IL_0006: ldarg.1
+    IL_0007: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_000C: ret
+  METHOD [06001A11] virtual System.Collections.Generic.IEnumerable`1<String> GetAssetPaths(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 0:System.Collections.Generic.List`1<String>, 1:Int32, 2:System.Span`1<String>, 3:Int32, 4:MegaCrit.Sts2.Core.Events.EventLayoutType
+    maxstack=3 codeSize=222
+    IL_0000: call MegaCrit.Sts2.Core.TestSupport.TestMode.get_IsOn
+    IL_0005: brfalse.s IL_000D
+    IL_0007: call System.Array.Empty<String>
+    IL_000C: ret
+    IL_000D: ldc.i4.1
+    IL_000E: stloc.1
+    IL_000F: ldloc.1
+    IL_0010: newobj System.Collections.Generic.List`1<String>..ctor
+    IL_0015: dup
+    IL_0016: ldloc.1
+    IL_0017: call System.Runtime.InteropServices.CollectionsMarshal.SetCount<String>
+    IL_001C: dup
+    IL_001D: call System.Runtime.InteropServices.CollectionsMarshal.AsSpan<String>
+    IL_0022: stloc.2
+    IL_0023: ldc.i4.0
+    IL_0024: stloc.3
+    IL_0025: ldloca.s 2
+    IL_0027: ldloc.3
+    IL_0028: call System.Span`1<String>.get_Item
+    IL_002D: ldarg.0
+    IL_002E: call MegaCrit.Sts2.Core.Models.EventModel.get_LayoutScenePath
+    IL_0033: stind.ref
+    IL_0034: stloc.0
+    IL_0035: ldarg.0
+    IL_0036: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LayoutType
+    IL_003B: stloc.s 4
+    IL_003D: ldloc.s 4
+    IL_003F: switch (IL_0056, IL_008C, IL_00C4, IL_00D0)
+    IL_0054: br.s IL_00D0
+    IL_0056: ldloc.0
+    IL_0057: ldarg.0
+    IL_0058: call MegaCrit.Sts2.Core.Models.EventModel.get_InitialPortraitPath
+    IL_005D: callvirt System.Collections.Generic.List`1<String>.Add
+    IL_0062: ldarg.0
+    IL_0063: call MegaCrit.Sts2.Core.Models.EventModel.get_HasPhobiaModePortrait
+    IL_0068: brfalse.s IL_0076
+    IL_006A: ldloc.0
+    IL_006B: ldarg.0
+    IL_006C: call MegaCrit.Sts2.Core.Models.EventModel.get_InitialPhobiaModePortraitPath
+    IL_0071: callvirt System.Collections.Generic.List`1<String>.Add
+    IL_0076: ldarg.0
+    IL_0077: call MegaCrit.Sts2.Core.Models.EventModel.get_HasVfx
+    IL_007C: brfalse.s IL_00D0
+    IL_007E: ldloc.0
+    IL_007F: ldarg.0
+    IL_0080: call MegaCrit.Sts2.Core.Models.EventModel.get_VfxPath
+    IL_0085: callvirt System.Collections.Generic.List`1<String>.Add
+    IL_008A: br.s IL_00D0
+    IL_008C: ldloc.0
+    IL_008D: call MegaCrit.Sts2.Core.Nodes.Rooms.NCombatRoom.get_AssetPaths
+    IL_0092: callvirt System.Collections.Generic.List`1<String>.AddRange
+    IL_0097: ldarg.0
+    IL_0098: ldfld MegaCrit.Sts2.Core.Models.EventModel._combatSynchronizer
+    IL_009D: dup
+    IL_009E: brtrue.s IL_00A4
+    IL_00A0: pop
+    IL_00A1: ldnull
+    IL_00A2: br.s IL_00A9
+    IL_00A4: call MegaCrit.Sts2.Core.Multiplayer.Game.EventCombatSynchronizer.get_MutableEncounterForLayout
+    IL_00A9: brfalse.s IL_00D0
+    IL_00AB: ldloc.0
+    IL_00AC: ldarg.0
+    IL_00AD: ldfld MegaCrit.Sts2.Core.Models.EventModel._combatSynchronizer
+    IL_00B2: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventCombatSynchronizer.get_MutableEncounterForLayout
+    IL_00B7: ldarg.1
+    IL_00B8: callvirt MegaCrit.Sts2.Core.Models.EncounterModel.GetAssetPaths
+    IL_00BD: callvirt System.Collections.Generic.List`1<String>.AddRange
+    IL_00C2: br.s IL_00D0
+    IL_00C4: ldloc.0
+    IL_00C5: ldarg.0
+    IL_00C6: call MegaCrit.Sts2.Core.Models.EventModel.get_BackgroundScenePath
+    IL_00CB: callvirt System.Collections.Generic.List`1<String>.Add
+    IL_00D0: ldloc.0
+    IL_00D1: ret
+  METHOD [06001A12] virtual Void OnRoomEnter()
+    locals: 
+    maxstack=8 codeSize=2
+    IL_0000: ret
+  METHOD [06001A13] virtual System.Threading.Tasks.Task Resume(MegaCrit.Sts2.Core.Rooms.AbstractRoom)
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_0005: ret
+  METHOD [06001A14] Void SetEventFinished(MegaCrit.Sts2.Core.Localization.LocString)
+    locals: 
+    maxstack=8 codeSize=27
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: call System.Array.Empty<MegaCrit.Sts2.Core.Events.EventOption>
+    IL_0007: callvirt MegaCrit.Sts2.Core.Models.EventModel.SetEventState
+    IL_000C: ldarg.0
+    IL_000D: ldc.i4.1
+    IL_000E: call MegaCrit.Sts2.Core.Models.EventModel.set_IsFinished
+    IL_0013: ldarg.0
+    IL_0014: call MegaCrit.Sts2.Core.Models.EventModel.EnsureCleanup
+    IL_0019: ret
+  METHOD [06001A15] virtual System.Threading.Tasks.Task BeforeEventStarted(Boolean)
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_0005: ret
+  METHOD [06001A16] virtual System.Threading.Tasks.Task AfterEventStarted()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_0005: ret
+  METHOD [06001A17] virtual Void OnEventFinished()
+    locals: 
+    maxstack=8 codeSize=2
+    IL_0000: ret
+  METHOD [06001A18] Void EnsureCleanup()
+    locals: 
+    maxstack=8 codeSize=23
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel._cleanupCalled
+    IL_0006: brtrue.s IL_0015
+    IL_0008: ldarg.0
+    IL_0009: ldc.i4.1
+    IL_000A: stfld MegaCrit.Sts2.Core.Models.EventModel._cleanupCalled
+    IL_000F: ldarg.0
+    IL_0010: callvirt MegaCrit.Sts2.Core.Models.EventModel.OnEventFinished
+    IL_0015: ret
+  METHOD [06001A19] virtual Void SetEventState(MegaCrit.Sts2.Core.Localization.LocString, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Events.EventOption>)
+    locals: 
+    maxstack=2 codeSize=124
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_000C: brtrue.s IL_0019
+    IL_000E: ldarg.0
+    IL_000F: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_0014: stfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_0019: ldarg.0
+    IL_001A: ldfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_001F: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.Clear
+    IL_0024: ldarg.0
+    IL_0025: ldfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_002A: ldarg.2
+    IL_002B: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.AddRange
+    IL_0030: ldarg.0
+    IL_0031: ldarg.1
+    IL_0032: call MegaCrit.Sts2.Core.Models.EventModel.set_Description
+    IL_0037: ldarg.0
+    IL_0038: ldfld MegaCrit.Sts2.Core.Models.EventModel._currentOptions
+    IL_003D: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Events.EventOption>.get_Count
+    IL_0042: brtrue.s IL_005E
+    IL_0044: ldarg.0
+    IL_0045: ldfld MegaCrit.Sts2.Core.Models.EventModel._isFinished
+    IL_004A: brfalse.s IL_0057
+    IL_004C: ldstr "Tried to set event options after event was finished!"
+    IL_0051: newobj System.InvalidOperationException..ctor
+    IL_0056: throw
+    IL_0057: ldarg.0
+    IL_0058: ldc.i4.1
+    IL_0059: stfld MegaCrit.Sts2.Core.Models.EventModel._isFinished
+    IL_005E: ldarg.0
+    IL_005F: ldfld MegaCrit.Sts2.Core.Models.EventModel.StateChanged
+    IL_0064: dup
+    IL_0065: brtrue.s IL_0069
+    IL_0067: pop
+    IL_0068: ret
+    IL_0069: ldarg.0
+    IL_006A: callvirt System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>.Invoke
+    IL_006F: ret
+  METHOD [06001A1A] Void EnterCombatWithoutExitingEvent(System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Rewards.Reward>, Boolean)
+    locals: 
+    maxstack=8 codeSize=20
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.ModelDb.Encounter<!!0>
+    IL_0006: box !!0
+    IL_000B: ldarg.1
+    IL_000C: ldarg.2
+    IL_000D: call MegaCrit.Sts2.Core.Models.EventModel.EnterCombatWithoutExitingEvent
+    IL_0012: ret
+  METHOD [06001A1B] Void EnterCombatWithoutExitingEvent(MegaCrit.Sts2.Core.Models.EncounterModel, System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Rewards.Reward>, Boolean)
+    locals: 0:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+    maxstack=5 codeSize=215
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_IsShared
+    IL_0006: brtrue.s IL_003F
+    IL_0008: ldloca.s 0
+    IL_000A: ldc.i4.s 43
+    IL_000C: ldc.i4.1
+    IL_000D: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_0012: ldloca.s 0
+    IL_0014: ldstr "Tried to enter combat in non-shared event "
+    IL_0019: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_001E: ldloca.s 0
+    IL_0020: ldarg.0
+    IL_0021: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<MegaCrit.Sts2.Core.Models.EventModel>
+    IL_0026: ldloca.s 0
+    IL_0028: ldstr "!"
+    IL_002D: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0032: ldloca.s 0
+    IL_0034: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_0039: newobj System.InvalidOperationException..ctor
+    IL_003E: throw
+    IL_003F: ldarg.3
+    IL_0040: brfalse.s IL_0091
+    IL_0042: ldarg.0
+    IL_0043: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LayoutType
+    IL_0048: ldc.i4.1
+    IL_0049: bne.un.s IL_0091
+    IL_004B: ldloca.s 0
+    IL_004D: ldc.i4.s 67
+    IL_004F: ldc.i4.1
+    IL_0050: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_0055: ldloca.s 0
+    IL_0057: ldstr "Cannot resume event "
+    IL_005C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0061: ldloca.s 0
+    IL_0063: ldarg.0
+    IL_0064: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0069: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_006E: ldloca.s 0
+    IL_0070: ldstr " after combat because it has a Combat layout — "
+    IL_0075: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_007A: ldloca.s 0
+    IL_007C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_0081: ldstr "there is no event layout to return to."
+    IL_0086: call System.String.Concat
+    IL_008B: newobj System.InvalidOperationException..ctor
+    IL_0090: throw
+    IL_0091: ldarg.0
+    IL_0092: ldfld MegaCrit.Sts2.Core.Models.EventModel.EnteringEventCombat
+    IL_0097: dup
+    IL_0098: brtrue.s IL_009D
+    IL_009A: pop
+    IL_009B: br.s IL_00A2
+    IL_009D: callvirt System.Action.Invoke
+    IL_00A2: ldarg.0
+    IL_00A3: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_00A8: call MegaCrit.Sts2.Core.Context.LocalContext.IsMe
+    IL_00AD: brfalse.s IL_00B6
+    IL_00AF: ldarg.0
+    IL_00B0: ldnull
+    IL_00B1: call MegaCrit.Sts2.Core.Models.EventModel.set_Node
+    IL_00B6: ldarg.0
+    IL_00B7: ldfld MegaCrit.Sts2.Core.Models.EventModel._combatSynchronizer
+    IL_00BC: ldarg.1
+    IL_00BD: ldarg.0
+    IL_00BE: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_00C3: ldarg.2
+    IL_00C4: ldarg.3
+    IL_00C5: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventCombatSynchronizer.ReadyToEnterCombat
+    IL_00CA: ret
+  METHOD [06001A1C] MegaCrit.Sts2.Core.Events.EventOption RelicOption(System.Func`1<System.Threading.Tasks.Task>, String)
+    locals: 0:MegaCrit.Sts2.Core.Models.RelicModel
+    maxstack=4 codeSize=38
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.Relic<!!0>
+    IL_0005: box !!0
+    IL_000A: callvirt MegaCrit.Sts2.Core.Models.RelicModel.ToMutable
+    IL_000F: stloc.0
+    IL_0010: ldarg.0
+    IL_0011: ldloc.0
+    IL_0012: ldarg.1
+    IL_0013: ldarg.2
+    IL_0014: call MegaCrit.Sts2.Core.Models.EventModel.RelicOption
+    IL_0019: ret
+  METHOD [06001A1D] MegaCrit.Sts2.Core.Events.EventOption RelicOption(MegaCrit.Sts2.Core.Models.RelicModel, System.Func`1<System.Threading.Tasks.Task>, String)
+    locals: 0:String
+    maxstack=4 codeSize=59
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_0006: ldarg.1
+    IL_0007: ldarg.0
+    IL_0008: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_000D: callvirt MegaCrit.Sts2.Core.Models.RelicModel.set_Owner
+    IL_0012: ldarg.0
+    IL_0013: ldarg.3
+    IL_0014: ldarg.1
+    IL_0015: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_001A: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_001F: call MegaCrit.Sts2.Core.Models.EventModel.OptionKey
+    IL_0024: stloc.0
+    IL_0025: ldarg.1
+    IL_0026: ldarg.0
+    IL_0027: ldarg.2
+    IL_0028: ldloc.0
+    IL_0029: call MegaCrit.Sts2.Core.Events.EventOption.FromRelic
+    IL_002E: ret
+  METHOD [06001A1E] String InitialOptionKey(String)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldstr "INITIAL"
+    IL_0006: ldarg.1
+    IL_0007: call MegaCrit.Sts2.Core.Models.EventModel.OptionKey
+    IL_000C: ret
+  METHOD [06001A1F] String OptionKey(String, String)
+    locals: 0:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+    maxstack=3 codeSize=93
+    IL_0000: ldloca.s 0
+    IL_0002: ldc.i4.s 16
+    IL_0004: ldc.i4.3
+    IL_0005: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_000A: ldloca.s 0
+    IL_000C: ldarg.0
+    IL_000D: call System.Object.GetType
+    IL_0012: callvirt System.Reflection.MemberInfo.get_Name
+    IL_0017: call MegaCrit.Sts2.Core.Helpers.StringHelper.Slugify
+    IL_001C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+    IL_0021: ldloca.s 0
+    IL_0023: ldstr ".pages."
+    IL_0028: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_002D: ldloca.s 0
+    IL_002F: ldarg.1
+    IL_0030: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+    IL_0035: ldloca.s 0
+    IL_0037: ldstr ".options."
+    IL_003C: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0041: ldloca.s 0
+    IL_0043: ldarg.2
+    IL_0044: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted
+    IL_0049: ldloca.s 0
+    IL_004B: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_0050: ret
+  METHOD [06001A20] System.Threading.Tasks.Task SelectCardsToAddToDeckFromGrid(System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>, MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs)
+    locals: 0:MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113
+    maxstack=2 codeSize=83
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.cards
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.2
+    IL_001F: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.prefs
+    IL_0024: ldloca.s 0
+    IL_0026: ldc.i4.m1
+    IL_0027: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>1__state
+    IL_002C: ldloca.s 0
+    IL_002E: ldflda MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>t__builder
+    IL_0033: ldloca.s 0
+    IL_0035: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113>
+    IL_003A: ldloca.s 0
+    IL_003C: ldflda MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>t__builder
+    IL_0041: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0046: ret
+  METHOD [06001A21] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.AbstractModel..ctor
+    IL_0006: ret
+  METHOD [06001A22] Boolean <get_GameInfoOptions>b__59_0(String)
+    locals: 
+    maxstack=8 codeSize=29
+    IL_0000: ldarg.1
+    IL_0001: ldarg.0
+    IL_0002: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0007: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_000C: ldstr ".pages.INITIAL.options"
+    IL_0011: call System.String.Concat
+    IL_0016: callvirt System.String.StartsWith
+    IL_001B: ret
+  METHOD [06001A23] MegaCrit.Sts2.Core.Localization.LocString <get_GameInfoOptions>b__59_1(String)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LocTable
+    IL_0006: ldarg.1
+    IL_0007: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.EventModel/<>c__DisplayClass113_0 : System.Object ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD selectedCards : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>
+  METHOD [06009B21] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [06009B22] Boolean <SelectCardsToAddToDeckFromGrid>b__0(MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult)
+    locals: 
+    maxstack=8 codeSize=22
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel/<>c__DisplayClass113_0.selectedCards
+    IL_0006: ldarg.1
+    IL_0007: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_000C: call System.Linq.Enumerable.Contains<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0011: ldc.i4.0
+    IL_0012: ceq
+    IL_0014: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.EventModel
+  FIELD player : MegaCrit.Sts2.Core.Entities.Players.Player
+  FIELD combatSynchronizer : MegaCrit.Sts2.Core.Multiplayer.Game.EventCombatSynchronizer
+  FIELD isPreFinished : Boolean
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009B23] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.EventModel, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Exception
+    maxstack=4 codeSize=468
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse IL_00B5
+    IL_0014: ldloc.1
+    IL_0015: call MegaCrit.Sts2.Core.Models.AbstractModel.AssertMutable
+    IL_001A: ldloc.1
+    IL_001B: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0020: brfalse.s IL_002D
+    IL_0022: ldstr "Tried to begin event, but it already has an owner!"
+    IL_0027: newobj System.InvalidOperationException..ctor
+    IL_002C: throw
+    IL_002D: ldloc.1
+    IL_002E: ldarg.0
+    IL_002F: ldfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.player
+    IL_0034: call MegaCrit.Sts2.Core.Models.EventModel.set_Owner
+    IL_0039: ldloc.1
+    IL_003A: ldloc.1
+    IL_003B: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0040: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0045: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_Rng
+    IL_004A: callvirt MegaCrit.Sts2.Core.Runs.RunRngSet.get_Seed
+    IL_004F: ldloc.1
+    IL_0050: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_IsShared
+    IL_0055: brtrue.s IL_0070
+    IL_0057: ldloc.1
+    IL_0058: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_005D: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0062: ldloc.1
+    IL_0063: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0068: callvirt MegaCrit.Sts2.Core.Runs.IPlayerCollection.GetPlayerSlotIndex
+    IL_006D: conv.i8
+    IL_006E: br.s IL_0072
+    IL_0070: ldc.i4.0
+    IL_0071: conv.i8
+    IL_0072: add
+    IL_0073: ldloc.1
+    IL_0074: call MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0079: callvirt MegaCrit.Sts2.Core.Models.ModelId.get_Entry
+    IL_007E: call MegaCrit.Sts2.Core.Helpers.StringHelper.GetDeterministicHashCode
+    IL_0083: add
+    IL_0084: newobj MegaCrit.Sts2.Core.Random.Rng..ctor
+    IL_0089: call MegaCrit.Sts2.Core.Models.EventModel.set_Rng
+    IL_008E: ldloc.1
+    IL_008F: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_CanonicalEncounter
+    IL_0094: brfalse.s IL_00A9
+    IL_0096: ldarg.0
+    IL_0097: ldfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.combatSynchronizer
+    IL_009C: brtrue.s IL_00A9
+    IL_009E: ldstr "Combat synchronizer must be passed to events that may transition to combat!"
+    IL_00A3: newobj System.InvalidOperationException..ctor
+    IL_00A8: throw
+    IL_00A9: ldloc.1
+    IL_00AA: ldarg.0
+    IL_00AB: ldfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.combatSynchronizer
+    IL_00B0: stfld MegaCrit.Sts2.Core.Models.EventModel._combatSynchronizer
+    IL_00B5: nop
+    IL_00B6: ldloc.0
+    IL_00B7: brfalse.s IL_00F7
+    IL_00B9: ldloc.1
+    IL_00BA: ldarg.0
+    IL_00BB: ldfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.isPreFinished
+    IL_00C0: callvirt MegaCrit.Sts2.Core.Models.EventModel.BeforeEventStarted
+    IL_00C5: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_00CA: stloc.2
+    IL_00CB: ldloca.s 2
+    IL_00CD: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_00D2: brtrue.s IL_0113
+    IL_00D4: ldarg.0
+    IL_00D5: ldc.i4.0
+    IL_00D6: dup
+    IL_00D7: stloc.0
+    IL_00D8: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>1__state
+    IL_00DD: ldarg.0
+    IL_00DE: ldloc.2
+    IL_00DF: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>u__1
+    IL_00E4: ldarg.0
+    IL_00E5: ldflda MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>t__builder
+    IL_00EA: ldloca.s 2
+    IL_00EC: ldarg.0
+    IL_00ED: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28>
+    IL_00F2: leave IL_0193
+    IL_00F7: ldarg.0
+    IL_00F8: ldfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>u__1
+    IL_00FD: stloc.2
+    IL_00FE: ldarg.0
+    IL_00FF: ldflda MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>u__1
+    IL_0104: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_010A: ldarg.0
+    IL_010B: ldc.i4.m1
+    IL_010C: dup
+    IL_010D: stloc.0
+    IL_010E: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>1__state
+    IL_0113: ldloca.s 2
+    IL_0115: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_011A: ldloc.1
+    IL_011B: callvirt MegaCrit.Sts2.Core.Models.EventModel.CalculateVars
+    IL_0120: ldarg.0
+    IL_0121: ldfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.player
+    IL_0126: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Creature
+    IL_012B: callvirt MegaCrit.Sts2.Core.Entities.Creatures.Creature.get_IsDead
+    IL_0130: brfalse.s IL_0150
+    IL_0132: ldstr "The generic event death message should not appear!"
+    IL_0137: ldc.i4.2
+    IL_0138: call MegaCrit.Sts2.Core.Logging.Log.Error
+    IL_013D: ldloc.1
+    IL_013E: ldloc.1
+    IL_013F: ldstr "GENERIC.youAreDead.description"
+    IL_0144: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_0149: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_014E: br.s IL_015C
+    IL_0150: ldloc.1
+    IL_0151: ldarg.0
+    IL_0152: ldfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.isPreFinished
+    IL_0157: callvirt MegaCrit.Sts2.Core.Models.EventModel.SetInitialEventState
+    IL_015C: leave.s IL_0167
+    IL_015E: pop
+    IL_015F: ldloc.1
+    IL_0160: call MegaCrit.Sts2.Core.Models.EventModel.EnsureCleanup
+    IL_0165: rethrow
+    IL_0167: leave.s IL_0180
+    IL_0169: stloc.3
+    IL_016A: ldarg.0
+    IL_016B: ldc.i4.s -2
+    IL_016D: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>1__state
+    IL_0172: ldarg.0
+    IL_0173: ldflda MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>t__builder
+    IL_0178: ldloc.3
+    IL_0179: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_017E: leave.s IL_0193
+    IL_0180: ldarg.0
+    IL_0181: ldc.i4.s -2
+    IL_0183: stfld MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>1__state
+    IL_0188: ldarg.0
+    IL_0189: ldflda MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>t__builder
+    IL_018E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_0193: ret
+  METHOD [06009B24] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.EventModel/<BeginEvent>d__28.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD cards : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.EventModel
+  FIELD prefs : MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs
+  FIELD <>8__1 : MegaCrit.Sts2.Core.Models.EventModel/<>c__DisplayClass113_0
+  FIELD <unselectedCards>5__2 : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+  FIELD <>7__wrap2 : System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Models.CardModel>
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>
+  METHOD [06009B25] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.EventModel, 2:System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>, 3:System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, 4:MegaCrit.Sts2.Core.Models.CardModel, 5:MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult, 6:MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult, 7:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>, 8:System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>, 9:MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult, 10:System.Exception
+    maxstack=5 codeSize=676
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0071
+    IL_0011: ldloc.0
+    IL_0012: ldc.i4.1
+    IL_0013: beq IL_00D9
+    IL_0018: ldarg.0
+    IL_0019: newobj MegaCrit.Sts2.Core.Models.EventModel/<>c__DisplayClass113_0..ctor
+    IL_001E: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>8__1
+    IL_0023: newobj MegaCrit.Sts2.Core.GameActions.Multiplayer.BlockingPlayerChoiceContext..ctor
+    IL_0028: ldarg.0
+    IL_0029: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.cards
+    IL_002E: ldloc.1
+    IL_002F: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0034: ldarg.0
+    IL_0035: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.prefs
+    IL_003A: call MegaCrit.Sts2.Core.Commands.CardSelectCmd.FromSimpleGridForRewards
+    IL_003F: callvirt System.Threading.Tasks.Task`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetAwaiter
+    IL_0044: stloc.3
+    IL_0045: ldloca.s 3
+    IL_0047: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.get_IsCompleted
+    IL_004C: brtrue.s IL_008D
+    IL_004E: ldarg.0
+    IL_004F: ldc.i4.0
+    IL_0050: dup
+    IL_0051: stloc.0
+    IL_0052: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>1__state
+    IL_0057: ldarg.0
+    IL_0058: ldloc.3
+    IL_0059: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>u__1
+    IL_005E: ldarg.0
+    IL_005F: ldflda MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>t__builder
+    IL_0064: ldloca.s 3
+    IL_0066: ldarg.0
+    IL_0067: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>, MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113>
+    IL_006C: leave IL_024B
+    IL_0071: ldarg.0
+    IL_0072: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>u__1
+    IL_0077: stloc.3
+    IL_0078: ldarg.0
+    IL_0079: ldflda MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>u__1
+    IL_007E: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+    IL_0084: ldarg.0
+    IL_0085: ldc.i4.m1
+    IL_0086: dup
+    IL_0087: stloc.0
+    IL_0088: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>1__state
+    IL_008D: ldloca.s 3
+    IL_008F: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>.GetResult
+    IL_0094: stloc.2
+    IL_0095: ldarg.0
+    IL_0096: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>8__1
+    IL_009B: ldloc.2
+    IL_009C: stfld MegaCrit.Sts2.Core.Models.EventModel/<>c__DisplayClass113_0.selectedCards
+    IL_00A1: ldarg.0
+    IL_00A2: ldarg.0
+    IL_00A3: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.cards
+    IL_00A8: ldarg.0
+    IL_00A9: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>8__1
+    IL_00AE: ldftn MegaCrit.Sts2.Core.Models.EventModel/<>c__DisplayClass113_0.<SelectCardsToAddToDeckFromGrid>b__0
+    IL_00B4: newobj System.Func`2<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult, Boolean>..ctor
+    IL_00B9: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>
+    IL_00BE: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<unselectedCards>5__2
+    IL_00C3: ldarg.0
+    IL_00C4: ldarg.0
+    IL_00C5: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>8__1
+    IL_00CA: ldfld MegaCrit.Sts2.Core.Models.EventModel/<>c__DisplayClass113_0.selectedCards
+    IL_00CF: callvirt System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>.GetEnumerator
+    IL_00D4: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>7__wrap2
+    IL_00D9: nop
+    IL_00DA: ldloc.0
+    IL_00DB: ldc.i4.1
+    IL_00DC: beq.s IL_012F
+    IL_00DE: br IL_0166
+    IL_00E3: ldarg.0
+    IL_00E4: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>7__wrap2
+    IL_00E9: callvirt System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Models.CardModel>.get_Current
+    IL_00EE: stloc.s 4
+    IL_00F0: ldloc.s 4
+    IL_00F2: ldc.i4.6
+    IL_00F3: ldc.i4.1
+    IL_00F4: ldnull
+    IL_00F5: ldc.i4.0
+    IL_00F6: call MegaCrit.Sts2.Core.Commands.CardPileCmd.Add
+    IL_00FB: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>.GetAwaiter
+    IL_0100: stloc.s 7
+    IL_0102: ldloca.s 7
+    IL_0104: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>.get_IsCompleted
+    IL_0109: brtrue.s IL_014C
+    IL_010B: ldarg.0
+    IL_010C: ldc.i4.1
+    IL_010D: dup
+    IL_010E: stloc.0
+    IL_010F: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>1__state
+    IL_0114: ldarg.0
+    IL_0115: ldloc.s 7
+    IL_0117: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>u__2
+    IL_011C: ldarg.0
+    IL_011D: ldflda MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>t__builder
+    IL_0122: ldloca.s 7
+    IL_0124: ldarg.0
+    IL_0125: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>, MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113>
+    IL_012A: leave IL_024B
+    IL_012F: ldarg.0
+    IL_0130: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>u__2
+    IL_0135: stloc.s 7
+    IL_0137: ldarg.0
+    IL_0138: ldflda MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>u__2
+    IL_013D: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>
+    IL_0143: ldarg.0
+    IL_0144: ldc.i4.m1
+    IL_0145: dup
+    IL_0146: stloc.0
+    IL_0147: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>1__state
+    IL_014C: ldloca.s 7
+    IL_014E: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Entities.Cards.CardPileAddResult>.GetResult
+    IL_0153: stloc.s 6
+    IL_0155: ldloc.s 6
+    IL_0157: stloc.s 5
+    IL_0159: ldloc.s 5
+    IL_015B: ldc.r4 1.2
+    IL_0160: ldc.i4.1
+    IL_0161: call MegaCrit.Sts2.Core.Commands.CardCmd.PreviewCardPileAdd
+    IL_0166: ldarg.0
+    IL_0167: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>7__wrap2
+    IL_016C: callvirt System.Collections.IEnumerator.MoveNext
+    IL_0171: brtrue IL_00E3
+    IL_0176: leave.s IL_0190
+    IL_0178: ldloc.0
+    IL_0179: ldc.i4.0
+    IL_017A: bge.s IL_018F
+    IL_017C: ldarg.0
+    IL_017D: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>7__wrap2
+    IL_0182: brfalse.s IL_018F
+    IL_0184: ldarg.0
+    IL_0185: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>7__wrap2
+    IL_018A: callvirt System.IDisposable.Dispose
+    IL_018F: endfinally
+    IL_0190: ldarg.0
+    IL_0191: ldnull
+    IL_0192: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>7__wrap2
+    IL_0197: ldarg.0
+    IL_0198: ldfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<unselectedCards>5__2
+    IL_019D: callvirt System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.GetEnumerator
+    IL_01A2: stloc.s 8
+    IL_01A4: br.s IL_01E6
+    IL_01A6: ldloc.s 8
+    IL_01A8: callvirt System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>.get_Current
+    IL_01AD: stloc.s 9
+    IL_01AF: ldloc.1
+    IL_01B0: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_01B5: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_01BA: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentMapPointHistoryEntry
+    IL_01BF: ldloc.1
+    IL_01C0: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_01C5: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_01CA: callvirt MegaCrit.Sts2.Core.Runs.History.MapPointHistoryEntry.GetEntry
+    IL_01CF: callvirt MegaCrit.Sts2.Core.Runs.PlayerMapPointHistoryEntry.get_CardChoices
+    IL_01D4: ldloc.s 9
+    IL_01D6: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult.get_Card
+    IL_01DB: ldc.i4.0
+    IL_01DC: newobj MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry..ctor
+    IL_01E1: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Runs.History.CardChoiceHistoryEntry>.Add
+    IL_01E6: ldloc.s 8
+    IL_01E8: callvirt System.Collections.IEnumerator.MoveNext
+    IL_01ED: brtrue.s IL_01A6
+    IL_01EF: leave.s IL_0201
+    IL_01F1: ldloc.0
+    IL_01F2: ldc.i4.0
+    IL_01F3: bge.s IL_0200
+    IL_01F5: ldloc.s 8
+    IL_01F7: brfalse.s IL_0200
+    IL_01F9: ldloc.s 8
+    IL_01FB: callvirt System.IDisposable.Dispose
+    IL_0200: endfinally
+    IL_0201: leave.s IL_022A
+    IL_0203: stloc.s 10
+    IL_0205: ldarg.0
+    IL_0206: ldc.i4.s -2
+    IL_0208: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>1__state
+    IL_020D: ldarg.0
+    IL_020E: ldnull
+    IL_020F: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>8__1
+    IL_0214: ldarg.0
+    IL_0215: ldnull
+    IL_0216: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<unselectedCards>5__2
+    IL_021B: ldarg.0
+    IL_021C: ldflda MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>t__builder
+    IL_0221: ldloc.s 10
+    IL_0223: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0228: leave.s IL_024B
+    IL_022A: ldarg.0
+    IL_022B: ldc.i4.s -2
+    IL_022D: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>1__state
+    IL_0232: ldarg.0
+    IL_0233: ldnull
+    IL_0234: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>8__1
+    IL_0239: ldarg.0
+    IL_023A: ldnull
+    IL_023B: stfld MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<unselectedCards>5__2
+    IL_0240: ldarg.0
+    IL_0241: ldflda MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>t__builder
+    IL_0246: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_024B: ret
+  METHOD [06009B26] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.EventModel/<SelectCardsToAddToDeckFromGrid>d__113.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

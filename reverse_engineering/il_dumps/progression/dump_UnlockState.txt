@@ -1,0 +1,583 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Unlocks.UnlockState : System.Object ====
+attrs: Public, BeforeFieldInit
+  FIELD none : MegaCrit.Sts2.Core.Unlocks.UnlockState
+  FIELD all : MegaCrit.Sts2.Core.Unlocks.UnlockState
+  FIELD _unlockedEpochIds : System.Collections.Generic.HashSet`1<String>
+  FIELD _encountersSeen : System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId>
+  FIELD <NumberOfRuns>k__BackingField : Int32
+  PROP NumberOfRuns : Int32
+  PROP Characters : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CharacterModel>
+  PROP SharedAncients : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.AncientEventModel>
+  PROP Relics : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>
+  PROP Potions : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>
+  PROP CharacterCardPools : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardPoolModel>
+  PROP Cards : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>
+  PROP CardPools : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardPoolModel>
+  METHOD [060001A0] Int32 get_NumberOfRuns()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Unlocks.UnlockState.<NumberOfRuns>k__BackingField
+    IL_0006: ret
+  METHOD [060001A1] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CharacterModel> get_Characters()
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CharacterModel>
+    maxstack=2 codeSize=105
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.get_AllCharacters
+    IL_0005: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.CharacterModel>
+    IL_000A: stloc.0
+    IL_000B: ldarg.0
+    IL_000C: call MegaCrit.Sts2.Core.Unlocks.UnlockState.IsEpochRevealed<MegaCrit.Sts2.Core.Timeline.Epochs.Silent1Epoch>
+    IL_0011: brtrue.s IL_001F
+    IL_0013: ldloc.0
+    IL_0014: call MegaCrit.Sts2.Core.Models.ModelDb.Character<MegaCrit.Sts2.Core.Models.Characters.Silent>
+    IL_0019: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CharacterModel>.Remove
+    IL_001E: pop
+    IL_001F: ldarg.0
+    IL_0020: call MegaCrit.Sts2.Core.Unlocks.UnlockState.IsEpochRevealed<MegaCrit.Sts2.Core.Timeline.Epochs.Regent1Epoch>
+    IL_0025: brtrue.s IL_0033
+    IL_0027: ldloc.0
+    IL_0028: call MegaCrit.Sts2.Core.Models.ModelDb.Character<MegaCrit.Sts2.Core.Models.Characters.Regent>
+    IL_002D: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CharacterModel>.Remove
+    IL_0032: pop
+    IL_0033: ldarg.0
+    IL_0034: call MegaCrit.Sts2.Core.Unlocks.UnlockState.IsEpochRevealed<MegaCrit.Sts2.Core.Timeline.Epochs.Necrobinder1Epoch>
+    IL_0039: brtrue.s IL_0047
+    IL_003B: ldloc.0
+    IL_003C: call MegaCrit.Sts2.Core.Models.ModelDb.Character<MegaCrit.Sts2.Core.Models.Characters.Necrobinder>
+    IL_0041: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CharacterModel>.Remove
+    IL_0046: pop
+    IL_0047: ldarg.0
+    IL_0048: call MegaCrit.Sts2.Core.Unlocks.UnlockState.IsEpochRevealed<MegaCrit.Sts2.Core.Timeline.Epochs.Defect1Epoch>
+    IL_004D: brtrue.s IL_005B
+    IL_004F: ldloc.0
+    IL_0050: call MegaCrit.Sts2.Core.Models.ModelDb.Character<MegaCrit.Sts2.Core.Models.Characters.Defect>
+    IL_0055: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CharacterModel>.Remove
+    IL_005A: pop
+    IL_005B: ldloc.0
+    IL_005C: ret
+  METHOD [060001A2] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.AncientEventModel> get_SharedAncients()
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.AncientEventModel>
+    maxstack=2 codeSize=45
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.get_AllSharedAncients
+    IL_0005: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.AncientEventModel>
+    IL_000A: stloc.0
+    IL_000B: ldarg.0
+    IL_000C: call MegaCrit.Sts2.Core.Unlocks.UnlockState.IsEpochRevealed<MegaCrit.Sts2.Core.Timeline.Epochs.DarvEpoch>
+    IL_0011: brtrue.s IL_001F
+    IL_0013: ldloc.0
+    IL_0014: call MegaCrit.Sts2.Core.Models.ModelDb.AncientEvent<MegaCrit.Sts2.Core.Models.Events.Darv>
+    IL_0019: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.AncientEventModel>.Remove
+    IL_001E: pop
+    IL_001F: ldloc.0
+    IL_0020: ret
+  METHOD [060001A3] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel> get_Relics()
+    locals: 
+    maxstack=8 codeSize=60
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.get_AllRelicPools
+    IL_0005: ldarg.0
+    IL_0006: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState.<get_Relics>b__12_0
+    IL_000C: newobj System.Func`2<MegaCrit.Sts2.Core.Models.RelicPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>>..ctor
+    IL_0011: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Models.RelicPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>>
+    IL_0016: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__12_1
+    IL_001B: dup
+    IL_001C: brtrue.s IL_0035
+    IL_001E: pop
+    IL_001F: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_0024: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<get_Relics>b__12_1
+    IL_002A: newobj System.Func`2<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>>..ctor
+    IL_002F: dup
+    IL_0030: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__12_1
+    IL_0035: call System.Linq.Enumerable.SelectMany<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>, MegaCrit.Sts2.Core.Models.RelicModel>
+    IL_003A: ret
+  METHOD [060001A4] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel> get_Potions()
+    locals: 
+    maxstack=8 codeSize=60
+    IL_0000: call MegaCrit.Sts2.Core.Models.ModelDb.get_AllPotionPools
+    IL_0005: ldarg.0
+    IL_0006: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState.<get_Potions>b__14_0
+    IL_000C: newobj System.Func`2<MegaCrit.Sts2.Core.Models.PotionPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>>..ctor
+    IL_0011: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Models.PotionPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>>
+    IL_0016: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__14_1
+    IL_001B: dup
+    IL_001C: brtrue.s IL_0035
+    IL_001E: pop
+    IL_001F: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_0024: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<get_Potions>b__14_1
+    IL_002A: newobj System.Func`2<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>>..ctor
+    IL_002F: dup
+    IL_0030: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__14_1
+    IL_0035: call System.Linq.Enumerable.SelectMany<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>, MegaCrit.Sts2.Core.Models.PotionModel>
+    IL_003A: ret
+  METHOD [060001A5] Boolean HasSeenEncounter(MegaCrit.Sts2.Core.Models.EncounterModel)
+    locals: 
+    maxstack=8 codeSize=19
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Unlocks.UnlockState._encountersSeen
+    IL_0006: ldarg.1
+    IL_0007: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_000C: callvirt System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId>.Contains
+    IL_0011: ret
+  METHOD [060001A6] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardPoolModel> get_CharacterCardPools()
+    locals: 
+    maxstack=8 codeSize=44
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Unlocks.UnlockState.get_Characters
+    IL_0006: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__17_0
+    IL_000B: dup
+    IL_000C: brtrue.s IL_0025
+    IL_000E: pop
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_0014: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<get_CharacterCardPools>b__17_0
+    IL_001A: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CharacterModel, MegaCrit.Sts2.Core.Models.CardPoolModel>..ctor
+    IL_001F: dup
+    IL_0020: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__17_0
+    IL_0025: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Models.CharacterModel, MegaCrit.Sts2.Core.Models.CardPoolModel>
+    IL_002A: ret
+  METHOD [060001A7] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> get_Cards()
+    locals: 
+    maxstack=4 codeSize=112
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Unlocks.UnlockState.get_CardPools
+    IL_0006: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__19_0
+    IL_000B: dup
+    IL_000C: brtrue.s IL_0025
+    IL_000E: pop
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_0014: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<get_Cards>b__19_0
+    IL_001A: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>..ctor
+    IL_001F: dup
+    IL_0020: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__19_0
+    IL_0025: call System.Linq.Enumerable.SelectMany<MegaCrit.Sts2.Core.Models.CardPoolModel, MegaCrit.Sts2.Core.Models.CardModel>
+    IL_002A: ldarg.0
+    IL_002B: call MegaCrit.Sts2.Core.Unlocks.UnlockState.get_Characters
+    IL_0030: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__19_1
+    IL_0035: dup
+    IL_0036: brtrue.s IL_004F
+    IL_0038: pop
+    IL_0039: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_003E: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<get_Cards>b__19_1
+    IL_0044: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CharacterModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>..ctor
+    IL_0049: dup
+    IL_004A: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__19_1
+    IL_004F: call System.Linq.Enumerable.SelectMany<MegaCrit.Sts2.Core.Models.CharacterModel, MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0054: call System.Linq.Enumerable.Distinct<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0059: call System.Linq.Enumerable.Concat<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_005E: call System.Linq.Enumerable.Distinct<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0063: ret
+  METHOD [060001A8] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardPoolModel> get_CardPools()
+    locals: 
+    maxstack=8 codeSize=23
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Unlocks.UnlockState.get_CharacterCardPools
+    IL_0006: call MegaCrit.Sts2.Core.Models.ModelDb.get_AllSharedCardPools
+    IL_000B: call System.Linq.Enumerable.Concat<MegaCrit.Sts2.Core.Models.CardPoolModel>
+    IL_0010: call System.Linq.Enumerable.Distinct<MegaCrit.Sts2.Core.Models.CardPoolModel>
+    IL_0015: ret
+  METHOD [060001A9] Void .ctor(System.Collections.Generic.IEnumerable`1<String>, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.ModelId>, Int32)
+    locals: 
+    maxstack=4 codeSize=82
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>O.<0>__IsValidEpoch
+    IL_000D: dup
+    IL_000E: brtrue.s IL_0023
+    IL_0010: pop
+    IL_0011: ldnull
+    IL_0012: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState.IsValidEpoch
+    IL_0018: newobj System.Func`2<String, Boolean>..ctor
+    IL_001D: dup
+    IL_001E: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>O.<0>__IsValidEpoch
+    IL_0023: call System.Linq.Enumerable.Where<String>
+    IL_0028: call System.Linq.Enumerable.ToHashSet<String>
+    IL_002D: stfld MegaCrit.Sts2.Core.Unlocks.UnlockState._unlockedEpochIds
+    IL_0032: ldarg.0
+    IL_0033: ldarg.2
+    IL_0034: call System.Linq.Enumerable.ToHashSet<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_0039: stfld MegaCrit.Sts2.Core.Unlocks.UnlockState._encountersSeen
+    IL_003E: ldarg.0
+    IL_003F: ldarg.3
+    IL_0040: stfld MegaCrit.Sts2.Core.Unlocks.UnlockState.<NumberOfRuns>k__BackingField
+    IL_0045: ret
+  METHOD [060001AA] Void .ctor(MegaCrit.Sts2.Core.Saves.ProgressState)
+    locals: 
+    maxstack=4 codeSize=210
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: callvirt MegaCrit.Sts2.Core.Saves.ProgressState.get_Epochs
+    IL_000D: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__23_0
+    IL_0012: dup
+    IL_0013: brtrue.s IL_002C
+    IL_0015: pop
+    IL_0016: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_001B: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<.ctor>b__23_0
+    IL_0021: newobj System.Func`2<MegaCrit.Sts2.Core.Saves.SerializableEpoch, Boolean>..ctor
+    IL_0026: dup
+    IL_0027: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__23_0
+    IL_002C: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Saves.SerializableEpoch>
+    IL_0031: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__23_1
+    IL_0036: dup
+    IL_0037: brtrue.s IL_0050
+    IL_0039: pop
+    IL_003A: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_003F: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<.ctor>b__23_1
+    IL_0045: newobj System.Func`2<MegaCrit.Sts2.Core.Saves.SerializableEpoch, String>..ctor
+    IL_004A: dup
+    IL_004B: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__23_1
+    IL_0050: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Saves.SerializableEpoch, String>
+    IL_0055: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>O.<0>__IsValidEpoch
+    IL_005A: dup
+    IL_005B: brtrue.s IL_0070
+    IL_005D: pop
+    IL_005E: ldnull
+    IL_005F: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState.IsValidEpoch
+    IL_0065: newobj System.Func`2<String, Boolean>..ctor
+    IL_006A: dup
+    IL_006B: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>O.<0>__IsValidEpoch
+    IL_0070: call System.Linq.Enumerable.Where<String>
+    IL_0075: call System.Linq.Enumerable.ToHashSet<String>
+    IL_007A: stfld MegaCrit.Sts2.Core.Unlocks.UnlockState._unlockedEpochIds
+    IL_007F: ldarg.0
+    IL_0080: ldarg.1
+    IL_0081: callvirt MegaCrit.Sts2.Core.Saves.ProgressState.get_EncounterStats
+    IL_0086: callvirt System.Collections.Generic.IReadOnlyDictionary`2<MegaCrit.Sts2.Core.Models.ModelId, MegaCrit.Sts2.Core.Saves.EncounterStats>.get_Keys
+    IL_008B: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__23_2
+    IL_0090: dup
+    IL_0091: brtrue.s IL_00AA
+    IL_0093: pop
+    IL_0094: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_0099: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<.ctor>b__23_2
+    IL_009F: newobj System.Func`2<MegaCrit.Sts2.Core.Models.ModelId, Boolean>..ctor
+    IL_00A4: dup
+    IL_00A5: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__23_2
+    IL_00AA: call System.Linq.Enumerable.Where<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_00AF: call System.Linq.Enumerable.ToHashSet<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_00B4: stfld MegaCrit.Sts2.Core.Unlocks.UnlockState._encountersSeen
+    IL_00B9: ldarg.0
+    IL_00BA: ldarg.1
+    IL_00BB: callvirt MegaCrit.Sts2.Core.Saves.ProgressState.get_NumberOfRuns
+    IL_00C0: stfld MegaCrit.Sts2.Core.Unlocks.UnlockState.<NumberOfRuns>k__BackingField
+    IL_00C5: ret
+  METHOD [060001AB] Void .ctor(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Unlocks.UnlockState>)
+    locals: 0:MegaCrit.Sts2.Core.Unlocks.UnlockState[]
+    maxstack=4 codeSize=279
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ldarg.1
+    IL_0007: call System.Linq.Enumerable.ToArray<MegaCrit.Sts2.Core.Unlocks.UnlockState>
+    IL_000C: stloc.0
+    IL_000D: ldarg.0
+    IL_000E: ldloc.0
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_0
+    IL_0014: dup
+    IL_0015: brtrue.s IL_002E
+    IL_0017: pop
+    IL_0018: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_001D: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<.ctor>b__24_0
+    IL_0023: newobj System.Func`2<MegaCrit.Sts2.Core.Unlocks.UnlockState, System.Collections.Generic.HashSet`1<String>>..ctor
+    IL_0028: dup
+    IL_0029: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_0
+    IL_002E: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Unlocks.UnlockState, System.Collections.Generic.HashSet`1<String>>
+    IL_0033: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_1
+    IL_0038: dup
+    IL_0039: brtrue.s IL_0052
+    IL_003B: pop
+    IL_003C: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_0041: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<.ctor>b__24_1
+    IL_0047: newobj System.Func`2<System.Collections.Generic.HashSet`1<String>, System.Collections.Generic.IEnumerable`1<String>>..ctor
+    IL_004C: dup
+    IL_004D: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_1
+    IL_0052: call System.Linq.Enumerable.SelectMany<System.Collections.Generic.HashSet`1<String>, String>
+    IL_0057: call System.Linq.Enumerable.Distinct<String>
+    IL_005C: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>O.<0>__IsValidEpoch
+    IL_0061: dup
+    IL_0062: brtrue.s IL_0077
+    IL_0064: pop
+    IL_0065: ldnull
+    IL_0066: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState.IsValidEpoch
+    IL_006C: newobj System.Func`2<String, Boolean>..ctor
+    IL_0071: dup
+    IL_0072: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>O.<0>__IsValidEpoch
+    IL_0077: call System.Linq.Enumerable.Where<String>
+    IL_007C: call System.Linq.Enumerable.ToHashSet<String>
+    IL_0081: stfld MegaCrit.Sts2.Core.Unlocks.UnlockState._unlockedEpochIds
+    IL_0086: ldarg.0
+    IL_0087: ldloc.0
+    IL_0088: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_2
+    IL_008D: dup
+    IL_008E: brtrue.s IL_00A7
+    IL_0090: pop
+    IL_0091: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_0096: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<.ctor>b__24_2
+    IL_009C: newobj System.Func`2<MegaCrit.Sts2.Core.Unlocks.UnlockState, System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId>>..ctor
+    IL_00A1: dup
+    IL_00A2: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_2
+    IL_00A7: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Unlocks.UnlockState, System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId>>
+    IL_00AC: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_3
+    IL_00B1: dup
+    IL_00B2: brtrue.s IL_00CB
+    IL_00B4: pop
+    IL_00B5: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_00BA: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<.ctor>b__24_3
+    IL_00C0: newobj System.Func`2<System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId>, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.ModelId>>..ctor
+    IL_00C5: dup
+    IL_00C6: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_3
+    IL_00CB: call System.Linq.Enumerable.SelectMany<System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId>, MegaCrit.Sts2.Core.Models.ModelId>
+    IL_00D0: call System.Linq.Enumerable.Distinct<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_00D5: call System.Linq.Enumerable.ToHashSet<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_00DA: stfld MegaCrit.Sts2.Core.Unlocks.UnlockState._encountersSeen
+    IL_00DF: ldarg.0
+    IL_00E0: ldloc.0
+    IL_00E1: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_4
+    IL_00E6: dup
+    IL_00E7: brtrue.s IL_0100
+    IL_00E9: pop
+    IL_00EA: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_00EF: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<.ctor>b__24_4
+    IL_00F5: newobj System.Func`2<MegaCrit.Sts2.Core.Unlocks.UnlockState, Int32>..ctor
+    IL_00FA: dup
+    IL_00FB: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__24_4
+    IL_0100: call System.Linq.Enumerable.Max<MegaCrit.Sts2.Core.Unlocks.UnlockState>
+    IL_0105: stfld MegaCrit.Sts2.Core.Unlocks.UnlockState.<NumberOfRuns>k__BackingField
+    IL_010A: ret
+  METHOD [060001AC] static Boolean IsValidEpoch(String)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Timeline.EpochModel.IsValid
+    IL_0006: ret
+  METHOD [060001AD] Boolean IsEpochRevealed()
+    locals: 
+    maxstack=8 codeSize=18
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Unlocks.UnlockState._unlockedEpochIds
+    IL_0006: call MegaCrit.Sts2.Core.Timeline.EpochModel.GetId<!!0>
+    IL_000B: callvirt System.Collections.Generic.HashSet`1<String>.Contains
+    IL_0010: ret
+  METHOD [060001AE] Int32 EpochUnlockCount()
+    locals: 
+    maxstack=8 codeSize=13
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Unlocks.UnlockState._unlockedEpochIds
+    IL_0006: callvirt System.Collections.Generic.HashSet`1<String>.get_Count
+    IL_000B: ret
+  METHOD [060001AF] MegaCrit.Sts2.Core.Unlocks.SerializableUnlockState ToSerializable()
+    locals: 
+    maxstack=8 codeSize=53
+    IL_0000: newobj MegaCrit.Sts2.Core.Unlocks.SerializableUnlockState..ctor
+    IL_0005: dup
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Unlocks.UnlockState._unlockedEpochIds
+    IL_000C: call System.Linq.Enumerable.ToList<String>
+    IL_0011: callvirt MegaCrit.Sts2.Core.Unlocks.SerializableUnlockState.set_UnlockedEpochs
+    IL_0016: dup
+    IL_0017: ldarg.0
+    IL_0018: ldfld MegaCrit.Sts2.Core.Unlocks.UnlockState._encountersSeen
+    IL_001D: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_0022: callvirt MegaCrit.Sts2.Core.Unlocks.SerializableUnlockState.set_EncountersSeen
+    IL_0027: dup
+    IL_0028: ldarg.0
+    IL_0029: call MegaCrit.Sts2.Core.Unlocks.UnlockState.get_NumberOfRuns
+    IL_002E: callvirt MegaCrit.Sts2.Core.Unlocks.SerializableUnlockState.set_NumberOfRuns
+    IL_0033: ret
+  METHOD [060001B0] static MegaCrit.Sts2.Core.Unlocks.UnlockState FromSerializable(MegaCrit.Sts2.Core.Unlocks.SerializableUnlockState)
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.ModelId>
+    maxstack=3 codeSize=125
+    IL_0000: ldarg.0
+    IL_0001: brtrue.s IL_0009
+    IL_0003: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState.all
+    IL_0008: ret
+    IL_0009: ldarg.0
+    IL_000A: callvirt MegaCrit.Sts2.Core.Unlocks.SerializableUnlockState.get_EncountersSeen
+    IL_000F: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>O.<1>__EncounterOrDeprecated
+    IL_0014: dup
+    IL_0015: brtrue.s IL_002A
+    IL_0017: pop
+    IL_0018: ldnull
+    IL_0019: ldftn MegaCrit.Sts2.Core.Saves.SaveUtil.EncounterOrDeprecated
+    IL_001F: newobj System.Func`2<MegaCrit.Sts2.Core.Models.ModelId, MegaCrit.Sts2.Core.Models.EncounterModel>..ctor
+    IL_0024: dup
+    IL_0025: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>O.<1>__EncounterOrDeprecated
+    IL_002A: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Models.ModelId, MegaCrit.Sts2.Core.Models.EncounterModel>
+    IL_002F: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__29_0
+    IL_0034: dup
+    IL_0035: brtrue.s IL_004E
+    IL_0037: pop
+    IL_0038: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_003D: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<FromSerializable>b__29_0
+    IL_0043: newobj System.Func`2<MegaCrit.Sts2.Core.Models.EncounterModel, MegaCrit.Sts2.Core.Models.ModelId>..ctor
+    IL_0048: dup
+    IL_0049: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9__29_0
+    IL_004E: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Models.EncounterModel, MegaCrit.Sts2.Core.Models.ModelId>
+    IL_0053: call System.Linq.Enumerable.ToHashSet<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_0058: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_005D: stloc.0
+    IL_005E: ldarg.0
+    IL_005F: callvirt MegaCrit.Sts2.Core.Unlocks.SerializableUnlockState.get_UnlockedEpochs
+    IL_0064: ldloc.0
+    IL_0065: ldarg.0
+    IL_0066: callvirt MegaCrit.Sts2.Core.Unlocks.SerializableUnlockState.get_NumberOfRuns
+    IL_006B: newobj MegaCrit.Sts2.Core.Unlocks.UnlockState..ctor
+    IL_0070: ret
+  METHOD [060001B1] static Void .cctor()
+    locals: 
+    maxstack=4 codeSize=80
+    IL_0000: call System.Array.Empty<String>
+    IL_0005: call System.Array.Empty<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_000A: ldc.i4.0
+    IL_000B: newobj MegaCrit.Sts2.Core.Unlocks.UnlockState..ctor
+    IL_0010: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState.none
+    IL_0015: call MegaCrit.Sts2.Core.Timeline.EpochModel.get_AllEpochIds
+    IL_001A: call MegaCrit.Sts2.Core.Models.ModelDb.get_AllEncounters
+    IL_001F: ldsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_0024: ldftn MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<.cctor>b__30_0
+    IL_002A: newobj System.Func`2<MegaCrit.Sts2.Core.Models.EncounterModel, MegaCrit.Sts2.Core.Models.ModelId>..ctor
+    IL_002F: call System.Linq.Enumerable.Select<MegaCrit.Sts2.Core.Models.EncounterModel, MegaCrit.Sts2.Core.Models.ModelId>
+    IL_0034: ldc.i4 999999999
+    IL_0039: newobj MegaCrit.Sts2.Core.Unlocks.UnlockState..ctor
+    IL_003E: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState.all
+    IL_0043: ret
+  METHOD [060001B2] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel> <get_Relics>b__12_0(MegaCrit.Sts2.Core.Models.RelicPoolModel)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.1
+    IL_0001: ldarg.0
+    IL_0002: callvirt MegaCrit.Sts2.Core.Models.RelicPoolModel.GetUnlockedRelics
+    IL_0007: ret
+  METHOD [060001B3] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel> <get_Potions>b__14_0(MegaCrit.Sts2.Core.Models.PotionPoolModel)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.1
+    IL_0001: ldarg.0
+    IL_0002: callvirt MegaCrit.Sts2.Core.Models.PotionPoolModel.GetUnlockedPotions
+    IL_0007: ret
+
+==== TYPE MegaCrit.Sts2.Core.Unlocks.UnlockState/<>O : System.Object ====
+attrs: NestedPrivate, Abstract, Sealed, BeforeFieldInit
+  FIELD <0>__IsValidEpoch : System.Func`2<String, Boolean>
+  FIELD <1>__EncounterOrDeprecated : System.Func`2<MegaCrit.Sts2.Core.Models.ModelId, MegaCrit.Sts2.Core.Models.EncounterModel>
+
+==== TYPE MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c
+  FIELD <>9__12_1 : System.Func`2<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>>
+  FIELD <>9__14_1 : System.Func`2<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>>
+  FIELD <>9__17_0 : System.Func`2<MegaCrit.Sts2.Core.Models.CharacterModel, MegaCrit.Sts2.Core.Models.CardPoolModel>
+  FIELD <>9__19_0 : System.Func`2<MegaCrit.Sts2.Core.Models.CardPoolModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+  FIELD <>9__19_1 : System.Func`2<MegaCrit.Sts2.Core.Models.CharacterModel, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>>
+  FIELD <>9__23_0 : System.Func`2<MegaCrit.Sts2.Core.Saves.SerializableEpoch, Boolean>
+  FIELD <>9__23_1 : System.Func`2<MegaCrit.Sts2.Core.Saves.SerializableEpoch, String>
+  FIELD <>9__23_2 : System.Func`2<MegaCrit.Sts2.Core.Models.ModelId, Boolean>
+  FIELD <>9__24_0 : System.Func`2<MegaCrit.Sts2.Core.Unlocks.UnlockState, System.Collections.Generic.HashSet`1<String>>
+  FIELD <>9__24_1 : System.Func`2<System.Collections.Generic.HashSet`1<String>, System.Collections.Generic.IEnumerable`1<String>>
+  FIELD <>9__24_2 : System.Func`2<MegaCrit.Sts2.Core.Unlocks.UnlockState, System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId>>
+  FIELD <>9__24_3 : System.Func`2<System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId>, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.ModelId>>
+  FIELD <>9__24_4 : System.Func`2<MegaCrit.Sts2.Core.Unlocks.UnlockState, Int32>
+  FIELD <>9__29_0 : System.Func`2<MegaCrit.Sts2.Core.Models.EncounterModel, MegaCrit.Sts2.Core.Models.ModelId>
+  METHOD [06009044] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Unlocks.UnlockState/<>c.<>9
+    IL_000A: ret
+  METHOD [06009045] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [06009046] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel> <get_Relics>b__12_1(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.RelicModel>)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldarg.1
+    IL_0001: ret
+  METHOD [06009047] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel> <get_Potions>b__14_1(System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.PotionModel>)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldarg.1
+    IL_0001: ret
+  METHOD [06009048] MegaCrit.Sts2.Core.Models.CardPoolModel <get_CharacterCardPools>b__17_0(MegaCrit.Sts2.Core.Models.CharacterModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CharacterModel.get_CardPool
+    IL_0006: ret
+  METHOD [06009049] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> <get_Cards>b__19_0(MegaCrit.Sts2.Core.Models.CardPoolModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardPoolModel.get_AllCards
+    IL_0006: ret
+  METHOD [0600904A] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> <get_Cards>b__19_1(MegaCrit.Sts2.Core.Models.CharacterModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CharacterModel.get_StartingDeck
+    IL_0006: ret
+  METHOD [0600904B] Boolean <.ctor>b__23_0(MegaCrit.Sts2.Core.Saves.SerializableEpoch)
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Saves.SerializableEpoch.get_State
+    IL_0006: ldc.i4.5
+    IL_0007: ceq
+    IL_0009: ret
+  METHOD [0600904C] String <.ctor>b__23_1(MegaCrit.Sts2.Core.Saves.SerializableEpoch)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Saves.SerializableEpoch.get_Id
+    IL_0006: ret
+  METHOD [0600904D] Boolean <.ctor>b__23_2(MegaCrit.Sts2.Core.Models.ModelId)
+    locals: 
+    maxstack=8 codeSize=16
+    IL_0000: ldarg.1
+    IL_0001: call MegaCrit.Sts2.Core.Models.ModelDb.GetByIdOrNull<MegaCrit.Sts2.Core.Models.AbstractModel>
+    IL_0006: isinst MegaCrit.Sts2.Core.Models.EncounterModel
+    IL_000B: ldnull
+    IL_000C: cgt.un
+    IL_000E: ret
+  METHOD [0600904E] System.Collections.Generic.HashSet`1<String> <.ctor>b__24_0(MegaCrit.Sts2.Core.Unlocks.UnlockState)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: ldfld MegaCrit.Sts2.Core.Unlocks.UnlockState._unlockedEpochIds
+    IL_0006: ret
+  METHOD [0600904F] System.Collections.Generic.IEnumerable`1<String> <.ctor>b__24_1(System.Collections.Generic.HashSet`1<String>)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldarg.1
+    IL_0001: ret
+  METHOD [06009050] System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId> <.ctor>b__24_2(MegaCrit.Sts2.Core.Unlocks.UnlockState)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: ldfld MegaCrit.Sts2.Core.Unlocks.UnlockState._encountersSeen
+    IL_0006: ret
+  METHOD [06009051] System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.ModelId> <.ctor>b__24_3(System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Models.ModelId>)
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldarg.1
+    IL_0001: ret
+  METHOD [06009052] Int32 <.ctor>b__24_4(MegaCrit.Sts2.Core.Unlocks.UnlockState)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Unlocks.UnlockState.get_NumberOfRuns
+    IL_0006: ret
+  METHOD [06009053] MegaCrit.Sts2.Core.Models.ModelId <FromSerializable>b__29_0(MegaCrit.Sts2.Core.Models.EncounterModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0006: ret
+  METHOD [06009054] MegaCrit.Sts2.Core.Models.ModelId <.cctor>b__30_0(MegaCrit.Sts2.Core.Models.EncounterModel)
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0006: ret

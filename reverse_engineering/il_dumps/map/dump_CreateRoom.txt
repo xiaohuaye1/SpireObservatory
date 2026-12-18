@@ -1,0 +1,83 @@
+﻿  METHOD [06000C4B] MegaCrit.Sts2.Core.Rooms.AbstractRoom CreateRoom(MegaCrit.Sts2.Core.Rooms.RoomType, MegaCrit.Sts2.Core.Map.MapPointType, MegaCrit.Sts2.Core.Models.AbstractModel)
+    locals: 0:MegaCrit.Sts2.Core.Rooms.AbstractRoom, 1:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+    maxstack=3 codeSize=278
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0006: brtrue.s IL_0013
+    IL_0008: ldstr "RunState is not set."
+    IL_000D: newobj System.InvalidOperationException..ctor
+    IL_0012: throw
+    IL_0013: ldarg.1
+    IL_0014: ldc.i4.1
+    IL_0015: sub
+    IL_0016: switch (IL_0040, IL_0040, IL_0040, IL_0071, IL_0087, IL_008F, IL_00CD, IL_00D5)
+    IL_003B: br IL_00DD
+    IL_0040: ldarg.3
+    IL_0041: isinst MegaCrit.Sts2.Core.Models.EncounterModel
+    IL_0046: dup
+    IL_0047: brtrue.s IL_0060
+    IL_0049: pop
+    IL_004A: ldarg.0
+    IL_004B: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0050: callvirt MegaCrit.Sts2.Core.Runs.RunState.get_Act
+    IL_0055: ldarg.1
+    IL_0056: callvirt MegaCrit.Sts2.Core.Models.ActModel.PullNextEncounter
+    IL_005B: callvirt MegaCrit.Sts2.Core.Models.EncounterModel.ToMutable
+    IL_0060: ldarg.0
+    IL_0061: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0066: newobj MegaCrit.Sts2.Core.Rooms.CombatRoom..ctor
+    IL_006B: stloc.0
+    IL_006C: br IL_0108
+    IL_0071: ldarg.0
+    IL_0072: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_0077: callvirt MegaCrit.Sts2.Core.Runs.RunState.get_CurrentActIndex
+    IL_007C: newobj MegaCrit.Sts2.Core.Rooms.TreasureRoom..ctor
+    IL_0081: stloc.0
+    IL_0082: br IL_0108
+    IL_0087: newobj MegaCrit.Sts2.Core.Rooms.MerchantRoom..ctor
+    IL_008C: stloc.0
+    IL_008D: br.s IL_0108
+    IL_008F: ldarg.3
+    IL_0090: isinst MegaCrit.Sts2.Core.Models.EventModel
+    IL_0095: dup
+    IL_0096: brtrue.s IL_00C5
+    IL_0098: pop
+    IL_0099: ldarg.2
+    IL_009A: ldc.i4.8
+    IL_009B: beq.s IL_00B5
+    IL_009D: ldarg.0
+    IL_009E: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_00A3: callvirt MegaCrit.Sts2.Core.Runs.RunState.get_Act
+    IL_00A8: ldarg.0
+    IL_00A9: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_00AE: callvirt MegaCrit.Sts2.Core.Models.ActModel.PullNextEvent
+    IL_00B3: br.s IL_00C5
+    IL_00B5: ldarg.0
+    IL_00B6: call MegaCrit.Sts2.Core.Runs.RunManager.get_State
+    IL_00BB: callvirt MegaCrit.Sts2.Core.Runs.RunState.get_Act
+    IL_00C0: callvirt MegaCrit.Sts2.Core.Models.ActModel.PullAncient
+    IL_00C5: newobj MegaCrit.Sts2.Core.Rooms.EventRoom..ctor
+    IL_00CA: stloc.0
+    IL_00CB: br.s IL_0108
+    IL_00CD: newobj MegaCrit.Sts2.Core.Rooms.RestSiteRoom..ctor
+    IL_00D2: stloc.0
+    IL_00D3: br.s IL_0108
+    IL_00D5: newobj MegaCrit.Sts2.Core.Rooms.MapRoom..ctor
+    IL_00DA: stloc.0
+    IL_00DB: br.s IL_0108
+    IL_00DD: ldloca.s 1
+    IL_00DF: ldc.i4.s 21
+    IL_00E1: ldc.i4.1
+    IL_00E2: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_00E7: ldloca.s 1
+    IL_00E9: ldstr "Unexpected RoomType: "
+    IL_00EE: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_00F3: ldloca.s 1
+    IL_00F5: ldarg.1
+    IL_00F6: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<MegaCrit.Sts2.Core.Rooms.RoomType>
+    IL_00FB: ldloca.s 1
+    IL_00FD: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_0102: newobj System.InvalidOperationException..ctor
+    IL_0107: throw
+    IL_0108: ldloc.0
+    IL_0109: ret

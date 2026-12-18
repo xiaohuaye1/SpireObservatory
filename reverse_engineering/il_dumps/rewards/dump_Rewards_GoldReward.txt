@@ -1,0 +1,312 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Rewards.GoldReward : MegaCrit.Sts2.Core.Rewards.Reward ====
+attrs: Public, BeforeFieldInit
+  FIELD defaultMinGoldAmount : Int32 = 10
+  FIELD defaultMaxGoldAmount : Int32 = 20
+  FIELD <Amount>k__BackingField : Int32
+  FIELD _wasGoldStolenBack : Boolean
+  FIELD _min : Int32
+  FIELD _max : Int32
+  PROP RewardIcon : String
+  PROP AssetPaths : System.Collections.Generic.IEnumerable`1<String>
+  PROP RewardType : MegaCrit.Sts2.Core.Rewards.RewardType
+  PROP RewardsSetIndex : Int32
+  PROP IconPath : String
+  PROP IconPosition : Godot.Vector2
+  PROP Amount : Int32
+  PROP Description : MegaCrit.Sts2.Core.Localization.LocString
+  PROP IsPopulated : Boolean
+  METHOD [06000F48] static String get_RewardIcon()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: ldstr "ui/reward_screen/reward_icon_money.png"
+    IL_0005: call MegaCrit.Sts2.Core.Helpers.ImageHelper.GetImagePath
+    IL_000A: ret
+  METHOD [06000F49] static System.Collections.Generic.IEnumerable`1<String> get_AssetPaths()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: call MegaCrit.Sts2.Core.Rewards.GoldReward.get_RewardIcon
+    IL_0005: newobj <>z__ReadOnlySingleElementList`1<String>..ctor
+    IL_000A: ret
+  METHOD [06000F4A] virtual MegaCrit.Sts2.Core.Rewards.RewardType get_RewardType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.2
+    IL_0001: ret
+  METHOD [06000F4B] virtual Int32 get_RewardsSetIndex()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06000F4C] virtual String get_IconPath()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: call MegaCrit.Sts2.Core.Rewards.GoldReward.get_RewardIcon
+    IL_0005: ret
+  METHOD [06000F4D] virtual Godot.Vector2 get_IconPosition()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: ldc.r4 0
+    IL_0005: ldc.r4 -5
+    IL_000A: newobj Godot.Vector2..ctor
+    IL_000F: ret
+  METHOD [06000F4E] Int32 get_Amount()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.GoldReward.<Amount>k__BackingField
+    IL_0006: ret
+  METHOD [06000F4F] Void set_Amount(Int32)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Rewards.GoldReward.<Amount>k__BackingField
+    IL_0007: ret
+  METHOD [06000F50] virtual MegaCrit.Sts2.Core.Localization.LocString get_Description()
+    locals: 0:MegaCrit.Sts2.Core.Localization.LocString
+    maxstack=3 codeSize=67
+    IL_0000: ldstr "gameplay_ui"
+    IL_0005: ldarg.0
+    IL_0006: ldfld MegaCrit.Sts2.Core.Rewards.GoldReward._wasGoldStolenBack
+    IL_000B: brtrue.s IL_0014
+    IL_000D: ldstr "COMBAT_REWARD_GOLD"
+    IL_0012: br.s IL_0019
+    IL_0014: ldstr "COMBAT_REWARD_GOLD_STOLEN"
+    IL_0019: newobj MegaCrit.Sts2.Core.Localization.LocString..ctor
+    IL_001E: stloc.0
+    IL_001F: ldloc.0
+    IL_0020: ldstr "gold"
+    IL_0025: ldarg.0
+    IL_0026: call MegaCrit.Sts2.Core.Rewards.GoldReward.get_Amount
+    IL_002B: call System.Decimal.op_Implicit
+    IL_0030: callvirt MegaCrit.Sts2.Core.Localization.LocString.Add
+    IL_0035: ldloc.0
+    IL_0036: ret
+  METHOD [06000F51] Void .ctor(Int32, MegaCrit.Sts2.Core.Entities.Players.Player, Boolean)
+    locals: 
+    maxstack=8 codeSize=44
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.m1
+    IL_0002: stfld MegaCrit.Sts2.Core.Rewards.GoldReward.<Amount>k__BackingField
+    IL_0007: ldarg.0
+    IL_0008: ldarg.2
+    IL_0009: call MegaCrit.Sts2.Core.Rewards.Reward..ctor
+    IL_000E: ldarg.0
+    IL_000F: ldarg.1
+    IL_0010: stfld MegaCrit.Sts2.Core.Rewards.GoldReward._min
+    IL_0015: ldarg.0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Rewards.GoldReward._max
+    IL_001C: ldarg.0
+    IL_001D: ldarg.1
+    IL_001E: call MegaCrit.Sts2.Core.Rewards.GoldReward.set_Amount
+    IL_0023: ldarg.0
+    IL_0024: ldarg.3
+    IL_0025: stfld MegaCrit.Sts2.Core.Rewards.GoldReward._wasGoldStolenBack
+    IL_002A: ret
+  METHOD [06000F52] Void .ctor(Int32, Int32, MegaCrit.Sts2.Core.Entities.Players.Player, Boolean)
+    locals: 
+    maxstack=8 codeSize=38
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.m1
+    IL_0002: stfld MegaCrit.Sts2.Core.Rewards.GoldReward.<Amount>k__BackingField
+    IL_0007: ldarg.0
+    IL_0008: ldarg.3
+    IL_0009: call MegaCrit.Sts2.Core.Rewards.Reward..ctor
+    IL_000E: ldarg.0
+    IL_000F: ldarg.1
+    IL_0010: stfld MegaCrit.Sts2.Core.Rewards.GoldReward._min
+    IL_0015: ldarg.0
+    IL_0016: ldarg.2
+    IL_0017: stfld MegaCrit.Sts2.Core.Rewards.GoldReward._max
+    IL_001C: ldarg.0
+    IL_001D: ldarg.s 4
+    IL_001F: stfld MegaCrit.Sts2.Core.Rewards.GoldReward._wasGoldStolenBack
+    IL_0024: ret
+  METHOD [06000F53] virtual Boolean get_IsPopulated()
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Rewards.GoldReward.get_Amount
+    IL_0006: ldc.i4.0
+    IL_0007: clt
+    IL_0009: ldc.i4.0
+    IL_000A: ceq
+    IL_000C: ret
+  METHOD [06000F54] virtual Void Populate()
+    locals: 0:MegaCrit.Sts2.Core.Random.Rng
+    maxstack=5 codeSize=66
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.Reward._rngOverride
+    IL_0006: dup
+    IL_0007: brtrue.s IL_001A
+    IL_0009: pop
+    IL_000A: ldarg.0
+    IL_000B: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0010: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_PlayerRng
+    IL_0015: callvirt MegaCrit.Sts2.Core.Random.PlayerRngSet.get_Rewards
+    IL_001A: stloc.0
+    IL_001B: ldarg.0
+    IL_001C: ldloc.0
+    IL_001D: ldarg.0
+    IL_001E: ldfld MegaCrit.Sts2.Core.Rewards.GoldReward._min
+    IL_0023: ldarg.0
+    IL_0024: ldfld MegaCrit.Sts2.Core.Rewards.GoldReward._max
+    IL_0029: ldc.i4.1
+    IL_002A: add
+    IL_002B: callvirt MegaCrit.Sts2.Core.Random.Rng.NextInt
+    IL_0030: call MegaCrit.Sts2.Core.Rewards.GoldReward.set_Amount
+    IL_0035: ret
+  METHOD [06000F55] virtual System.Threading.Tasks.Task`1<Boolean> OnSelect()
+    locals: 0:MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.Start<MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.get_Task
+    IL_0036: ret
+  METHOD [06000F56] virtual MegaCrit.Sts2.Core.Saves.Runs.SerializableReward ToSerializable()
+    locals: 
+    maxstack=8 codeSize=38
+    IL_0000: newobj MegaCrit.Sts2.Core.Saves.Runs.SerializableReward..ctor
+    IL_0005: dup
+    IL_0006: ldc.i4.2
+    IL_0007: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableReward.set_RewardType
+    IL_000C: dup
+    IL_000D: ldarg.0
+    IL_000E: call MegaCrit.Sts2.Core.Rewards.GoldReward.get_Amount
+    IL_0013: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableReward.set_GoldAmount
+    IL_0018: dup
+    IL_0019: ldarg.0
+    IL_001A: ldfld MegaCrit.Sts2.Core.Rewards.GoldReward._wasGoldStolenBack
+    IL_001F: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableReward.set_WasGoldStolenBack
+    IL_0024: ret
+  METHOD [06000F57] virtual Void MarkContentAsSeen()
+    locals: 
+    maxstack=8 codeSize=2
+    IL_0000: ret
+
+==== TYPE MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>
+  FIELD <>4__this : MegaCrit.Sts2.Core.Rewards.GoldReward
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [06009983] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Rewards.GoldReward, 2:Boolean, 3:System.Runtime.CompilerServices.TaskAwaiter, 4:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler, 5:System.Exception
+    maxstack=3 codeSize=300
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_005F
+    IL_0011: ldloc.1
+    IL_0012: call MegaCrit.Sts2.Core.Rewards.GoldReward.get_Amount
+    IL_0017: call System.Decimal.op_Implicit
+    IL_001C: ldloc.1
+    IL_001D: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_0022: ldloc.1
+    IL_0023: ldfld MegaCrit.Sts2.Core.Rewards.GoldReward._wasGoldStolenBack
+    IL_0028: call MegaCrit.Sts2.Core.Commands.PlayerCmd.GainGold
+    IL_002D: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0032: stloc.3
+    IL_0033: ldloca.s 3
+    IL_0035: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_003A: brtrue.s IL_007B
+    IL_003C: ldarg.0
+    IL_003D: ldc.i4.0
+    IL_003E: dup
+    IL_003F: stloc.0
+    IL_0040: stfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>1__state
+    IL_0045: ldarg.0
+    IL_0046: ldloc.3
+    IL_0047: stfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>u__1
+    IL_004C: ldarg.0
+    IL_004D: ldflda MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>t__builder
+    IL_0052: ldloca.s 3
+    IL_0054: ldarg.0
+    IL_0055: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28>
+    IL_005A: leave IL_010D
+    IL_005F: ldarg.0
+    IL_0060: ldfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>u__1
+    IL_0065: stloc.3
+    IL_0066: ldarg.0
+    IL_0067: ldflda MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>u__1
+    IL_006C: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0072: ldarg.0
+    IL_0073: ldc.i4.m1
+    IL_0074: dup
+    IL_0075: stloc.0
+    IL_0076: stfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>1__state
+    IL_007B: ldloca.s 3
+    IL_007D: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0082: ldc.i4.s 34
+    IL_0084: ldc.i4.2
+    IL_0085: newobj System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_008A: stloc.s 4
+    IL_008C: ldloca.s 4
+    IL_008E: ldstr "Player "
+    IL_0093: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_0098: ldloca.s 4
+    IL_009A: ldloc.1
+    IL_009B: call MegaCrit.Sts2.Core.Rewards.Reward.get_Player
+    IL_00A0: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_NetId
+    IL_00A5: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<UInt64>
+    IL_00AA: ldloca.s 4
+    IL_00AC: ldstr " obtained "
+    IL_00B1: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_00B6: ldloca.s 4
+    IL_00B8: ldloc.1
+    IL_00B9: call MegaCrit.Sts2.Core.Rewards.GoldReward.get_Amount
+    IL_00BE: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<Int32>
+    IL_00C3: ldloca.s 4
+    IL_00C5: ldstr " gold from reward"
+    IL_00CA: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_00CF: ldloca.s 4
+    IL_00D1: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_00D6: ldc.i4.2
+    IL_00D7: call MegaCrit.Sts2.Core.Logging.Log.Info
+    IL_00DC: ldc.i4.1
+    IL_00DD: stloc.2
+    IL_00DE: leave.s IL_00F9
+    IL_00E0: stloc.s 5
+    IL_00E2: ldarg.0
+    IL_00E3: ldc.i4.s -2
+    IL_00E5: stfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>1__state
+    IL_00EA: ldarg.0
+    IL_00EB: ldflda MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>t__builder
+    IL_00F0: ldloc.s 5
+    IL_00F2: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetException
+    IL_00F7: leave.s IL_010D
+    IL_00F9: ldarg.0
+    IL_00FA: ldc.i4.s -2
+    IL_00FC: stfld MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>1__state
+    IL_0101: ldarg.0
+    IL_0102: ldflda MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>t__builder
+    IL_0107: ldloc.2
+    IL_0108: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetResult
+    IL_010D: ret
+  METHOD [06009984] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Rewards.GoldReward/<OnSelect>d__28.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Boolean>.SetStateMachine
+    IL_000C: ret

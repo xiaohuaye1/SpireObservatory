@@ -1,0 +1,643 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Rooms.EventRoom : MegaCrit.Sts2.Core.Rooms.AbstractRoom ====
+attrs: Public, BeforeFieldInit
+  FIELD <CanonicalEvent>k__BackingField : MegaCrit.Sts2.Core.Models.EventModel
+  FIELD <OnStart>k__BackingField : System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>
+  FIELD _isPreFinished : Boolean
+  PROP RoomType : MegaCrit.Sts2.Core.Rooms.RoomType
+  PROP ModelId : MegaCrit.Sts2.Core.Models.ModelId
+  PROP CanonicalEvent : MegaCrit.Sts2.Core.Models.EventModel
+  PROP LocalMutableEvent : MegaCrit.Sts2.Core.Models.EventModel
+  PROP OnStart : System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>
+  PROP IsPreFinished : Boolean
+  METHOD [06000E22] virtual MegaCrit.Sts2.Core.Rooms.RoomType get_RoomType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.6
+    IL_0001: ret
+  METHOD [06000E23] virtual MegaCrit.Sts2.Core.Models.ModelId get_ModelId()
+    locals: 
+    maxstack=8 codeSize=13
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Rooms.EventRoom.get_CanonicalEvent
+    IL_0006: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_000B: ret
+  METHOD [06000E24] MegaCrit.Sts2.Core.Models.EventModel get_CanonicalEvent()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom.<CanonicalEvent>k__BackingField
+    IL_0006: ret
+  METHOD [06000E25] MegaCrit.Sts2.Core.Models.EventModel get_LocalMutableEvent()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0005: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_000A: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.GetLocalEvent
+    IL_000F: ret
+  METHOD [06000E26] System.Action`1<MegaCrit.Sts2.Core.Models.EventModel> get_OnStart()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom.<OnStart>k__BackingField
+    IL_0006: ret
+  METHOD [06000E27] Void set_OnStart(System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>)
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldarg.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Rooms.EventRoom.<OnStart>k__BackingField
+    IL_0007: ret
+  METHOD [06000E28] virtual Boolean get_IsPreFinished()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom._isPreFinished
+    IL_0006: ret
+  METHOD [06000E29] Void .ctor(MegaCrit.Sts2.Core.Models.EventModel)
+    locals: 
+    maxstack=8 codeSize=21
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Rooms.AbstractRoom..ctor
+    IL_0006: ldarg.1
+    IL_0007: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.AssertCanonical
+    IL_000C: ldarg.0
+    IL_000D: ldarg.1
+    IL_000E: stfld MegaCrit.Sts2.Core.Rooms.EventRoom.<CanonicalEvent>k__BackingField
+    IL_0013: ret
+  METHOD [06000E2A] Void .ctor(MegaCrit.Sts2.Core.Saves.Runs.SerializableRoom)
+    locals: 
+    maxstack=8 codeSize=39
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Rooms.AbstractRoom..ctor
+    IL_0006: ldarg.0
+    IL_0007: ldarg.1
+    IL_0008: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableRoom.get_EventId
+    IL_000D: call MegaCrit.Sts2.Core.Saves.SaveUtil.EventOrDeprecated
+    IL_0012: stfld MegaCrit.Sts2.Core.Rooms.EventRoom.<CanonicalEvent>k__BackingField
+    IL_0017: ldarg.1
+    IL_0018: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableRoom.get_IsPreFinished
+    IL_001D: brfalse.s IL_0025
+    IL_001F: ldarg.0
+    IL_0020: call MegaCrit.Sts2.Core.Rooms.EventRoom.MarkPreFinished
+    IL_0025: ret
+  METHOD [06000E2B] virtual System.Threading.Tasks.Task EnterInternal(MegaCrit.Sts2.Core.Runs.IRunState, Boolean)
+    locals: 0:MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18
+    maxstack=2 codeSize=83
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.runState
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.2
+    IL_001F: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.isRestoringRoomStackBase
+    IL_0024: ldloca.s 0
+    IL_0026: ldc.i4.m1
+    IL_0027: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_002C: ldloca.s 0
+    IL_002E: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_0033: ldloca.s 0
+    IL_0035: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18>
+    IL_003A: ldloca.s 0
+    IL_003C: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_0041: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0046: ret
+  METHOD [06000E2C] virtual System.Threading.Tasks.Task Exit(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 0:MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [06000E2D] virtual System.Threading.Tasks.Task Resume(MegaCrit.Sts2.Core.Rooms.AbstractRoom, MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 0:MegaCrit.Sts2.Core.Models.EventModel
+    maxstack=4 codeSize=79
+    IL_0000: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0005: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_000A: ldarg.1
+    IL_000B: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.ResumeEvents
+    IL_0010: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0015: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_001A: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.GetLocalEvent
+    IL_001F: stloc.0
+    IL_0020: call MegaCrit.Sts2.Core.Nodes.NRun.get_Instance
+    IL_0025: dup
+    IL_0026: brtrue.s IL_002B
+    IL_0028: pop
+    IL_0029: br.s IL_003D
+    IL_002B: ldloc.0
+    IL_002C: ldarg.2
+    IL_002D: ldarg.0
+    IL_002E: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom._isPreFinished
+    IL_0033: call MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom.Create
+    IL_0038: call MegaCrit.Sts2.Core.Nodes.NRun.SetCurrentRoom
+    IL_003D: call System.Threading.Tasks.Task.get_CompletedTask
+    IL_0042: ret
+  METHOD [06000E2E] virtual MegaCrit.Sts2.Core.Saves.Runs.SerializableRoom ToSerializable()
+    locals: 0:MegaCrit.Sts2.Core.Saves.Runs.SerializableRoom
+    maxstack=2 codeSize=50
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Rooms.AbstractRoom.ToSerializable
+    IL_0006: stloc.0
+    IL_0007: ldloc.0
+    IL_0008: ldarg.0
+    IL_0009: call MegaCrit.Sts2.Core.Rooms.EventRoom.get_CanonicalEvent
+    IL_000E: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0013: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableRoom.set_EventId
+    IL_0018: ldloc.0
+    IL_0019: ldarg.0
+    IL_001A: callvirt MegaCrit.Sts2.Core.Rooms.AbstractRoom.get_IsPreFinished
+    IL_001F: callvirt MegaCrit.Sts2.Core.Saves.Runs.SerializableRoom.set_IsPreFinished
+    IL_0024: ldloc.0
+    IL_0025: ret
+  METHOD [06000E2F] Void MarkPreFinished()
+    locals: 
+    maxstack=8 codeSize=9
+    IL_0000: ldarg.0
+    IL_0001: ldc.i4.1
+    IL_0002: stfld MegaCrit.Sts2.Core.Rooms.EventRoom._isPreFinished
+    IL_0007: ret
+  METHOD [06000E30] Void OnEventStateChanged(MegaCrit.Sts2.Core.Models.EventModel)
+    locals: 0:System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Models.EventModel>, 1:MegaCrit.Sts2.Core.Models.EventModel
+    maxstack=3 codeSize=124
+    IL_0000: ldarg.1
+    IL_0001: isinst MegaCrit.Sts2.Core.Models.AncientEventModel
+    IL_0006: brtrue.s IL_0009
+    IL_0008: ret
+    IL_0009: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_000E: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_0013: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.get_Events
+    IL_0018: callvirt System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.EventModel>.GetEnumerator
+    IL_001D: stloc.0
+    IL_001E: br.s IL_0031
+    IL_0020: ldloc.0
+    IL_0021: callvirt System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Models.EventModel>.get_Current
+    IL_0026: stloc.1
+    IL_0027: ldloc.1
+    IL_0028: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_IsFinished
+    IL_002D: brtrue.s IL_0031
+    IL_002F: leave.s IL_005D
+    IL_0031: ldloc.0
+    IL_0032: callvirt System.Collections.IEnumerator.MoveNext
+    IL_0037: brtrue.s IL_0020
+    IL_0039: leave.s IL_0045
+    IL_003B: ldloc.0
+    IL_003C: brfalse.s IL_0044
+    IL_003E: ldloc.0
+    IL_003F: callvirt System.IDisposable.Dispose
+    IL_0044: endfinally
+    IL_0045: ldarg.0
+    IL_0046: call MegaCrit.Sts2.Core.Rooms.EventRoom.MarkPreFinished
+    IL_004B: call MegaCrit.Sts2.Core.Saves.SaveManager.get_Instance
+    IL_0050: ldarg.0
+    IL_0051: ldc.i4.1
+    IL_0052: callvirt MegaCrit.Sts2.Core.Saves.SaveManager.SaveRun
+    IL_0057: call MegaCrit.Sts2.Core.Helpers.TaskHelper.RunSafely
+    IL_005C: pop
+    IL_005D: ret
+
+==== TYPE MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Rooms.EventRoom
+  FIELD runState : MegaCrit.Sts2.Core.Runs.IRunState
+  FIELD isRestoringRoomStackBase : Boolean
+  FIELD <preloadsAfterCombatState>5__2 : Boolean
+  FIELD <localEvent>5__3 : MegaCrit.Sts2.Core.Models.EventModel
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600990C] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Rooms.EventRoom, 2:System.Runtime.CompilerServices.TaskAwaiter, 3:System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Models.EventModel>, 4:MegaCrit.Sts2.Core.Models.EventModel, 5:System.Runtime.CompilerServices.TaskAwaiter, 6:MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom, 7:System.Runtime.CompilerServices.TaskAwaiter, 8:System.Runtime.CompilerServices.TaskAwaiter, 9:System.Exception
+    maxstack=4 codeSize=852
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: switch (IL_008C, IL_01B3, IL_0252, IL_02B2)
+    IL_0024: ldarg.0
+    IL_0025: ldloc.1
+    IL_0026: call MegaCrit.Sts2.Core.Rooms.EventRoom.get_CanonicalEvent
+    IL_002B: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_LayoutType
+    IL_0030: ldc.i4.1
+    IL_0031: ceq
+    IL_0033: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<preloadsAfterCombatState>5__2
+    IL_0038: ldarg.0
+    IL_0039: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<preloadsAfterCombatState>5__2
+    IL_003E: brtrue.s IL_00AF
+    IL_0040: ldloc.1
+    IL_0041: call MegaCrit.Sts2.Core.Rooms.EventRoom.get_CanonicalEvent
+    IL_0046: ldarg.0
+    IL_0047: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.runState
+    IL_004C: dup
+    IL_004D: brtrue.s IL_0055
+    IL_004F: pop
+    IL_0050: call MegaCrit.Sts2.Core.Runs.NullRunState.get_Instance
+    IL_0055: call MegaCrit.Sts2.Core.Assets.PreloadManager.LoadRoomEventAssets
+    IL_005A: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_005F: stloc.2
+    IL_0060: ldloca.s 2
+    IL_0062: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0067: brtrue.s IL_00A8
+    IL_0069: ldarg.0
+    IL_006A: ldc.i4.0
+    IL_006B: dup
+    IL_006C: stloc.0
+    IL_006D: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_0072: ldarg.0
+    IL_0073: ldloc.2
+    IL_0074: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_0079: ldarg.0
+    IL_007A: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_007F: ldloca.s 2
+    IL_0081: ldarg.0
+    IL_0082: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18>
+    IL_0087: leave IL_0312
+    IL_008C: ldarg.0
+    IL_008D: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_0092: stloc.2
+    IL_0093: ldarg.0
+    IL_0094: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_0099: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_009F: ldarg.0
+    IL_00A0: ldc.i4.m1
+    IL_00A1: dup
+    IL_00A2: stloc.0
+    IL_00A3: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_00A8: ldloca.s 2
+    IL_00AA: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00AF: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_00B4: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_00B9: ldloc.1
+    IL_00BA: call MegaCrit.Sts2.Core.Rooms.EventRoom.get_CanonicalEvent
+    IL_00BF: ldloc.1
+    IL_00C0: callvirt MegaCrit.Sts2.Core.Rooms.AbstractRoom.get_IsPreFinished
+    IL_00C5: ldloc.1
+    IL_00C6: call MegaCrit.Sts2.Core.Rooms.EventRoom.get_OnStart
+    IL_00CB: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.BeginEvent
+    IL_00D0: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_00D5: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_00DA: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.get_Events
+    IL_00DF: callvirt System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.EventModel>.GetEnumerator
+    IL_00E4: stloc.3
+    IL_00E5: br.s IL_011B
+    IL_00E7: ldloc.3
+    IL_00E8: callvirt System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Models.EventModel>.get_Current
+    IL_00ED: stloc.s 4
+    IL_00EF: ldloc.s 4
+    IL_00F1: ldloc.1
+    IL_00F2: ldftn MegaCrit.Sts2.Core.Rooms.EventRoom.OnEventStateChanged
+    IL_00F8: newobj System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>..ctor
+    IL_00FD: callvirt MegaCrit.Sts2.Core.Models.EventModel.add_StateChanged
+    IL_0102: ldloc.s 4
+    IL_0104: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_IsFinished
+    IL_0109: brfalse.s IL_011B
+    IL_010B: ldloc.1
+    IL_010C: callvirt MegaCrit.Sts2.Core.Rooms.AbstractRoom.get_IsPreFinished
+    IL_0111: brtrue.s IL_011B
+    IL_0113: ldloc.1
+    IL_0114: ldloc.s 4
+    IL_0116: call MegaCrit.Sts2.Core.Rooms.EventRoom.OnEventStateChanged
+    IL_011B: ldloc.3
+    IL_011C: callvirt System.Collections.IEnumerator.MoveNext
+    IL_0121: brtrue.s IL_00E7
+    IL_0123: leave.s IL_0133
+    IL_0125: ldloc.0
+    IL_0126: ldc.i4.0
+    IL_0127: bge.s IL_0132
+    IL_0129: ldloc.3
+    IL_012A: brfalse.s IL_0132
+    IL_012C: ldloc.3
+    IL_012D: callvirt System.IDisposable.Dispose
+    IL_0132: endfinally
+    IL_0133: ldarg.0
+    IL_0134: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0139: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_013E: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.GetLocalEvent
+    IL_0143: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<localEvent>5__3
+    IL_0148: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_014D: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_0152: ldarg.0
+    IL_0153: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<localEvent>5__3
+    IL_0158: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.GenerateInternalCombatStateIfNecessary
+    IL_015D: ldarg.0
+    IL_015E: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<preloadsAfterCombatState>5__2
+    IL_0163: brfalse.s IL_01D7
+    IL_0165: ldarg.0
+    IL_0166: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<localEvent>5__3
+    IL_016B: ldarg.0
+    IL_016C: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.runState
+    IL_0171: dup
+    IL_0172: brtrue.s IL_017A
+    IL_0174: pop
+    IL_0175: call MegaCrit.Sts2.Core.Runs.NullRunState.get_Instance
+    IL_017A: call MegaCrit.Sts2.Core.Assets.PreloadManager.LoadRoomEventAssets
+    IL_017F: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0184: stloc.s 5
+    IL_0186: ldloca.s 5
+    IL_0188: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_018D: brtrue.s IL_01D0
+    IL_018F: ldarg.0
+    IL_0190: ldc.i4.1
+    IL_0191: dup
+    IL_0192: stloc.0
+    IL_0193: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_0198: ldarg.0
+    IL_0199: ldloc.s 5
+    IL_019B: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_01A0: ldarg.0
+    IL_01A1: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_01A6: ldloca.s 5
+    IL_01A8: ldarg.0
+    IL_01A9: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18>
+    IL_01AE: leave IL_0312
+    IL_01B3: ldarg.0
+    IL_01B4: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_01B9: stloc.s 5
+    IL_01BB: ldarg.0
+    IL_01BC: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_01C1: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_01C7: ldarg.0
+    IL_01C8: ldc.i4.m1
+    IL_01C9: dup
+    IL_01CA: stloc.0
+    IL_01CB: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_01D0: ldloca.s 5
+    IL_01D2: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_01D7: ldarg.0
+    IL_01D8: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.isRestoringRoomStackBase
+    IL_01DD: brtrue.s IL_020A
+    IL_01DF: ldarg.0
+    IL_01E0: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<localEvent>5__3
+    IL_01E5: ldarg.0
+    IL_01E6: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.runState
+    IL_01EB: ldloc.1
+    IL_01EC: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom._isPreFinished
+    IL_01F1: call MegaCrit.Sts2.Core.Nodes.Rooms.NEventRoom.Create
+    IL_01F6: stloc.s 6
+    IL_01F8: call MegaCrit.Sts2.Core.Nodes.NRun.get_Instance
+    IL_01FD: dup
+    IL_01FE: brtrue.s IL_0203
+    IL_0200: pop
+    IL_0201: br.s IL_020A
+    IL_0203: ldloc.s 6
+    IL_0205: call MegaCrit.Sts2.Core.Nodes.NRun.SetCurrentRoom
+    IL_020A: ldarg.0
+    IL_020B: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.runState
+    IL_0210: brfalse.s IL_0276
+    IL_0212: ldarg.0
+    IL_0213: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.runState
+    IL_0218: ldloc.1
+    IL_0219: call MegaCrit.Sts2.Core.Hooks.Hook.AfterRoomEntered
+    IL_021E: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0223: stloc.s 7
+    IL_0225: ldloca.s 7
+    IL_0227: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_022C: brtrue.s IL_026F
+    IL_022E: ldarg.0
+    IL_022F: ldc.i4.2
+    IL_0230: dup
+    IL_0231: stloc.0
+    IL_0232: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_0237: ldarg.0
+    IL_0238: ldloc.s 7
+    IL_023A: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_023F: ldarg.0
+    IL_0240: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_0245: ldloca.s 7
+    IL_0247: ldarg.0
+    IL_0248: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18>
+    IL_024D: leave IL_0312
+    IL_0252: ldarg.0
+    IL_0253: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_0258: stloc.s 7
+    IL_025A: ldarg.0
+    IL_025B: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_0260: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0266: ldarg.0
+    IL_0267: ldc.i4.m1
+    IL_0268: dup
+    IL_0269: stloc.0
+    IL_026A: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_026F: ldloca.s 7
+    IL_0271: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0276: ldarg.0
+    IL_0277: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<localEvent>5__3
+    IL_027C: callvirt MegaCrit.Sts2.Core.Models.EventModel.AfterEventStarted
+    IL_0281: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0286: stloc.s 8
+    IL_0288: ldloca.s 8
+    IL_028A: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_028F: brtrue.s IL_02CF
+    IL_0291: ldarg.0
+    IL_0292: ldc.i4.3
+    IL_0293: dup
+    IL_0294: stloc.0
+    IL_0295: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_029A: ldarg.0
+    IL_029B: ldloc.s 8
+    IL_029D: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_02A2: ldarg.0
+    IL_02A3: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_02A8: ldloca.s 8
+    IL_02AA: ldarg.0
+    IL_02AB: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18>
+    IL_02B0: leave.s IL_0312
+    IL_02B2: ldarg.0
+    IL_02B3: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_02B8: stloc.s 8
+    IL_02BA: ldarg.0
+    IL_02BB: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>u__1
+    IL_02C0: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_02C6: ldarg.0
+    IL_02C7: ldc.i4.m1
+    IL_02C8: dup
+    IL_02C9: stloc.0
+    IL_02CA: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_02CF: ldloca.s 8
+    IL_02D1: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_02D6: leave.s IL_02F8
+    IL_02D8: stloc.s 9
+    IL_02DA: ldarg.0
+    IL_02DB: ldc.i4.s -2
+    IL_02DD: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_02E2: ldarg.0
+    IL_02E3: ldnull
+    IL_02E4: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<localEvent>5__3
+    IL_02E9: ldarg.0
+    IL_02EA: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_02EF: ldloc.s 9
+    IL_02F1: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_02F6: leave.s IL_0312
+    IL_02F8: ldarg.0
+    IL_02F9: ldc.i4.s -2
+    IL_02FB: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>1__state
+    IL_0300: ldarg.0
+    IL_0301: ldnull
+    IL_0302: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<localEvent>5__3
+    IL_0307: ldarg.0
+    IL_0308: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_030D: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_0312: ret
+  METHOD [0600990D] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<EnterInternal>d__18.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Rooms.EventRoom
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600990E] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Rooms.EventRoom, 2:MegaCrit.Sts2.Core.Models.EventModel, 3:System.Runtime.CompilerServices.TaskAwaiter, 4:System.Runtime.CompilerServices.DefaultInterpolatedStringHandler, 5:System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Models.EventModel>, 6:MegaCrit.Sts2.Core.Models.EventModel, 7:System.Exception
+    maxstack=3 codeSize=412
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_0052
+    IL_0011: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0016: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_001B: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.AwaitPendingOptionTasks
+    IL_0020: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0025: stloc.3
+    IL_0026: ldloca.s 3
+    IL_0028: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_002D: brtrue.s IL_006E
+    IL_002F: ldarg.0
+    IL_0030: ldc.i4.0
+    IL_0031: dup
+    IL_0032: stloc.0
+    IL_0033: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>1__state
+    IL_0038: ldarg.0
+    IL_0039: ldloc.3
+    IL_003A: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>u__1
+    IL_003F: ldarg.0
+    IL_0040: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>t__builder
+    IL_0045: ldloca.s 3
+    IL_0047: ldarg.0
+    IL_0048: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19>
+    IL_004D: leave IL_015B
+    IL_0052: ldarg.0
+    IL_0053: ldfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>u__1
+    IL_0058: stloc.3
+    IL_0059: ldarg.0
+    IL_005A: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>u__1
+    IL_005F: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_0065: ldarg.0
+    IL_0066: ldc.i4.m1
+    IL_0067: dup
+    IL_0068: stloc.0
+    IL_0069: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>1__state
+    IL_006E: ldloca.s 3
+    IL_0070: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_0075: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_007A: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_007F: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.GetLocalEvent
+    IL_0084: stloc.2
+    IL_0085: ldloc.2
+    IL_0086: callvirt MegaCrit.Sts2.Core.Models.EventModel.get_IsDeterministic
+    IL_008B: brfalse.s IL_00C8
+    IL_008D: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_0092: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_ChecksumTracker
+    IL_0097: ldc.i4.s 19
+    IL_0099: ldc.i4.1
+    IL_009A: newobj System.Runtime.CompilerServices.DefaultInterpolatedStringHandler..ctor
+    IL_009F: stloc.s 4
+    IL_00A1: ldloca.s 4
+    IL_00A3: ldstr "Exiting event room "
+    IL_00A8: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendLiteral
+    IL_00AD: ldloca.s 4
+    IL_00AF: ldloc.2
+    IL_00B0: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_00B5: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted<MegaCrit.Sts2.Core.Models.ModelId>
+    IL_00BA: ldloca.s 4
+    IL_00BC: call System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.ToStringAndClear
+    IL_00C1: ldnull
+    IL_00C2: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.ChecksumTracker.GenerateChecksum
+    IL_00C7: pop
+    IL_00C8: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_00CD: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_00D2: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.BeforeExitingRoom
+    IL_00D7: call MegaCrit.Sts2.Core.Runs.RunManager.get_Instance
+    IL_00DC: callvirt MegaCrit.Sts2.Core.Runs.RunManager.get_EventSynchronizer
+    IL_00E1: callvirt MegaCrit.Sts2.Core.Multiplayer.Game.EventSynchronizer.get_Events
+    IL_00E6: callvirt System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.EventModel>.GetEnumerator
+    IL_00EB: stloc.s 5
+    IL_00ED: br.s IL_0112
+    IL_00EF: ldloc.s 5
+    IL_00F1: callvirt System.Collections.Generic.IEnumerator`1<MegaCrit.Sts2.Core.Models.EventModel>.get_Current
+    IL_00F6: stloc.s 6
+    IL_00F8: ldloc.s 6
+    IL_00FA: ldloc.1
+    IL_00FB: ldftn MegaCrit.Sts2.Core.Rooms.EventRoom.OnEventStateChanged
+    IL_0101: newobj System.Action`1<MegaCrit.Sts2.Core.Models.EventModel>..ctor
+    IL_0106: callvirt MegaCrit.Sts2.Core.Models.EventModel.remove_StateChanged
+    IL_010B: ldloc.s 6
+    IL_010D: callvirt MegaCrit.Sts2.Core.Models.EventModel.EnsureCleanup
+    IL_0112: ldloc.s 5
+    IL_0114: callvirt System.Collections.IEnumerator.MoveNext
+    IL_0119: brtrue.s IL_00EF
+    IL_011B: leave.s IL_012D
+    IL_011D: ldloc.0
+    IL_011E: ldc.i4.0
+    IL_011F: bge.s IL_012C
+    IL_0121: ldloc.s 5
+    IL_0123: brfalse.s IL_012C
+    IL_0125: ldloc.s 5
+    IL_0127: callvirt System.IDisposable.Dispose
+    IL_012C: endfinally
+    IL_012D: leave.s IL_0148
+    IL_012F: stloc.s 7
+    IL_0131: ldarg.0
+    IL_0132: ldc.i4.s -2
+    IL_0134: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>1__state
+    IL_0139: ldarg.0
+    IL_013A: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>t__builder
+    IL_013F: ldloc.s 7
+    IL_0141: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0146: leave.s IL_015B
+    IL_0148: ldarg.0
+    IL_0149: ldc.i4.s -2
+    IL_014B: stfld MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>1__state
+    IL_0150: ldarg.0
+    IL_0151: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>t__builder
+    IL_0156: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_015B: ret
+  METHOD [0600990F] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Rooms.EventRoom/<Exit>d__19.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

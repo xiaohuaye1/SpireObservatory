@@ -1,0 +1,21 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Cards.StrikeSilent : MegaCrit.Sts2.Core.Models.CardModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  PROP CanonicalTags : System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Entities.Cards.CardTag>
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  METHOD [060045B7] Void .ctor()
+  METHOD [060045B8] virtual System.Collections.Generic.HashSet`1<MegaCrit.Sts2.Core.Entities.Cards.CardTag> get_CanonicalTags()
+  METHOD [060045B9] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+  METHOD [060045BA] virtual System.Threading.Tasks.Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext, MegaCrit.Sts2.Core.Entities.Cards.CardPlay)
+  METHOD [060045BB] virtual Void OnUpgrade()
+
+==== TYPE MegaCrit.Sts2.Core.Models.Cards.StrikeSilent/<OnPlay>d__5 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD cardPlay : MegaCrit.Sts2.Core.Entities.Cards.CardPlay
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Cards.StrikeSilent
+  FIELD choiceContext : MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Commands.Builders.AttackCommand>
+  METHOD [0600ACEE] virtual Void MoveNext()
+  METHOD [0600ACEF] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)

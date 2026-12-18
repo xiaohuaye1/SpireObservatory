@@ -1,0 +1,205 @@
+{
+ "modifiers": [
+  {
+   "id": "MODIFIER.ALL_STAR",
+   "class_name": "AllStar",
+   "entry": "ALL_STAR",
+   "title": "全明星",
+   "description": "开始时拥有[blue]5[/blue]张[gold]无色[/gold]牌。",
+   "overrides": [
+    "GenerateNeowOption"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.BIG_GAME_HUNTER",
+   "class_name": "BigGameHunter",
+   "entry": "BIG_GAME_HUNTER",
+   "title": "精英猎手",
+   "description": "高塔中现在满是精英，并且它们会掉落[gold]稀有[/gold]牌奖励。",
+   "overrides": [
+    "ModifyCardRewardCreationOptions",
+    "ModifyGeneratedMap"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.CHARACTER_CARDS",
+   "class_name": "CharacterCards",
+   "entry": "CHARACTER_CARDS",
+   "title": "",
+   "description": "",
+   "overrides": [
+    "IsEquivalent",
+    "ModifyCardRewardCreationOptions",
+    "ModifyMerchantCardPool"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.CURSED_RUN",
+   "class_name": "CursedRun",
+   "entry": "CURSED_RUN",
+   "title": "诅咒局",
+   "description": "在每一阶段开始时，将一张随机[red]诅咒[/red]牌加入你的牌组。",
+   "overrides": [
+    "AfterActEntered"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.DEADLY_EVENTS",
+   "class_name": "DeadlyEvents",
+   "entry": "DEADLY_EVENTS",
+   "title": "致命事件",
+   "description": "？房间现在可能会出现精英，但出现宝箱房的几率也会上升。",
+   "overrides": [
+    "AfterRunCreated",
+    "AfterRunLoaded",
+    "ModifyOddsIncreaseForUnrolledRoomType"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.DEPRECATED_MODIFIER",
+   "class_name": "DeprecatedModifier",
+   "entry": "DEPRECATED_MODIFIER",
+   "title": "",
+   "description": "",
+   "overrides": [],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.DRAFT",
+   "class_name": "Draft",
+   "entry": "DRAFT",
+   "title": "选牌",
+   "description": "进行[blue]10[/blue]次卡牌奖励的选择来替换你的初始牌组。",
+   "overrides": [
+    "GenerateNeowOption"
+   ],
+   "property_overrides": [
+    "ClearsPlayerDeck"
+   ]
+  },
+  {
+   "id": "MODIFIER.FLIGHT",
+   "class_name": "Flight",
+   "entry": "FLIGHT",
+   "title": "飞行",
+   "description": "在选择每一层房间时可以无视路线。",
+   "overrides": [
+    "ShouldAllowFreeTravel"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.HOARDER",
+   "class_name": "Hoarder",
+   "entry": "HOARDER",
+   "title": "囤积癖",
+   "description": "每当你往牌组中添加牌时，都额外添加[blue]2[/blue]张相同牌。你不能在商人处移除卡牌。",
+   "overrides": [
+    "AfterCardChangedPiles",
+    "ShouldAllowMerchantCardRemoval"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.INSANITY",
+   "class_name": "Insanity",
+   "entry": "INSANITY",
+   "title": "精神错乱",
+   "description": "初始牌组将会是[blue]30[/blue]张随机卡牌。",
+   "overrides": [
+    "GenerateNeowOption"
+   ],
+   "property_overrides": [
+    "ClearsPlayerDeck"
+   ]
+  },
+  {
+   "id": "MODIFIER.MIDAS",
+   "class_name": "Midas",
+   "entry": "MIDAS",
+   "title": "点金手",
+   "description": "敌人掉落的金币增加[blue]200%[/blue]，但你不能在[gold]休息处[/gold]锻造升级卡牌。",
+   "overrides": [
+    "TryModifyRestSiteOptions",
+    "TryModifyRewardsLate"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.MURDEROUS",
+   "class_name": "Murderous",
+   "entry": "MURDEROUS",
+   "title": "嗜杀成性",
+   "description": "你在每场战斗开始时获得[blue]3[/blue]点[gold]力量[/gold]，所有敌人在战斗开始时获得[blue]3[/blue]点[gold]力量[/gold]。",
+   "overrides": [
+    "AfterCreatureAddedToCombat",
+    "AfterRoomEntered"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.NIGHT_TERRORS",
+   "class_name": "NightTerrors",
+   "entry": "NIGHT_TERRORS",
+   "title": "暗夜惊魂",
+   "description": "在[gold]休息处[/gold]休息会恢复全部生命，但会失去[red]5[/red]点最大生命值。",
+   "overrides": [
+    "AfterRestSiteHeal",
+    "ModifyExtraRestSiteHealText",
+    "ModifyRestSiteHealAmount"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.SEALED_DECK",
+   "class_name": "SealedDeck",
+   "entry": "SEALED_DECK",
+   "title": "现开套牌",
+   "description": "从[blue]30[/blue]张随机牌中选择[blue]10[/blue]张来构筑你的初始牌组。",
+   "overrides": [
+    "GenerateNeowOption"
+   ],
+   "property_overrides": [
+    "ClearsPlayerDeck"
+   ]
+  },
+  {
+   "id": "MODIFIER.SPECIALIZED",
+   "class_name": "Specialized",
+   "entry": "SPECIALIZED",
+   "title": "专精",
+   "description": "游戏开始时获得[blue]5[/blue]张相同的牌。",
+   "overrides": [
+    "GenerateNeowOption"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.TERMINAL",
+   "class_name": "Terminal",
+   "entry": "TERMINAL",
+   "title": "身患绝症",
+   "description": "你每进入一个新房间都会失去[red]1[/red]点最大生命值。你在每场战斗开始时获得[blue]5[/blue]层[gold]覆甲[/gold]。",
+   "overrides": [
+    "AfterRoomEntered"
+   ],
+   "property_overrides": []
+  },
+  {
+   "id": "MODIFIER.VINTAGE",
+   "class_name": "Vintage",
+   "entry": "VINTAGE",
+   "title": "上等好货",
+   "description": "普通敌人不再掉落卡牌，而是掉落随机遗物。",
+   "overrides": [
+    "TryModifyRewardsLate"
+   ],
+   "property_overrides": []
+  }
+ ]
+}

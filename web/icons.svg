@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="logo" viewBox="0 0 44 44">
+ <g fill="currentColor" stroke="none">
+ <path d="M22 1 27 19 22 15 17 19ZM22 17l10 20-10-6-10 6zm0 3-1 8 5 3z" fill-rule="evenodd"/>
+ <path d="m13 17 2 6-9 12 4-13zm18 0-2 6 9 12-4-13zM22 35l3 3-3 5-3-5z"/>
+ </g><g stroke-width="1.4"><path d="M5 29A18 18 0 0 1 17 6M27 6a18 18 0 0 1 12 23M10 36l6 3m12 0 6-3"/><path d="m6 4 1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="currentColor" stroke="none"/></g>
+</symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zm6-2v15m6-12v15"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8a3 3 0 0 0 0-6H7a3 3 0 1 1 0-6h8"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v4q0 2 2 2h12q2 0 2-2v-4M12 16V3m-5 5 5-5 5 5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 1 1 5 2.5q-2 1-2 2.6M12 17h.01"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zm9 0v6h5M8 13h7m-7 4h5"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 21 3 12C-3 5 7-2 12 6 17-2 27 5 21 12Z"/></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><ellipse cx="11" cy="12" rx="8" ry="9" transform="rotate(28 11 12)"/><path d="M16 4q9 5 3 14-3 5-10 3"/><path fill="currentColor" d="m12.5 8 1 4-4 4-1-4z"/></symbol>
+<symbol id="cards" viewBox="0 0 24 24"><rect x="8" y="5" width="12" height="16" rx="2" transform="rotate(10 14 13)"/><path d="m5 18-2-13 9-2M14 10v6m-2-3h4"/></symbol>
+<symbol id="relic" viewBox="0 0 24 24"><path d="M3 13q4-1 4-8l5-3 5 3q0 7 4 8l-3 6-6 3-6-3zm9-6 3 6-3 5-3-5z"/></symbol>
+<symbol id="potion" viewBox="0 0 24 24"><path d="M9 3h6v3h-1v3a6.4 6.4 0 1 1-4 0V6H9zm1 3h4m-8 8q3-2 6 0t6 0"/></symbol>
+<symbol id="seed" viewBox="0 0 24 24"><path d="M5 19C1 10 8 4 21 3c-1 13-7 19-16 16ZM3 21 15 9"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22C9 18 4 14 4 9a8 8 0 1 1 16 0c0 5-5 9-8 13Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 0Q13 11 23 12 13 13 12 24 11 13 1 12 11 11 12 0"/></symbol>
+<symbol id="monster" viewBox="0 0 24 24"><path d="M6 8Q1 8 2 3q3 3 6 2a10 10 0 0 1 8 0q3 1 6-2 1 5-4 5 5 7-1 9l-1 4H8l-1-4Q1 15 6 8Z"/><path fill="currentColor" stroke="none" d="m6.5 10 4.4 2.3q-2 5-4.4-2.3M17.5 10l-4.4 2.3q2 5 4.4-2.3"/><path d="M10.5 21v-2m3 2v-2"/></symbol>
+<symbol id="elite" viewBox="0 0 24 24"><path d="M6 10Q1 9 2 2l7 5 3-4 3 4 7-5q1 7-4 8l2 6-4-1-1 5-3 2-3-2-1-5-4 1z"/><path d="m8 11 3 2m5-2-3 2m-1 3v2"/></symbol>
+<symbol id="boss" viewBox="0 0 24 24"><path d="M4 15 2 5l6 4 4-7 4 7 6-4-2 10zM5 19h14"/><path d="m12 9 1.5 2-1.5 2-1.5-2z" fill="currentColor"/></symbol>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M3 9 5 4h14l2 5q0 5-5 2-4 3-8 0-5 3-5-2ZM5 14v6h14v-6M9 20v-5h4v5M9 5 8 9m7-4 1 4"/></symbol>
+<symbol id="event" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 8 3.5Q12 13 12 15" stroke-width="2.8"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></symbol>
+<symbol id="treasure" viewBox="0 0 24 24"><path d="M3 10V8q0-4 4-4h10q4 0 4 4v11H3zM3 10h7m4 0h7M7 4v6m10-6v6M10 9h4v5h-4z"/></symbol>
+<symbol id="rest_site" viewBox="0 0 24 24"><path d="M10 16Q3 14 6 7q2 3 4 2-1-5 3-8-1 4 3 7 2 2 2-1 3 8-4 9 2-3-2-5-3 2-2 5ZM5 21l14-4M5 17l14 4"/></symbol>
+<symbol id="Attack" viewBox="0 0 24 24"><path d="m6 14 11-11 4-1-1 5L10 18zm-2-2 8 8m-5-3-4 4"/></symbol>
+<symbol id="Skill" viewBox="0 0 24 24"><path d="m12 2 8 4-1 9-7 7-7-7-1-9zm0 5v9M8 10l4 2 4-2"/></symbol>
+<symbol id="Power" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12l5-5m-5 5-5-5M4 16v4h16v-4"/></symbol>
+</svg>

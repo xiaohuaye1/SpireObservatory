@@ -1,0 +1,13 @@
+﻿  METHOD [06000C6A] Boolean HasAscension(MegaCrit.Sts2.Core.Entities.Ascension.AscensionLevel)
+    locals: 
+    maxstack=8 codeSize=24
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Runs.RunManager.get_IsInProgress
+    IL_0006: brtrue.s IL_000A
+    IL_0008: ldc.i4.0
+    IL_0009: ret
+    IL_000A: ldarg.0
+    IL_000B: call MegaCrit.Sts2.Core.Runs.RunManager.get_AscensionManager
+    IL_0010: ldarg.1
+    IL_0011: callvirt MegaCrit.Sts2.Core.Entities.Ascension.AscensionManager.HasLevel
+    IL_0016: ret

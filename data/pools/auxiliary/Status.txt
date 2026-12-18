@@ -1,0 +1,12 @@
+Beckon
+Burn
+Dazed
+Debris
+FranticEscape
+Infection
+Wither
+Slimed
+Soot
+Toxic
+Void
+Wound

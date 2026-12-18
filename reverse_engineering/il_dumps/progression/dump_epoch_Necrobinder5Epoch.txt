@@ -1,0 +1,88 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Timeline.Epochs.Necrobinder5Epoch : MegaCrit.Sts2.Core.Timeline.EpochModel ====
+attrs: Public, BeforeFieldInit
+  PROP Id : String
+  PROP Era : MegaCrit.Sts2.Core.Timeline.EpochEra
+  PROP EraPosition : Int32
+  PROP StoryId : String
+  PROP Cards : System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>
+  PROP UnlockText : String
+  METHOD [060002FF] virtual String get_Id()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: ldstr "NECROBINDER5_EPOCH"
+    IL_0005: ret
+  METHOD [06000300] virtual MegaCrit.Sts2.Core.Timeline.EpochEra get_Era()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: ldc.i4 2736
+    IL_0005: ret
+  METHOD [06000301] virtual Int32 get_EraPosition()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [06000302] virtual String get_StoryId()
+    locals: 
+    maxstack=8 codeSize=7
+    IL_0000: ldstr "Necrobinder"
+    IL_0005: ret
+  METHOD [06000303] static System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel> get_Cards()
+    locals: 0:Int32, 1:System.Span`1<MegaCrit.Sts2.Core.Models.CardModel>, 2:Int32
+    maxstack=3 codeSize=87
+    IL_0000: ldc.i4.3
+    IL_0001: stloc.0
+    IL_0002: ldloc.0
+    IL_0003: newobj System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>..ctor
+    IL_0008: dup
+    IL_0009: ldloc.0
+    IL_000A: call System.Runtime.InteropServices.CollectionsMarshal.SetCount<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_000F: dup
+    IL_0010: call System.Runtime.InteropServices.CollectionsMarshal.AsSpan<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0015: stloc.1
+    IL_0016: ldc.i4.0
+    IL_0017: stloc.2
+    IL_0018: ldloca.s 1
+    IL_001A: ldloc.2
+    IL_001B: call System.Span`1<MegaCrit.Sts2.Core.Models.CardModel>.get_Item
+    IL_0020: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Afterlife>
+    IL_0025: stind.ref
+    IL_0026: ldloc.2
+    IL_0027: ldc.i4.1
+    IL_0028: add
+    IL_0029: stloc.2
+    IL_002A: ldloca.s 1
+    IL_002C: ldloc.2
+    IL_002D: call System.Span`1<MegaCrit.Sts2.Core.Models.CardModel>.get_Item
+    IL_0032: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Sacrifice>
+    IL_0037: stind.ref
+    IL_0038: ldloc.2
+    IL_0039: ldc.i4.1
+    IL_003A: add
+    IL_003B: stloc.2
+    IL_003C: ldloca.s 1
+    IL_003E: ldloc.2
+    IL_003F: call System.Span`1<MegaCrit.Sts2.Core.Models.CardModel>.get_Item
+    IL_0044: call MegaCrit.Sts2.Core.Models.ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.Calcify>
+    IL_0049: stind.ref
+    IL_004A: ret
+  METHOD [06000304] virtual String get_UnlockText()
+    locals: 
+    maxstack=8 codeSize=13
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Timeline.Epochs.Necrobinder5Epoch.get_Cards
+    IL_0006: call MegaCrit.Sts2.Core.Timeline.EpochModel.CreateCardUnlockText
+    IL_000B: ret
+  METHOD [06000305] virtual Void QueueUnlocks()
+    locals: 
+    maxstack=8 codeSize=17
+    IL_0000: call MegaCrit.Sts2.Core.Nodes.Screens.Timeline.NTimelineScreen.get_Instance
+    IL_0005: call MegaCrit.Sts2.Core.Timeline.Epochs.Necrobinder5Epoch.get_Cards
+    IL_000A: callvirt MegaCrit.Sts2.Core.Nodes.Screens.Timeline.NTimelineScreen.QueueCardUnlock
+    IL_000F: ret
+  METHOD [06000306] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Timeline.EpochModel..ctor
+    IL_0006: ret

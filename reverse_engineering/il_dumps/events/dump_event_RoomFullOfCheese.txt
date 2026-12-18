@@ -1,0 +1,372 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese : MegaCrit.Sts2.Core.Models.EventModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  PROP CanonicalVars : System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>
+  METHOD [06003628] virtual Boolean IsAllowed(MegaCrit.Sts2.Core.Runs.IRunState)
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_CurrentActIndex
+    IL_0006: ldc.i4.2
+    IL_0007: clt
+    IL_0009: ret
+  METHOD [06003629] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar> get_CanonicalVars()
+    locals: 
+    maxstack=8 codeSize=20
+    IL_0000: ldc.i4.s 14
+    IL_0002: newobj System.Decimal..ctor
+    IL_0007: ldc.i4.6
+    IL_0008: newobj MegaCrit.Sts2.Core.Localization.DynamicVars.DamageVar..ctor
+    IL_000D: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar>..ctor
+    IL_0012: ret
+  METHOD [0600362A] virtual System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Events.EventOption> GenerateInitialOptions()
+    locals: 
+    maxstack=7 codeSize=107
+    IL_0000: ldc.i4.2
+    IL_0001: newarr MegaCrit.Sts2.Core.Events.EventOption
+    IL_0006: dup
+    IL_0007: ldc.i4.0
+    IL_0008: ldarg.0
+    IL_0009: ldarg.0
+    IL_000A: ldftn MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese.Gorge
+    IL_0010: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_0015: ldstr "ROOM_FULL_OF_CHEESE.pages.INITIAL.options.GORGE"
+    IL_001A: call System.Array.Empty<MegaCrit.Sts2.Core.HoverTips.IHoverTip>
+    IL_001F: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0024: stelem.ref
+    IL_0025: dup
+    IL_0026: ldc.i4.1
+    IL_0027: ldarg.0
+    IL_0028: ldarg.0
+    IL_0029: ldftn MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese.Search
+    IL_002F: newobj System.Func`1<System.Threading.Tasks.Task>..ctor
+    IL_0034: ldstr "ROOM_FULL_OF_CHEESE.pages.INITIAL.options.SEARCH"
+    IL_0039: call MegaCrit.Sts2.Core.HoverTips.HoverTipFactory.FromRelic<MegaCrit.Sts2.Core.Models.Relics.ChosenCheese>
+    IL_003E: newobj MegaCrit.Sts2.Core.Events.EventOption..ctor
+    IL_0043: ldarg.0
+    IL_0044: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_0049: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Damage
+    IL_004E: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar.get_BaseValue
+    IL_0053: call MegaCrit.Sts2.Core.Events.EventOption.ThatDoesDamage
+    IL_0058: stelem.ref
+    IL_0059: newobj <>z__ReadOnlyArray`1<MegaCrit.Sts2.Core.Events.EventOption>..ctor
+    IL_005E: ret
+  METHOD [0600362B] System.Threading.Tasks.Task Gorge()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600362C] System.Threading.Tasks.Task Search()
+    locals: 0:MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5
+    maxstack=2 codeSize=67
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldc.i4.m1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>1__state
+    IL_001C: ldloca.s 0
+    IL_001E: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>t__builder
+    IL_0023: ldloca.s 0
+    IL_0025: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5>
+    IL_002A: ldloca.s 0
+    IL_002C: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>t__builder
+    IL_0031: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0036: ret
+  METHOD [0600362D] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.EventModel..ctor
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<>c : System.Object ====
+attrs: NestedPrivate, Sealed, Serializable, BeforeFieldInit
+  FIELD <>9 : MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<>c
+  FIELD <>9__4_0 : System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>
+  METHOD [0600A661] static Void .cctor()
+    locals: 
+    maxstack=8 codeSize=12
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<>c..ctor
+    IL_0005: stsfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<>c.<>9
+    IL_000A: ret
+  METHOD [0600A662] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call System.Object..ctor
+    IL_0006: ret
+  METHOD [0600A663] Boolean <Gorge>b__4_0(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=11
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Rarity
+    IL_0006: ldc.i4.2
+    IL_0007: ceq
+    IL_0009: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter
+  METHOD [0600A664] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese, 2:MegaCrit.Sts2.Core.Entities.Players.Player, 3:MegaCrit.Sts2.Core.Runs.CardCreationOptions, 4:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>, 5:MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs, 6:System.Runtime.CompilerServices.TaskAwaiter, 7:System.Exception
+    maxstack=3 codeSize=308
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse IL_00B3
+    IL_0014: ldloc.1
+    IL_0015: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_001A: stloc.2
+    IL_001B: ldloc.2
+    IL_001C: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Character
+    IL_0021: callvirt MegaCrit.Sts2.Core.Models.CharacterModel.get_CardPool
+    IL_0026: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Models.CardPoolModel>..ctor
+    IL_002B: ldsfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<>c.<>9__4_0
+    IL_0030: dup
+    IL_0031: brtrue.s IL_004A
+    IL_0033: pop
+    IL_0034: ldsfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<>c.<>9
+    IL_0039: ldftn MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<>c.<Gorge>b__4_0
+    IL_003F: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_0044: dup
+    IL_0045: stsfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<>c.<>9__4_0
+    IL_004A: call MegaCrit.Sts2.Core.Runs.CardCreationOptions.ForNonCombatWithUniformOdds
+    IL_004F: ldc.i4.1
+    IL_0050: callvirt MegaCrit.Sts2.Core.Runs.CardCreationOptions.WithFlags
+    IL_0055: stloc.3
+    IL_0056: ldloc.2
+    IL_0057: ldc.i4.8
+    IL_0058: ldloc.3
+    IL_0059: call MegaCrit.Sts2.Core.Factories.CardFactory.CreateForReward
+    IL_005E: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Entities.Cards.CardCreationResult>
+    IL_0063: stloc.s 4
+    IL_0065: ldloca.s 5
+    IL_0067: ldloc.1
+    IL_0068: ldstr "ROOM_FULL_OF_CHEESE.pages.GORGE.selectionScreenPrompt"
+    IL_006D: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_0072: ldc.i4.2
+    IL_0073: call MegaCrit.Sts2.Core.CardSelection.CardSelectorPrefs..ctor
+    IL_0078: ldloc.1
+    IL_0079: ldloc.s 4
+    IL_007B: ldloc.s 5
+    IL_007D: call MegaCrit.Sts2.Core.Models.EventModel.SelectCardsToAddToDeckFromGrid
+    IL_0082: callvirt System.Threading.Tasks.Task.GetAwaiter
+    IL_0087: stloc.s 6
+    IL_0089: ldloca.s 6
+    IL_008B: call System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted
+    IL_0090: brtrue.s IL_00D0
+    IL_0092: ldarg.0
+    IL_0093: ldc.i4.0
+    IL_0094: dup
+    IL_0095: stloc.0
+    IL_0096: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>1__state
+    IL_009B: ldarg.0
+    IL_009C: ldloc.s 6
+    IL_009E: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>u__1
+    IL_00A3: ldarg.0
+    IL_00A4: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>t__builder
+    IL_00A9: ldloca.s 6
+    IL_00AB: ldarg.0
+    IL_00AC: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter, MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4>
+    IL_00B1: leave.s IL_0116
+    IL_00B3: ldarg.0
+    IL_00B4: ldfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>u__1
+    IL_00B9: stloc.s 6
+    IL_00BB: ldarg.0
+    IL_00BC: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>u__1
+    IL_00C1: initobj System.Runtime.CompilerServices.TaskAwaiter
+    IL_00C7: ldarg.0
+    IL_00C8: ldc.i4.m1
+    IL_00C9: dup
+    IL_00CA: stloc.0
+    IL_00CB: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>1__state
+    IL_00D0: ldloca.s 6
+    IL_00D2: call System.Runtime.CompilerServices.TaskAwaiter.GetResult
+    IL_00D7: ldloc.1
+    IL_00D8: ldloc.1
+    IL_00D9: ldstr "ROOM_FULL_OF_CHEESE.pages.GORGE.description"
+    IL_00DE: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_00E3: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_00E8: leave.s IL_0103
+    IL_00EA: stloc.s 7
+    IL_00EC: ldarg.0
+    IL_00ED: ldc.i4.s -2
+    IL_00EF: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>1__state
+    IL_00F4: ldarg.0
+    IL_00F5: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>t__builder
+    IL_00FA: ldloc.s 7
+    IL_00FC: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0101: leave.s IL_0116
+    IL_0103: ldarg.0
+    IL_0104: ldc.i4.s -2
+    IL_0106: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>1__state
+    IL_010B: ldarg.0
+    IL_010C: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>t__builder
+    IL_0111: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_0116: ret
+  METHOD [0600A665] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Gorge>d__4.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>
+  FIELD <>u__2 : System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.ChosenCheese>
+  METHOD [0600A666] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese, 2:System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>, 3:System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.ChosenCheese>, 4:System.Exception
+    maxstack=6 codeSize=332
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse.s IL_006D
+    IL_0011: ldloc.0
+    IL_0012: ldc.i4.1
+    IL_0013: beq IL_00CB
+    IL_0018: newobj MegaCrit.Sts2.Core.GameActions.Multiplayer.ThrowingPlayerChoiceContext..ctor
+    IL_001D: ldloc.1
+    IL_001E: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0023: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Creature
+    IL_0028: ldloc.1
+    IL_0029: call MegaCrit.Sts2.Core.Models.EventModel.get_DynamicVars
+    IL_002E: callvirt MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVarSet.get_Damage
+    IL_0033: ldnull
+    IL_0034: ldnull
+    IL_0035: ldnull
+    IL_0036: call MegaCrit.Sts2.Core.Commands.CreatureCmd.Damage
+    IL_003B: callvirt System.Threading.Tasks.Task`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>.GetAwaiter
+    IL_0040: stloc.2
+    IL_0041: ldloca.s 2
+    IL_0043: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>.get_IsCompleted
+    IL_0048: brtrue.s IL_0089
+    IL_004A: ldarg.0
+    IL_004B: ldc.i4.0
+    IL_004C: dup
+    IL_004D: stloc.0
+    IL_004E: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>1__state
+    IL_0053: ldarg.0
+    IL_0054: ldloc.2
+    IL_0055: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>u__1
+    IL_005A: ldarg.0
+    IL_005B: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>t__builder
+    IL_0060: ldloca.s 2
+    IL_0062: ldarg.0
+    IL_0063: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>, MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5>
+    IL_0068: leave IL_012E
+    IL_006D: ldarg.0
+    IL_006E: ldfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>u__1
+    IL_0073: stloc.2
+    IL_0074: ldarg.0
+    IL_0075: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>u__1
+    IL_007A: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>
+    IL_0080: ldarg.0
+    IL_0081: ldc.i4.m1
+    IL_0082: dup
+    IL_0083: stloc.0
+    IL_0084: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>1__state
+    IL_0089: ldloca.s 2
+    IL_008B: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>.GetResult
+    IL_0090: pop
+    IL_0091: ldloc.1
+    IL_0092: call MegaCrit.Sts2.Core.Models.EventModel.get_Owner
+    IL_0097: call MegaCrit.Sts2.Core.Commands.RelicCmd.Obtain<MegaCrit.Sts2.Core.Models.Relics.ChosenCheese>
+    IL_009C: callvirt System.Threading.Tasks.Task`1<MegaCrit.Sts2.Core.Models.Relics.ChosenCheese>.GetAwaiter
+    IL_00A1: stloc.3
+    IL_00A2: ldloca.s 3
+    IL_00A4: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.ChosenCheese>.get_IsCompleted
+    IL_00A9: brtrue.s IL_00E7
+    IL_00AB: ldarg.0
+    IL_00AC: ldc.i4.1
+    IL_00AD: dup
+    IL_00AE: stloc.0
+    IL_00AF: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>1__state
+    IL_00B4: ldarg.0
+    IL_00B5: ldloc.3
+    IL_00B6: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>u__2
+    IL_00BB: ldarg.0
+    IL_00BC: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>t__builder
+    IL_00C1: ldloca.s 3
+    IL_00C3: ldarg.0
+    IL_00C4: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.ChosenCheese>, MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5>
+    IL_00C9: leave.s IL_012E
+    IL_00CB: ldarg.0
+    IL_00CC: ldfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>u__2
+    IL_00D1: stloc.3
+    IL_00D2: ldarg.0
+    IL_00D3: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>u__2
+    IL_00D8: initobj System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.ChosenCheese>
+    IL_00DE: ldarg.0
+    IL_00DF: ldc.i4.m1
+    IL_00E0: dup
+    IL_00E1: stloc.0
+    IL_00E2: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>1__state
+    IL_00E7: ldloca.s 3
+    IL_00E9: call System.Runtime.CompilerServices.TaskAwaiter`1<MegaCrit.Sts2.Core.Models.Relics.ChosenCheese>.GetResult
+    IL_00EE: pop
+    IL_00EF: ldloc.1
+    IL_00F0: ldloc.1
+    IL_00F1: ldstr "ROOM_FULL_OF_CHEESE.pages.SEARCH.description"
+    IL_00F6: call MegaCrit.Sts2.Core.Models.EventModel.L10NLookup
+    IL_00FB: call MegaCrit.Sts2.Core.Models.EventModel.SetEventFinished
+    IL_0100: leave.s IL_011B
+    IL_0102: stloc.s 4
+    IL_0104: ldarg.0
+    IL_0105: ldc.i4.s -2
+    IL_0107: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>1__state
+    IL_010C: ldarg.0
+    IL_010D: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>t__builder
+    IL_0112: ldloc.s 4
+    IL_0114: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0119: leave.s IL_012E
+    IL_011B: ldarg.0
+    IL_011C: ldc.i4.s -2
+    IL_011E: stfld MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>1__state
+    IL_0123: ldarg.0
+    IL_0124: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>t__builder
+    IL_0129: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_012E: ret
+  METHOD [0600A667] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Events.RoomFullOfCheese/<Search>d__5.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

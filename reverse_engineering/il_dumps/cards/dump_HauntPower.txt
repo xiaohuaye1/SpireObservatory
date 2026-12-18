@@ -1,0 +1,169 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Models.Powers.HauntPower : MegaCrit.Sts2.Core.Models.PowerModel ====
+attrs: Public, Sealed, BeforeFieldInit
+  PROP Type : MegaCrit.Sts2.Core.Entities.Powers.PowerType
+  PROP StackType : MegaCrit.Sts2.Core.Entities.Powers.PowerStackType
+  METHOD [0600262C] virtual MegaCrit.Sts2.Core.Entities.Powers.PowerType get_Type()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [0600262D] virtual MegaCrit.Sts2.Core.Entities.Powers.PowerStackType get_StackType()
+    locals: 
+    maxstack=8 codeSize=3
+    IL_0000: ldc.i4.1
+    IL_0001: ret
+  METHOD [0600262E] virtual System.Threading.Tasks.Task AfterCardPlayed(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext, MegaCrit.Sts2.Core.Entities.Cards.CardPlay)
+    locals: 0:MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4
+    maxstack=2 codeSize=83
+    IL_0000: ldloca.s 0
+    IL_0002: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Create
+    IL_0007: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>t__builder
+    IL_000C: ldloca.s 0
+    IL_000E: ldarg.0
+    IL_000F: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>4__this
+    IL_0014: ldloca.s 0
+    IL_0016: ldarg.1
+    IL_0017: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.choiceContext
+    IL_001C: ldloca.s 0
+    IL_001E: ldarg.2
+    IL_001F: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.cardPlay
+    IL_0024: ldloca.s 0
+    IL_0026: ldc.i4.m1
+    IL_0027: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>1__state
+    IL_002C: ldloca.s 0
+    IL_002E: ldflda MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>t__builder
+    IL_0033: ldloca.s 0
+    IL_0035: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start<MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4>
+    IL_003A: ldloca.s 0
+    IL_003C: ldflda MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>t__builder
+    IL_0041: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.get_Task
+    IL_0046: ret
+  METHOD [0600262F] Void .ctor()
+    locals: 
+    maxstack=8 codeSize=8
+    IL_0000: ldarg.0
+    IL_0001: call MegaCrit.Sts2.Core.Models.PowerModel..ctor
+    IL_0006: ret
+
+==== TYPE MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4 : System.ValueType ====
+attrs: NestedPrivate, Sealed, BeforeFieldInit
+  FIELD <>1__state : Int32
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+  FIELD cardPlay : MegaCrit.Sts2.Core.Entities.Cards.CardPlay
+  FIELD <>4__this : MegaCrit.Sts2.Core.Models.Powers.HauntPower
+  FIELD choiceContext : MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext
+  FIELD <>u__1 : System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>
+  METHOD [06009F28] virtual Void MoveNext()
+    locals: 0:Int32, 1:MegaCrit.Sts2.Core.Models.Powers.HauntPower, 2:System.Collections.Generic.IReadOnlyList`1<MegaCrit.Sts2.Core.Entities.Creatures.Creature>, 3:MegaCrit.Sts2.Core.Entities.Creatures.Creature, 4:System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>, 5:System.Exception
+    maxstack=7 codeSize=328
+    IL_0000: ldarg.0
+    IL_0001: ldfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>1__state
+    IL_0006: stloc.0
+    IL_0007: ldarg.0
+    IL_0008: ldfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>4__this
+    IL_000D: stloc.1
+    IL_000E: ldloc.0
+    IL_000F: brfalse IL_00D8
+    IL_0014: ldarg.0
+    IL_0015: ldfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.cardPlay
+    IL_001A: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPlay.get_Card
+    IL_001F: isinst MegaCrit.Sts2.Core.Models.Cards.Soul
+    IL_0024: brtrue.s IL_002B
+    IL_0026: leave IL_0118
+    IL_002B: ldarg.0
+    IL_002C: ldfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.cardPlay
+    IL_0031: callvirt MegaCrit.Sts2.Core.Entities.Cards.CardPlay.get_Card
+    IL_0036: callvirt MegaCrit.Sts2.Core.Models.CardModel.get_Owner
+    IL_003B: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_Creature
+    IL_0040: ldloc.1
+    IL_0041: call MegaCrit.Sts2.Core.Models.PowerModel.get_Owner
+    IL_0046: beq.s IL_004D
+    IL_0048: leave IL_0118
+    IL_004D: ldloc.1
+    IL_004E: call MegaCrit.Sts2.Core.Models.PowerModel.get_CombatState
+    IL_0053: callvirt MegaCrit.Sts2.Core.Combat.ICombatState.get_HittableEnemies
+    IL_0058: stloc.2
+    IL_0059: ldloc.2
+    IL_005A: callvirt System.Collections.Generic.IReadOnlyCollection`1<MegaCrit.Sts2.Core.Entities.Creatures.Creature>.get_Count
+    IL_005F: brtrue.s IL_0066
+    IL_0061: leave IL_0118
+    IL_0066: ldloc.1
+    IL_0067: call MegaCrit.Sts2.Core.Models.PowerModel.get_Owner
+    IL_006C: callvirt MegaCrit.Sts2.Core.Entities.Creatures.Creature.get_Player
+    IL_0071: callvirt MegaCrit.Sts2.Core.Entities.Players.Player.get_RunState
+    IL_0076: callvirt MegaCrit.Sts2.Core.Runs.IRunState.get_Rng
+    IL_007B: callvirt MegaCrit.Sts2.Core.Runs.RunRngSet.get_CombatTargets
+    IL_0080: ldloc.2
+    IL_0081: callvirt MegaCrit.Sts2.Core.Random.Rng.NextItem<MegaCrit.Sts2.Core.Entities.Creatures.Creature>
+    IL_0086: stloc.3
+    IL_0087: ldarg.0
+    IL_0088: ldfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.choiceContext
+    IL_008D: ldloc.3
+    IL_008E: newobj <>z__ReadOnlySingleElementList`1<MegaCrit.Sts2.Core.Entities.Creatures.Creature>..ctor
+    IL_0093: ldloc.1
+    IL_0094: call MegaCrit.Sts2.Core.Models.PowerModel.get_Amount
+    IL_0099: call System.Decimal.op_Implicit
+    IL_009E: ldc.i4.6
+    IL_009F: ldnull
+    IL_00A0: ldnull
+    IL_00A1: ldnull
+    IL_00A2: call MegaCrit.Sts2.Core.Commands.CreatureCmd.Damage
+    IL_00A7: callvirt System.Threading.Tasks.Task`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>.GetAwaiter
+    IL_00AC: stloc.s 4
+    IL_00AE: ldloca.s 4
+    IL_00B0: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>.get_IsCompleted
+    IL_00B5: brtrue.s IL_00F5
+    IL_00B7: ldarg.0
+    IL_00B8: ldc.i4.0
+    IL_00B9: dup
+    IL_00BA: stloc.0
+    IL_00BB: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>1__state
+    IL_00C0: ldarg.0
+    IL_00C1: ldloc.s 4
+    IL_00C3: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>u__1
+    IL_00C8: ldarg.0
+    IL_00C9: ldflda MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>t__builder
+    IL_00CE: ldloca.s 4
+    IL_00D0: ldarg.0
+    IL_00D1: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AwaitUnsafeOnCompleted<System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>, MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4>
+    IL_00D6: leave.s IL_012B
+    IL_00D8: ldarg.0
+    IL_00D9: ldfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>u__1
+    IL_00DE: stloc.s 4
+    IL_00E0: ldarg.0
+    IL_00E1: ldflda MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>u__1
+    IL_00E6: initobj System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>
+    IL_00EC: ldarg.0
+    IL_00ED: ldc.i4.m1
+    IL_00EE: dup
+    IL_00EF: stloc.0
+    IL_00F0: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>1__state
+    IL_00F5: ldloca.s 4
+    IL_00F7: call System.Runtime.CompilerServices.TaskAwaiter`1<System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Entities.Creatures.DamageResult>>.GetResult
+    IL_00FC: pop
+    IL_00FD: leave.s IL_0118
+    IL_00FF: stloc.s 5
+    IL_0101: ldarg.0
+    IL_0102: ldc.i4.s -2
+    IL_0104: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>1__state
+    IL_0109: ldarg.0
+    IL_010A: ldflda MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>t__builder
+    IL_010F: ldloc.s 5
+    IL_0111: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException
+    IL_0116: leave.s IL_012B
+    IL_0118: ldarg.0
+    IL_0119: ldc.i4.s -2
+    IL_011B: stfld MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>1__state
+    IL_0120: ldarg.0
+    IL_0121: ldflda MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>t__builder
+    IL_0126: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult
+    IL_012B: ret
+  METHOD [06009F29] virtual Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine)
+    locals: 
+    maxstack=8 codeSize=14
+    IL_0000: ldarg.0
+    IL_0001: ldflda MegaCrit.Sts2.Core.Models.Powers.HauntPower/<AfterCardPlayed>d__4.<>t__builder
+    IL_0006: ldarg.1
+    IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetStateMachine
+    IL_000C: ret

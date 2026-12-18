@@ -1,0 +1,15 @@
+﻿
+==== TYPE MegaCrit.Sts2.Core.Runs.CardCreationFlags : System.Enum ====
+attrs: Public, Sealed
+  FIELD value__ : Int32
+  FIELD NoRarityModification : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 1
+  FIELD NoUpgradeRoll : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 2
+  FIELD NoHookUpgrades : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 4
+  FIELD NoModifyHooks : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 8
+  FIELD NoCardPoolModifications : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 16
+  FIELD NoCardModelModifications : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 32
+  FIELD ForceRarityOddsChange : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 64
+  FIELD IsCardReward : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 128
+  FIELD IsFromCombat : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 256
+  FIELD NoUpgrades : MegaCrit.Sts2.Core.Runs.CardCreationFlags = 6
+  FIELD NoModifications : MegaCrit.Sts2.Core.Runs.CardCreationFlags = -1

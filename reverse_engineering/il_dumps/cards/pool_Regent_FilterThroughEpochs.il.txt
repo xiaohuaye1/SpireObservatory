@@ -1,0 +1,125 @@
+  METHOD [0600481E] virtual System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel> FilterThroughEpochs(MegaCrit.Sts2.Core.Unlocks.UnlockState, System.Collections.Generic.IEnumerable`1<MegaCrit.Sts2.Core.Models.CardModel>)
+    locals: 0:System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>
+    maxstack=3 codeSize=159
+    IL_0000: ldarg.2
+    IL_0001: call System.Linq.Enumerable.ToList<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0006: stloc.0
+    IL_0007: ldarg.1
+    IL_0008: callvirt MegaCrit.Sts2.Core.Unlocks.UnlockState.IsEpochRevealed<MegaCrit.Sts2.Core.Timeline.Epochs.Regent2Epoch>
+    IL_000D: brtrue.s IL_0035
+    IL_000F: ldloc.0
+    IL_0010: ldsfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<>9__13_0
+    IL_0015: dup
+    IL_0016: brtrue.s IL_002F
+    IL_0018: pop
+    IL_0019: ldsfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<>9
+    IL_001E: ldftn MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<FilterThroughEpochs>b__13_0
+    IL_0024: newobj System.Predicate`1<MegaCrit.Sts2.Core.Models.CardModel>..ctor
+    IL_0029: dup
+    IL_002A: stsfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<>9__13_0
+    IL_002F: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>.RemoveAll
+    IL_0034: pop
+    IL_0035: ldarg.1
+    IL_0036: callvirt MegaCrit.Sts2.Core.Unlocks.UnlockState.IsEpochRevealed<MegaCrit.Sts2.Core.Timeline.Epochs.Regent5Epoch>
+    IL_003B: brtrue.s IL_0063
+    IL_003D: ldloc.0
+    IL_003E: ldsfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<>9__13_1
+    IL_0043: dup
+    IL_0044: brtrue.s IL_005D
+    IL_0046: pop
+    IL_0047: ldsfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<>9
+    IL_004C: ldftn MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<FilterThroughEpochs>b__13_1
+    IL_0052: newobj System.Predicate`1<MegaCrit.Sts2.Core.Models.CardModel>..ctor
+    IL_0057: dup
+    IL_0058: stsfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<>9__13_1
+    IL_005D: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>.RemoveAll
+    IL_0062: pop
+    IL_0063: ldarg.1
+    IL_0064: callvirt MegaCrit.Sts2.Core.Unlocks.UnlockState.IsEpochRevealed<MegaCrit.Sts2.Core.Timeline.Epochs.Regent7Epoch>
+    IL_0069: brtrue.s IL_0091
+    IL_006B: ldloc.0
+    IL_006C: ldsfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<>9__13_2
+    IL_0071: dup
+    IL_0072: brtrue.s IL_008B
+    IL_0074: pop
+    IL_0075: ldsfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<>9
+    IL_007A: ldftn MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<FilterThroughEpochs>b__13_2
+    IL_0080: newobj System.Predicate`1<MegaCrit.Sts2.Core.Models.CardModel>..ctor
+    IL_0085: dup
+    IL_0086: stsfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c.<>9__13_2
+    IL_008B: callvirt System.Collections.Generic.List`1<MegaCrit.Sts2.Core.Models.CardModel>.RemoveAll
+    IL_0090: pop
+    IL_0091: ldloc.0
+    IL_0092: ret
+  METHOD [0600ADF7] Boolean <FilterThroughEpochs>b__13_0(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 0:MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_0
+    maxstack=3 codeSize=48
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_0..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_0.c
+    IL_000D: call MegaCrit.Sts2.Core.Timeline.Epochs.Regent2Epoch.get_Cards
+    IL_0012: ldloc.0
+    IL_0013: ldftn MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_0.<FilterThroughEpochs>b__3
+    IL_0019: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_001E: call System.Linq.Enumerable.Any<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0023: ret
+  METHOD [0600ADF8] Boolean <FilterThroughEpochs>b__13_1(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 0:MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_1
+    maxstack=3 codeSize=48
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_1..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_1.c
+    IL_000D: call MegaCrit.Sts2.Core.Timeline.Epochs.Regent5Epoch.get_Cards
+    IL_0012: ldloc.0
+    IL_0013: ldftn MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_1.<FilterThroughEpochs>b__4
+    IL_0019: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_001E: call System.Linq.Enumerable.Any<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0023: ret
+  METHOD [0600ADF9] Boolean <FilterThroughEpochs>b__13_2(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 0:MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_2
+    maxstack=3 codeSize=48
+    IL_0000: newobj MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_2..ctor
+    IL_0005: stloc.0
+    IL_0006: ldloc.0
+    IL_0007: ldarg.1
+    IL_0008: stfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_2.c
+    IL_000D: call MegaCrit.Sts2.Core.Timeline.Epochs.Regent7Epoch.get_Cards
+    IL_0012: ldloc.0
+    IL_0013: ldftn MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_2.<FilterThroughEpochs>b__5
+    IL_0019: newobj System.Func`2<MegaCrit.Sts2.Core.Models.CardModel, Boolean>..ctor
+    IL_001E: call System.Linq.Enumerable.Any<MegaCrit.Sts2.Core.Models.CardModel>
+    IL_0023: ret
+  METHOD [0600ADFB] Boolean <FilterThroughEpochs>b__3(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=24
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_0.c
+    IL_000C: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0011: call MegaCrit.Sts2.Core.Models.ModelId.op_Equality
+    IL_0016: ret
+  METHOD [0600ADFD] Boolean <FilterThroughEpochs>b__4(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=24
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_1.c
+    IL_000C: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0011: call MegaCrit.Sts2.Core.Models.ModelId.op_Equality
+    IL_0016: ret
+  METHOD [0600ADFF] Boolean <FilterThroughEpochs>b__5(MegaCrit.Sts2.Core.Models.CardModel)
+    locals: 
+    maxstack=8 codeSize=24
+    IL_0000: ldarg.1
+    IL_0001: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0006: ldarg.0
+    IL_0007: ldfld MegaCrit.Sts2.Core.Models.CardPools.RegentCardPool/<>c__DisplayClass13_2.c
+    IL_000C: callvirt MegaCrit.Sts2.Core.Models.AbstractModel.get_Id
+    IL_0011: call MegaCrit.Sts2.Core.Models.ModelId.op_Equality
+    IL_0016: ret
